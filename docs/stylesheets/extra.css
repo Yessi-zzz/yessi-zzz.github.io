@@ -224,6 +224,30 @@ body[data-md-color-scheme] .md-tabs {
   border-radius: var(--yx-radius-sm);
 }
 
+/* 论文里的图表：原图底色是透明的，垫一块白底，深色模式下坐标轴和文字才看得清。
+   用法：![说明](路径){ .yx-plot } */
+.md-typeset img.yx-plot:not(.twemoji):not(.emojione) {
+  background: #fff;
+  border: 1px solid var(--yx-border);
+  box-sizing: border-box;
+  padding: 0.6rem;
+}
+
+.md-typeset figure {
+  margin: 1.6em auto;
+  max-width: 100%;
+}
+
+.md-typeset figure figcaption {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.72rem;
+  font-style: normal;
+  line-height: 1.7;
+  margin: 0.7em auto 0;
+  max-width: 42rem;
+  text-align: center;
+}
+
 .md-typeset hr {
   border-bottom: 1px solid var(--yx-border);
 }

@@ -205,10 +205,7 @@ nav:
       - DP/index.md
       - 'Two approaches to DP': 'DP/Two approaches of DP.md'
       - 'Steps to solve a DP Problem': 'DP/Steps to solve a DP Problem.md'
-      - 快艇骰子研究:
-        - 'Rules': 'DP/yahtzee/Rules.md'
-        - 'Exercise 1': 'DP/yahtzee/Exercise1.md'
-        - 'HW 1': 'DP/yahtzee/HW1.md'
+      - 快艇骰子研究: DP/yahtzee/index.md
     - 代码:
       - 'Fibonacci Number': 'notes/codes/Fibonacci Number.md'
       - 'Rod Cutting Problem': 'notes/codes/Rod Cutting Problem.md'

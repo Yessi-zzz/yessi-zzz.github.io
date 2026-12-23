@@ -59,9 +59,10 @@ hide:
 
     ---
 
-    两种思路、解题步骤，再到用它研究快艇骰子的最优策略。
+    两种思路和解题步骤。还有一项用它做的研究：快艇骰子的计分规则变了，最优玩法怎么变。
 
-    [:octicons-arrow-right-24: 开始读](DP/index.md)
+    [:octicons-arrow-right-24: 开始读](DP/index.md)<br>
+    [:octicons-arrow-right-24: 看快艇骰子研究](DP/yahtzee/index.md)
 
 -   :material-code-braces:{ .lg .middle } __代码和工具__
 
