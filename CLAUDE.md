@@ -58,9 +58,8 @@ mkdocs-site/
 │   ├── blog/           # 博客（含 RSS），目前是空的
 │   ├── stylesheets/
 │   │   └── extra.css   # 自定义样式
-│   ├── javascripts/
-│   │   └── mathjax.js  # MathJax 配置
-│   └── LXGWBright/     # 霞鹜文楷字体文件（目前没有被引用）
+│   └── javascripts/
+│       └── mathjax.js  # MathJax 配置
 └── .venv/              # Python 虚拟环境（不提交）
 ```
 
@@ -78,7 +77,7 @@ mkdocs-site/
 - **读者**：互联网上的陌生人。首页要让第一次来的人一眼看懂这里有什么。
 - **主题**：Material，界面语言中文（`theme.language: zh`），浅色和深色可切换，默认跟随系统。
 - **配色**：纸色背景、墨色文字，橙色只用来强调（取自 logo `docs/images/ye-icon.png` 的橙）。`mkdocs.yml` 里 palette 写的是 `primary: white / black`，真正的颜色全部在 `docs/stylesheets/extra.css` 顶部的 `--yx-*` 变量里，改颜色改那里。
-- **字体**：标题思源宋体（Noto Serif SC），正文思源黑体（Noto Sans SC），代码 JetBrains Mono，都从 Google Fonts 加载。`docs/LXGWBright/` 里的霞鹜文楷文件没有被任何样式引用。
+- **字体**：标题思源宋体（Noto Serif SC），正文思源黑体（Noto Sans SC），代码 JetBrains Mono，都从 Google Fonts 加载。
 - **导航**：首页 / 数学 / 物理 / 算法和工具 / 装备。`navigation.expand` 关掉了，侧栏只展开当前所在的那一组。
 - **首页和目录页**：`docs/index.md`、`docs/Math/index.md`、`docs/Physics/index.md`、`docs/Yessi/index.md` 用 Material 的 grid cards 写成卡片。固定列数用 `yx-2`、`yx-3`、`yx-4` 这几个 class。
 - **公式**：`docs/javascripts/mathjax.js` 里让 MathJax 也处理 `md-ellipsis`，这样标题里带公式时，右侧目录也能正常显示。
