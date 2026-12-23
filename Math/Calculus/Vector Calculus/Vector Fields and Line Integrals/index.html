@@ -1,0 +1,5238 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Yessi 的个人网站：数学、物理和算法的学习笔记，还有在用的装备清单。">
+      
+      
+        <meta name="author" content="Yessi">
+      
+      
+        <link rel="canonical" href="https://yessi-zzz.github.io/Math/Calculus/Vector%20Calculus/Vector%20Fields%20and%20Line%20Integrals/">
+      
+      
+        <link rel="prev" href="../../Multiple%20Integrals/Triple%20Integrals/">
+      
+      
+        <link rel="next" href="../Green%27s%20Theorem%2C%20Curl%20and%20Divergence/">
+      
+      
+        
+      
+      
+        <link rel="alternate" type="application/rss+xml" title="RSS 订阅" href="../../../../feed_rss_created.xml">
+        <link rel="alternate" type="application/rss+xml" title="已更新内容的 RSS 订阅" href="../../../../feed_rss_updated.xml">
+      
+      <link rel="icon" href="../../../../images/ye-icon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Vector Fields and Line Integrals - Yessi的个人网站</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+SC:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Noto Sans SC";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1-vector-fields-161" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../../.." title="Yessi的个人网站" class="md-header__button md-logo" aria-label="Yessi的个人网站" data-md-component="logo">
+      
+  <img src="../../../../images/ye-icon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Yessi的个人网站
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Vector Fields and Line Integrals
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="deep-orange"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="deep-orange"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  数学
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../Physics/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  物理
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../DP/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  算法和工具
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../Yessi/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  装备
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Yessi的个人网站" class="md-nav__button md-logo" aria-label="Yessi的个人网站" data-md-component="logo">
+      
+  <img src="../../../../images/ye-icon.png" alt="logo">
+
+    </a>
+    Yessi的个人网站
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数学
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    数学
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    微积分
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    微积分
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_1" id="__nav_2_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Differentiation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Differentiation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Differentiation/The%20Mean%20Value%20Theorem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Mean Value Theorem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Differentiation/Taylor%27s%20Theorem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Taylor's Theorem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_2" id="__nav_2_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integrals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Integrals/Techniques%20of%20Integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Techniques of Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Integrals/Improper%20Integrals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Improper Integrals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Integrals/Area%20of%20a%20Surface%20of%20Revolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Area of a Surface of Revolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Integrals/Arc%20Length/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arc Length
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Integrals/Applications%20to%20Physics%20and%20Engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Applications to Physics and Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_3" id="__nav_2_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequences and Series
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sequences and Series
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Sequences%20and%20Series/Sequences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Sequences%20and%20Series/Existence%20of%20Sequence%20Limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Existence of Sequence Limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Sequences%20and%20Series/Infinite%20Series%20and%20Convergence%20Tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Infinite Series and Convergence Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Sequences%20and%20Series/Power%20Series%20and%20Taylor%20Series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Power Series and Taylor Series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_4" id="__nav_2_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parametric and Polar
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Parametric and Polar
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Parametric%20and%20Polar/Curves%20Defined%20by%20Parametric%20Equations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Curves Defined by Parametric Equations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Parametric%20and%20Polar/Calculus%20with%20Parametric%20Curves/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calculus with Parametric Curves
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Parametric%20and%20Polar/Polar%20Coordinates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polar Coordinates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Parametric%20and%20Polar/Areas%20and%20Lengths%20in%20Polar%20Coordinates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Areas and Lengths in Polar Coordinates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_5" id="__nav_2_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vectors and Vector Functions
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Vectors and Vector Functions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Vectors%20and%20Vector%20Functions/Vectors%2C%20the%20Dot%20Product%2C%20and%20the%20Cross%20Product/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vectors, the Dot Product, and the Cross Product
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Vectors%20and%20Vector%20Functions/Lines%2C%20Planes%2C%20and%20Quadric%20Surfaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lines, Planes, and Quadric Surfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Vectors%20and%20Vector%20Functions/Vector%20Functions%20and%20Their%20Calculus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Functions and Their Calculus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Vectors%20and%20Vector%20Functions/Arc%20Length%2C%20Curvature%2C%20and%20Motion%20in%20Space/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arc Length, Curvature, and Motion in Space
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_6" id="__nav_2_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Partial Derivatives
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Partial Derivatives
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Partial%20Derivatives/Functions%20of%20Several%20Variables%2C%20Limits%20and%20Continuity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functions of Several Variables, Limits and Continuity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Partial%20Derivatives/Partial%20Derivatives%20and%20Tangent%20Planes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Partial Derivatives and Tangent Planes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Partial%20Derivatives/The%20Chain%20Rule%20and%20Directional%20Derivatives/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Chain Rule and Directional Derivatives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Partial%20Derivatives/Maxima%2C%20Minima%2C%20and%20Lagrange%20Multipliers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maxima, Minima, and Lagrange Multipliers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_7" id="__nav_2_2_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multiple Integrals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Multiple Integrals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Multiple%20Integrals/Double%20Integrals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Double Integrals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Multiple%20Integrals/Applications%20of%20Double%20Integrals%20and%20Surface%20Area/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Applications of Double Integrals and Surface Area
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Multiple%20Integrals/Triple%20Integrals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Triple Integrals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_8" id="__nav_2_2_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Calculus
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_2_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Vector Calculus
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Fields and Line Integrals
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Fields and Line Integrals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-vector-fields-161" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Vector Fields (向量场) — §16.1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Vector Fields (向量场) — §16.1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-gradient-fields-and-conservative-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Gradient fields and conservative fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-line-integrals-of-scalar-functions-162" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Line Integrals of Scalar Functions (对弧长的曲线积分) — §16.2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Line Integrals of Scalar Functions (对弧长的曲线积分) — §16.2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-definition-with-respect-to-arc-length" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Definition with respect to arc length
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-line-integrals-with-respect-to-x-and-y" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Line integrals with respect to \(x\) and \(y\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-line-integrals-in-space" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Line integrals in space
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-line-integrals-of-vector-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Line Integrals of Vector Fields (向量场的曲线积分)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Line Integrals of Vector Fields (向量场的曲线积分)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-what-a-line-integral-really-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 What a line integral really is (线积分的本质)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1 What a line integral really is (线积分的本质)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-two-kinds-side-by-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The two kinds side by side (两类线积分对照)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#theorem-independence-of-parametrization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theorem: independence of parametrization (与参数化无关)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-ftli-as-adding-up-small-changes-ftli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The FTLI as adding up small changes (FTLI 的本质：小变化相加)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#beyond-math-11-differential-forms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Beyond Math 11: differential forms (更高视角：微分形式)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-fundamental-theorem-for-line-integrals-163" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The Fundamental Theorem for Line Integrals — §16.3
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. The Fundamental Theorem for Line Integrals — §16.3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fundamental-theorem-for-line-integrals-ftli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fundamental Theorem for Line Integrals (FTLI)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#41-path-independence-and-closed-curves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Path independence and closed curves
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.1 Path independence and closed curves">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theorem-path-independence-iff-zero-on-closed-loops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theorem — path independence \(\iff\) zero on closed loops
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#theorem-path-independence-rightarrow-conservative" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theorem — path independence \(\Rightarrow\) conservative
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-a-test-for-conservative-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 A test for conservative fields
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.2 A test for conservative fields">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theorem-necessity-p_yq_x" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theorem — necessity: \(P_y=Q_x\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#theorem-sufficiency-on-simply-connected-regions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theorem — sufficiency on simply-connected regions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-reconstructing-a-potential-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Reconstructing a potential function (求势函数的标准流程)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-application-conservation-of-energy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Application — conservation of energy (能量守恒)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#faq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见易错点 / FAQ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recommended-exercises" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        推荐练习 (Recommended Exercises)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Green%27s%20Theorem%2C%20Curl%20and%20Divergence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Green's Theorem, Curl and Divergence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Surface%20Integrals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Surface Integrals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Stokes%27%20Theorem%20and%20the%20Divergence%20Theorem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stokes' Theorem and the Divergence Theorem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_9" id="__nav_2_2_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Reference/Derivative%20and%20Integral%20Formulas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Derivative and Integral Formulas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    线性代数
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    线性代数
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Linear%20Algebra/Vectors%20and%20Matrices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vectors and Matrices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概率论
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    概率论
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Probability%20and%20Stochastic%20Processes/1.%20Axioms%20of%20Probability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Axioms of Probability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Probability%20and%20Stochastic%20Processes/2.%20Combinatorial%20Methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combinatorial Methods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Probability%20and%20Stochastic%20Processes/3.%20Conditional%20Probability%20and%20Independence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conditional Probability and Independence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Probability%20and%20Stochastic%20Processes/4.%20Distribution%20Functions%20and%20Discrete%20Random%20Variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distribution Functions and Discrete Random Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Probability%20and%20Stochastic%20Processes/5.%20Special%20Discrete%20Distributions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Special Discrete Distributions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Probability%20and%20Stochastic%20Processes/6.%20Continuous%20Random%20Variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Continuous Random Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Probability%20and%20Stochastic%20Processes/7.%20Special%20Continuous%20Distributions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Special Continuous Distributions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Probability%20and%20Stochastic%20Processes/8.%20Bivariate%20Distributions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bivariate Distributions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    微分方程
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    微分方程
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Differential%20Equation/Introduction%20to%20Differential%20Equations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction to Differential Equations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数学写作
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    数学写作
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Mathematical%20Writing%20and%20Presentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mathematical Writing and Presentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../Physics/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    物理
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    物理
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Physics/1.%20Units%2C%20Physical%20Quantities%2C%20and%20Vectors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Units, Physical Quantities, and Vectors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Physics/2.%20Motion%20Along%20a%20Straight%20Line/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Motion Along a Straight Line
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Physics/3.%20Motion%20in%20Two%20or%20Three%20Dimensions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Motion in Two or Three Dimensions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Physics/4.%20Newton%27s%20Laws%20of%20Motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Newton's Laws of Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Physics/5.%20Applying%20Newton%27s%20Laws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Applying Newton's Laws
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Physics/6.%20Work%20and%20Kinetic%20Energy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Work and Kinetic Energy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Physics/7.%20Potential%20Energy%20and%20Energy%20Conservation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Potential Energy and Energy Conservation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Physics/8.%20Momentum%2C%20Impulse%2C%20and%20Collisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Momentum, Impulse, and Collisions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Physics/9.%20Rotation%20of%20Rigid%20Bodies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Rotation of Rigid Bodies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Physics/10.%20Dynamics%20of%20Rotational%20Motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Dynamics of Rotational Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Physics/11.%20Equilibrium%20and%20Elasticity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Equilibrium and Elasticity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Physics/12.%20Fluid%20Mechanics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Fluid Mechanics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Physics/13.%20Gravitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Gravitation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Physics/14.%20Periodic%20Motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Periodic Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    算法和工具
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    算法和工具
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../DP/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    动态规划
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    动态规划
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../DP/Two%20approaches%20of%20DP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Two approaches to DP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../DP/Steps%20to%20solve%20a%20DP%20Problem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Steps to solve a DP Problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../DP/yahtzee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快艇骰子研究
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    代码
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    代码
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../notes/codes/Fibonacci%20Number/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fibonacci Number
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../notes/codes/Rod%20Cutting%20Problem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rod Cutting Problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../notes/codes/Knapsack%20Problem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knapsack Problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    工具
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    工具
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../notes/tools/Obsidian%20Writing%20Principle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Obsidian Writing Principle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../notes/tools/Git-GitHub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git & GitHub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../Yessi/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    装备
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    装备
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Yessi/Desktop/PC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    电脑
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Yessi/Desktop/phone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    手机和平板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Yessi/Desktop/earphone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    耳机
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Yessi/Desktop/game%26eqs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    游戏和外设
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Yessi/Desktop/shooting%20eqs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    拍摄设备
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Yessi/Desktop/accessories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    配件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Yessi/Desktop/everyday%20items/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    日常使用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Yessi/Desktop/clothes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    穿搭
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-vector-fields-161" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Vector Fields (向量场) — §16.1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Vector Fields (向量场) — §16.1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-gradient-fields-and-conservative-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Gradient fields and conservative fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-line-integrals-of-scalar-functions-162" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Line Integrals of Scalar Functions (对弧长的曲线积分) — §16.2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Line Integrals of Scalar Functions (对弧长的曲线积分) — §16.2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-definition-with-respect-to-arc-length" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Definition with respect to arc length
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-line-integrals-with-respect-to-x-and-y" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Line integrals with respect to \(x\) and \(y\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-line-integrals-in-space" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Line integrals in space
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-line-integrals-of-vector-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Line Integrals of Vector Fields (向量场的曲线积分)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Line Integrals of Vector Fields (向量场的曲线积分)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-what-a-line-integral-really-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 What a line integral really is (线积分的本质)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1 What a line integral really is (线积分的本质)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-two-kinds-side-by-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The two kinds side by side (两类线积分对照)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#theorem-independence-of-parametrization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theorem: independence of parametrization (与参数化无关)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-ftli-as-adding-up-small-changes-ftli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The FTLI as adding up small changes (FTLI 的本质：小变化相加)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#beyond-math-11-differential-forms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Beyond Math 11: differential forms (更高视角：微分形式)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-fundamental-theorem-for-line-integrals-163" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The Fundamental Theorem for Line Integrals — §16.3
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. The Fundamental Theorem for Line Integrals — §16.3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fundamental-theorem-for-line-integrals-ftli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fundamental Theorem for Line Integrals (FTLI)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#41-path-independence-and-closed-curves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Path independence and closed curves
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.1 Path independence and closed curves">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theorem-path-independence-iff-zero-on-closed-loops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theorem — path independence \(\iff\) zero on closed loops
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#theorem-path-independence-rightarrow-conservative" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theorem — path independence \(\Rightarrow\) conservative
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-a-test-for-conservative-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 A test for conservative fields
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.2 A test for conservative fields">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theorem-necessity-p_yq_x" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theorem — necessity: \(P_y=Q_x\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#theorem-sufficiency-on-simply-connected-regions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theorem — sufficiency on simply-connected regions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-reconstructing-a-potential-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Reconstructing a potential function (求势函数的标准流程)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-application-conservation-of-energy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Application — conservation of energy (能量守恒)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#faq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见易错点 / FAQ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recommended-exercises" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        推荐练习 (Recommended Exercises)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="导航栏" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    首页
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    数学
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../Differentiation/The%20Mean%20Value%20Theorem/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    微积分
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="./" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Vector Calculus
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <span class="md-tag">calculus</span>
+      
+    
+      
+      
+      
+      
+        <span class="md-tag">math</span>
+      
+    
+  </nav>
+
+
+
+  <h1>Vector Fields and Line Integrals</h1>
+
+<div class="admonition abstract">
+<p class="admonition-title">🧲 Vector Fields and Line Integrals · Stewart §16.1–16.3</p>
+<p>A <strong>vector field</strong> assigns a vector to each point of a region — the model for wind, fluid flow, and force. A <strong>line integral</strong> integrates along a <em>curve</em> instead of an interval: with respect to arc length it generalizes <span class="arithmatex">\(\int_a^b f\,dx\)</span>, and for a vector field <span class="arithmatex">\(\int_C\mathbf F\cdot d\mathbf r\)</span> measures <strong>work</strong>. The <strong>Fundamental Theorem for Line Integrals</strong> shows that <strong><em>gradient fields</em></strong> obey an FTC-type law: <span class="arithmatex">\(\int_C\nabla f\cdot d\mathbf r=f(\text{end})-f(\text{start})\)</span>, so their integrals are <strong>path independent</strong> — the key concept of <strong><em>conservative fields</em></strong>.</p>
+<ul>
+<li>中文：向量场 = 给区域中每个点配一个向量；曲线积分 = 把积分区间换成一条曲线。核心主线：<strong>梯度场（保守场）的曲线积分只看起点终点、不看路径</strong>——这是一维微积分基本定理在曲线上的推广，也是整章五大定理的第一块拼图。</li>
+<li>补充（2026-12-03）：§3.1 线积分的本质（切分、相乘、求和；两类线积分对照；与参数化无关的定理及证明；FTLI 作为小变化相加；微分形式视角）。</li>
+</ul>
+</div>
+<h2 id="1-vector-fields-161">1. Vector Fields (向量场) — §16.1<a class="headerlink" href="#1-vector-fields-161" title="本节链接">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">📌 Definition — vector field</p>
+<p>Let <span class="arithmatex">\(D\subseteq\mathbb R^2\)</span>. A <strong>vector field on <span class="arithmatex">\(\mathbb R^2\)</span></strong> is a function <span class="arithmatex">\(\mathbf F\)</span> that assigns to each point <span class="arithmatex">\((x,y)\in D\)</span> a two-dimensional vector <span class="arithmatex">\(\mathbf F(x,y)\)</span>. In component form, with <strong>component functions (分量函数)</strong> <em><span class="arithmatex">\(P\)</span></em> and <em><span class="arithmatex">\(Q\)</span></em>:</p>
+<div class="arithmatex">\[\mathbf F(x,y)=P(x,y)\,\mathbf i+Q(x,y)\,\mathbf j=\langle P(x,y),\,Q(x,y)\rangle\]</div>
+<p>Likewise a vector field on <span class="arithmatex">\(E\subseteq\mathbb R^3\)</span> is <span class="arithmatex">\(\mathbf F(x,y,z)=P\,\mathbf i+Q\,\mathbf j+R\,\mathbf k\)</span>. <span class="arithmatex">\(\mathbf F\)</span> is <strong>continuous</strong> <span class="arithmatex">\(\iff\)</span> its component functions are continuous.</p>
+<ul>
+<li>中文：向量场是「点 <span class="arithmatex">\(\mapsto\)</span> 向量」的函数；标量函数（如 <span class="arithmatex">\(f(x,y)\)</span>）则叫 <strong>scalar field (标量场)</strong> 与之对照。</li>
+</ul>
+</div>
+<ul>
+<li><strong>Sketching (画法)</strong>：在若干代表点 <span class="arithmatex">\((x,y)\)</span> 处，画出以该点为<strong><em>起点</em></strong>的箭头 <span class="arithmatex">\(\mathbf F(x,y)\)</span>。例：<span class="arithmatex">\(\mathbf F(x,y)=\langle -y,x\rangle\)</span> 处处与位置向量垂直（<span class="arithmatex">\(\mathbf F\cdot\mathbf r=-yx+xy=0\)</span>），长度 <span class="arithmatex">\(|\mathbf F|=|\mathbf r|\)</span>，故为<strong>绕原点逆时针旋转</strong>的场。</li>
+<li>
+<p><strong>Physical examples (物理例子)</strong>：</p>
+<ul>
+<li><strong>Velocity field (速度场)</strong> <span class="arithmatex">\(\mathbf V(x,y,z)\)</span>：海流、风场中每点的流速。</li>
+<li>
+<p><strong>Gravitational field (引力场)</strong>：由 Newton 万有引力定律，位于原点质量 <span class="arithmatex">\(M\)</span> 对位于 <span class="arithmatex">\(\mathbf x=\langle x,y,z\rangle\)</span> 处质量 <span class="arithmatex">\(m\)</span> 的引力为</p>
+<div class="arithmatex">\[\mathbf F(\mathbf x)=-\frac{mMG}{|\mathbf x|^3}\,\mathbf x\]</div>
+<p>（指向原点，大小 <span class="arithmatex">\(mMG/|\mathbf x|^2\)</span>）。</p>
+</li>
+<li>
+<p><strong>Electric field (电场)</strong>：Coulomb 定律给出同型公式 <span class="arithmatex">\(\mathbf F(\mathbf x)=\dfrac{\varepsilon qQ}{|\mathbf x|^3}\mathbf x\)</span>。</p>
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="11-gradient-fields-and-conservative-fields">1.1 Gradient fields and conservative fields<a class="headerlink" href="#11-gradient-fields-and-conservative-fields" title="本节链接">&para;</a></h3>
+<p>If <span class="arithmatex">\(f\)</span> is a scalar function of two variables, its gradient <span class="arithmatex">\(\nabla f=\langle f_x,f_y\rangle\)</span> is a vector field, called a <strong><em>gradient field (梯度场)</em></strong>（三元同理，<span class="arithmatex">\(\nabla f=\langle f_x,f_y,f_z\rangle\)</span>）。</p>
+<div class="admonition note">
+<p class="admonition-title">📌 Definition — conservative field &amp; potential function</p>
+<p>A vector field <span class="arithmatex">\(\mathbf F\)</span> is called <strong>conservative (保守场)</strong> if it is the gradient of some scalar function: <span class="arithmatex">\(\mathbf F=\nabla f\)</span>. Such an <span class="arithmatex">\(f\)</span> is called a <strong>potential function (势函数)</strong> for <span class="arithmatex">\(\mathbf F\)</span>.</p>
+<ul>
+<li>中文：「保守」的名字来自 §4.4 的能量守恒；势函数不唯一——相差常数的 <span class="arithmatex">\(f+K\)</span> 都是势函数。</li>
+</ul>
+</div>
+<ul>
+<li>例：引力场是保守场，势函数 <span class="arithmatex">\(f(x,y,z)=\dfrac{mMG}{\sqrt{x^2+y^2+z^2}}\)</span>（直接求偏导可验证 <span class="arithmatex">\(\nabla f=\mathbf F\)</span>）。</li>
+<li><strong>几何</strong>：梯度场的箭头<strong><em>垂直于 <span class="arithmatex">\(f\)</span> 的等值线</em></strong>，指向 <span class="arithmatex">\(f\)</span> 增大的方向，在等值线密处更长（见 §14.6 梯度性质）。</li>
+<li>❓<strong><em>哪些场是保守的？怎么找 <span class="arithmatex">\(f\)</span>？</em></strong>——这是 §16.3 与 §16.5 的中心问题。</li>
+</ul>
+<h2 id="2-line-integrals-of-scalar-functions-162">2. Line Integrals of Scalar Functions (对弧长的曲线积分) — §16.2<a class="headerlink" href="#2-line-integrals-of-scalar-functions-162" title="本节链接">&para;</a></h2>
+<h3 id="21-definition-with-respect-to-arc-length">2.1 Definition with respect to arc length<a class="headerlink" href="#21-definition-with-respect-to-arc-length" title="本节链接">&para;</a></h3>
+<p>Let <span class="arithmatex">\(C\)</span> be a <strong>smooth plane curve</strong> <span class="arithmatex">\(\mathbf r(t)=\langle x(t),y(t)\rangle\)</span>, <span class="arithmatex">\(a\le t\le b\)</span>（smooth：<span class="arithmatex">\(\mathbf r'\)</span> 连续且 <span class="arithmatex">\(\mathbf r'(t)\neq\mathbf 0\)</span>）。Divide <span class="arithmatex">\([a,b]\)</span> into subintervals; this divides <span class="arithmatex">\(C\)</span> into arcs of length <span class="arithmatex">\(\Delta s_i\)</span> with sample points <span class="arithmatex">\((x_i^*,y_i^*)\)</span>.</p>
+<div class="admonition note">
+<p class="admonition-title">📌 Definition — line integral with respect to arc length</p>
+<div class="arithmatex">\[\int_C f(x,y)\,ds=\lim_{n\to\infty}\sum_{i=1}^n f(x_i^*,y_i^*)\,\Delta s_i\]</div>
+<p>By the arc-length formula <span class="arithmatex">\(s(t)=\int_a^t|\mathbf r'(u)|\,du\)</span>, we have <span class="arithmatex">\(\dfrac{ds}{dt}=|\mathbf r'(t)|\)</span>, so</p>
+<div class="arithmatex">\[\int_C f(x,y)\,ds=\int_a^b f\bigl(\mathbf r(t)\bigr)\,\bigl|\mathbf r'(t)\bigr|\,dt=\int_a^b f\bigl(x(t),y(t)\bigr)\sqrt{\Bigl(\tfrac{dx}{dt}\Bigr)^2+\Bigl(\tfrac{dy}{dt}\Bigr)^2}\,dt\]</div>
+<ul>
+<li>中文：<strong>弧长微元 <span class="arithmatex">\(ds=|\mathbf r'(t)|\,dt\)</span></strong>——正是 <a href="../../Vectors%20and%20Vector%20Functions/Arc%20Length%2C%20Curvature%2C%20and%20Motion%20in%20Space/">3. Arc Length, Curvature, and Motion in Space</a> 中弧长函数的导数。计算流程：<strong><em>参数化 → 代入 <span class="arithmatex">\(f\)</span> → 乘 <span class="arithmatex">\(|\mathbf r'|\)</span> → 对 <span class="arithmatex">\(t\)</span> 积分</em></strong>。</li>
+</ul>
+</div>
+<ul>
+<li>The value is <strong>independent of the parametrization</strong>（只要方向遍历一次），因为它本质上只依赖曲线本身与 <span class="arithmatex">\(f\)</span>。</li>
+<li>取 <span class="arithmatex">\(f\equiv 1\)</span> 时 <span class="arithmatex">\(\int_C ds=L\)</span>，退化为<strong>弧长</strong>。</li>
+<li><strong>Piecewise-smooth curves (分段光滑曲线)</strong>：<span class="arithmatex">\(C=C_1\cup C_2\cup\cdots\cup C_n\)</span> 首尾相接时，<span class="arithmatex">\(\int_C f\,ds=\sum_i\int_{C_i}f\,ds\)</span>。</li>
+<li><strong>Physical meaning (物理意义)</strong>：若 <span class="arithmatex">\(\rho(x,y)\)</span> 是细丝的线密度，则质量 <span class="arithmatex">\(m=\int_C\rho\,ds\)</span>，质心 <span class="arithmatex">\(\bar x=\frac1m\int_C x\rho\,ds\)</span>, <span class="arithmatex">\(\bar y=\frac1m\int_C y\rho\,ds\)</span>。几何上 <span class="arithmatex">\(\int_C f\,ds\)</span>（<span class="arithmatex">\(f\ge0\)</span>）是以 <span class="arithmatex">\(C\)</span> 为底、高为 <span class="arithmatex">\(f\)</span> 的「<strong>幕墙</strong>」面积。</li>
+</ul>
+<h3 id="22-line-integrals-with-respect-to-x-and-y">2.2 Line integrals with respect to <span class="arithmatex">\(x\)</span> and <span class="arithmatex">\(y\)</span><a class="headerlink" href="#22-line-integrals-with-respect-to-x-and-y" title="本节链接">&para;</a></h3>
+<p>Replacing <span class="arithmatex">\(\Delta s_i\)</span> by <span class="arithmatex">\(\Delta x_i=x_i-x_{i-1}\)</span> or <span class="arithmatex">\(\Delta y_i\)</span> gives the <strong>line integrals with respect to <span class="arithmatex">\(x\)</span> and <span class="arithmatex">\(y\)</span> (对坐标的曲线积分)</strong>:</p>
+<div class="arithmatex">\[\int_C f(x,y)\,dx=\int_a^b f\bigl(x(t),y(t)\bigr)\,x'(t)\,dt,\qquad \int_C f(x,y)\,dy=\int_a^b f\bigl(x(t),y(t)\bigr)\,y'(t)\,dt\]</div>
+<ul>
+<li>
+<p>They usually appear together, abbreviated</p>
+<div class="arithmatex">\[\int_C P\,dx+Q\,dy=\int_C P(x,y)\,dx+\int_C Q(x,y)\,dy.\]</div>
+</li>
+<li>
+<p><strong>常用参数化</strong>：线段 from <span class="arithmatex">\(\mathbf r_0\)</span> to <span class="arithmatex">\(\mathbf r_1\)</span> 用 <span class="arithmatex">\(\mathbf r(t)=(1-t)\mathbf r_0+t\,\mathbf r_1,\ 0\le t\le1\)</span>（见 <a href="../../Vectors%20and%20Vector%20Functions/Lines%2C%20Planes%2C%20and%20Quadric%20Surfaces/">1. Lines, Planes, and Quadric Surfaces</a>）。</p>
+</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">⚠️ Orientation (方向) 的影响</p>
+<p>Let <span class="arithmatex">\(-C\)</span> denote the same curve traversed in the <strong>opposite direction</strong>. Then</p>
+<div class="arithmatex">\[\int_{-C}f\,ds=\int_C f\,ds\quad\text{but}\quad\int_{-C}f\,dx=-\int_C f\,dx,\qquad\int_{-C}f\,dy=-\int_C f\,dy\]</div>
+<ul>
+<li>中文：<strong>弧长积分不看方向</strong>（<span class="arithmatex">\(\Delta s_i&gt;0\)</span> 恒正）；<strong>对 <span class="arithmatex">\(x,y\)</span> 的积分反向要变号</strong>（<span class="arithmatex">\(\Delta x_i\)</span> 换符号）。因此对坐标/对向量场的曲线积分必须先指明<strong><em>定向</em></strong>。</li>
+</ul>
+</div>
+<h3 id="23-line-integrals-in-space">2.3 Line integrals in space<a class="headerlink" href="#23-line-integrals-in-space" title="本节链接">&para;</a></h3>
+<p>For a smooth space curve <span class="arithmatex">\(\mathbf r(t)=\langle x(t),y(t),z(t)\rangle\)</span>, <span class="arithmatex">\(a\le t\le b\)</span>:</p>
+<div class="arithmatex">\[\int_C f(x,y,z)\,ds=\int_a^b f\bigl(\mathbf r(t)\bigr)\,|\mathbf r'(t)|\,dt,\qquad \int_C P\,dx+Q\,dy+R\,dz\ \text{defined analogously.}\]</div>
+<ul>
+<li>记忆：统一写成紧凑形式 <span class="arithmatex">\(\int_a^b f(\mathbf r(t))\,|\mathbf r'(t)|\,dt\)</span>——平面与空间<strong>同一公式</strong>。</li>
+</ul>
+<h2 id="3-line-integrals-of-vector-fields">3. Line Integrals of Vector Fields (向量场的曲线积分)<a class="headerlink" href="#3-line-integrals-of-vector-fields" title="本节链接">&para;</a></h2>
+<p><strong>Motivation — work (功)</strong>：常力沿直线做功 <span class="arithmatex">\(W=\mathbf F\cdot\mathbf D\)</span>（§12.3）。对变力 <span class="arithmatex">\(\mathbf F\)</span> 沿曲线 <span class="arithmatex">\(C\)</span>：把 <span class="arithmatex">\(C\)</span> 切成小弧，在每小弧上力近似为常量 <span class="arithmatex">\(\mathbf F(x_i^*,y_i^*,z_i^*)\)</span>、位移近似为 <span class="arithmatex">\(\Delta s_i\,\mathbf T(x_i^*,y_i^*,z_i^*)\)</span>（<em><span class="arithmatex">\(\mathbf T\)</span></em> 为单位切向量），故 <span class="arithmatex">\(W\approx\sum\mathbf F\cdot\mathbf T\,\Delta s_i\to\int_C\mathbf F\cdot\mathbf T\,ds\)</span>。</p>
+<div class="admonition note">
+<p class="admonition-title">📌 Definition — line integral of a vector field</p>
+<p>Let <span class="arithmatex">\(\mathbf F\)</span> be a continuous vector field on a smooth curve <span class="arithmatex">\(C\)</span>: <span class="arithmatex">\(\mathbf r(t)\)</span>, <span class="arithmatex">\(a\le t\le b\)</span>. The <strong>line integral of <span class="arithmatex">\(\mathbf F\)</span> along <span class="arithmatex">\(C\)</span></strong> is</p>
+<div class="arithmatex">\[\int_C\mathbf F\cdot d\mathbf r=\int_a^b\mathbf F\bigl(\mathbf r(t)\bigr)\cdot\mathbf r'(t)\,dt=\int_C\mathbf F\cdot\mathbf T\,ds\]</div>
+<ul>
+<li>中文：三种写法等价——<span class="arithmatex">\(\mathbf F\cdot\mathbf T\,ds=\mathbf F\cdot\dfrac{\mathbf r'}{|\mathbf r'|}\,|\mathbf r'|\,dt=\mathbf F\cdot\mathbf r'\,dt=\mathbf F\cdot d\mathbf r\)</span>。物理意义：<strong><em>力场沿曲线做的功</em></strong>，只有<strong>切向分量</strong>做功。</li>
+</ul>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">🔑 Three equivalent notations (三位一体)</p>
+<p>With <span class="arithmatex">\(\mathbf F=\langle P,Q,R\rangle\)</span>:</p>
+<div class="arithmatex">\[\int_C\mathbf F\cdot d\mathbf r=\int_C\mathbf F\cdot\mathbf T\,ds=\int_C P\,dx+Q\,dy+R\,dz\]</div>
+<ul>
+<li>中文：<strong>向量形式、切向分量形式、对坐标形式是同一个积分</strong>。看到 <span class="arithmatex">\(\int_C P\,dx+Q\,dy+R\,dz\)</span> 就应立刻想到向量场 <span class="arithmatex">\(\langle P,Q,R\rangle\)</span>，反之亦然。由 §2.2，<strong><em>反向则变号</em></strong>：<span class="arithmatex">\(\int_{-C}\mathbf F\cdot d\mathbf r=-\int_C\mathbf F\cdot d\mathbf r\)</span>。</li>
+</ul>
+</div>
+<h3 id="31-what-a-line-integral-really-is">3.1 What a line integral really is (线积分的本质)<a class="headerlink" href="#31-what-a-line-integral-really-is" title="本节链接">&para;</a></h3>
+<div class="admonition abstract">
+<p class="admonition-title">🧭 The whole idea in one paragraph</p>
+<p>Every integral follows the same recipe: <strong>chop</strong> the domain into small pieces, <strong>multiply</strong> a local quantity by the size of each piece, <strong>add</strong>, and take the limit. A line integral runs this recipe along a curve. The two kinds differ only in what "the size of a piece" means: its <strong>length</strong> <span class="arithmatex">\(\Delta s\)</span> (a number) for <span class="arithmatex">\(\int_Cf\,ds\)</span>, or its <strong>displacement</strong> <span class="arithmatex">\(\Delta\mathbf r\)</span> (a vector, combined with <span class="arithmatex">\(\mathbf F\)</span> by a dot product) for <span class="arithmatex">\(\int_C\mathbf F\cdot d\mathbf r\)</span>.</p>
+<ul>
+<li>中文：所有积分都是"<strong>切分、相乘、求和、取极限</strong>"。线积分把这个配方从区间搬到曲线上。两类线积分唯一的区别是每一小段的"大小"用什么量：用<strong>长度</strong> <span class="arithmatex">\(\Delta s\)</span>（一个数），还是用<strong>位移</strong> <span class="arithmatex">\(\Delta\mathbf r\)</span>（一个向量，与 <span class="arithmatex">\(\mathbf F\)</span> 做点积）。理解了这一点，所有公式都只是在计算"这一小段贡献多少"。</li>
+</ul>
+</div>
+<h4 id="the-two-kinds-side-by-side">The two kinds side by side (两类线积分对照)<a class="headerlink" href="#the-two-kinds-side-by-side" title="本节链接">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><span class="arithmatex">\(\int_Cf\,ds\)</span></th>
+<th><span class="arithmatex">\(\int_C\mathbf F\cdot d\mathbf r\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每一小段的"大小"</td>
+<td>长度 <span class="arithmatex">\(\Delta s_i&gt;0\)</span></td>
+<td>位移 <span class="arithmatex">\(\Delta\mathbf r_i\approx\mathbf T\,\Delta s_i\)</span></td>
+</tr>
+<tr>
+<td>每一小段的贡献</td>
+<td><span class="arithmatex">\(f\times\)</span>长度</td>
+<td><span class="arithmatex">\(\mathbf F\)</span> 沿路径方向的分量 <span class="arithmatex">\(\times\)</span> 长度</td>
+</tr>
+<tr>
+<td>几何意义（<span class="arithmatex">\(f\ge0\)</span>）</td>
+<td>以 <span class="arithmatex">\(C\)</span> 为底、高为 <span class="arithmatex">\(f\)</span> 的"幕墙"面积</td>
+<td>沿路径累积的"顺着走的程度"</td>
+</tr>
+<tr>
+<td>物理意义</td>
+<td>线密度为 <span class="arithmatex">\(f\)</span> 的细丝的质量</td>
+<td>力做的功；<span class="arithmatex">\(C\)</span> 闭合时是流体的<strong>环量 (circulation)</strong></td>
+</tr>
+<tr>
+<td>反向走</td>
+<td>不变</td>
+<td>变号</td>
+</tr>
+<tr>
+<td>计算</td>
+<td><span class="arithmatex">\(\int_a^bf(\mathbf r(t))\,\lvert\mathbf r'(t)\rvert\,dt\)</span></td>
+<td><span class="arithmatex">\(\int_a^b\mathbf F(\mathbf r(t))\cdot\mathbf r'(t)\,dt\)</span></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>They are one idea, not two.</strong> Since <span class="arithmatex">\(d\mathbf r=\mathbf T\,ds\)</span>, the vector line integral is the scalar line integral of the <strong>tangential component</strong>: <span class="arithmatex">\(\int_C\mathbf F\cdot d\mathbf r=\int_C(\mathbf F\cdot\mathbf T)\,ds\)</span>. So <span class="arithmatex">\(\int_C\mathbf F\cdot d\mathbf r\)</span> only "sees" the part of <span class="arithmatex">\(\mathbf F\)</span> along the path; the part perpendicular to the path contributes nothing. 中文：向量场线积分就是把"切向分量 <span class="arithmatex">\(\mathbf F\cdot\mathbf T\)</span>"当作被积函数的弧长积分，所以垂直于路径的分量完全不起作用。</li>
+<li><strong>Walking in the wind (顶风顺风的比喻)</strong>：沿路径走，风就是 <span class="arithmatex">\(\mathbf F\)</span>。顺风的路段贡献为正，顶风的路段贡献为负，横风（垂直于路径）贡献为零。<span class="arithmatex">\(\int_C\mathbf F\cdot d\mathbf r\)</span> 就是全程"被风推了多少"。</li>
+<li><em>Example</em>：沿单位圆逆时针一圈，<span class="arithmatex">\(\mathbf r(t)=\langle\cos t,\sin t\rangle\)</span>。旋转场 <span class="arithmatex">\(\mathbf F=\langle-y,x\rangle\)</span> 处处与路径同向，<span class="arithmatex">\(\mathbf F\cdot\mathbf r'=\sin^2t+\cos^2t=1\)</span>，积分为 <span class="arithmatex">\(2\pi\)</span>；径向场 <span class="arithmatex">\(\mathbf G=\langle x,y\rangle\)</span> 处处与路径垂直，<span class="arithmatex">\(\mathbf G\cdot\mathbf r'=0\)</span>，积分为 <span class="arithmatex">\(0\)</span>。两个场大小一样，线积分却完全不同：<strong>线积分量的不是场有多强，而是场有多"顺着路径"</strong>。</li>
+</ul>
+<h4 id="theorem-independence-of-parametrization">Theorem: independence of parametrization (与参数化无关)<a class="headerlink" href="#theorem-independence-of-parametrization" title="本节链接">&para;</a></h4>
+<div class="admonition note">
+<p class="admonition-title">📌 Theorem</p>
+<p>Let <span class="arithmatex">\(\mathbf r(t)\)</span>, <span class="arithmatex">\(a\le t\le b\)</span>, parametrize <span class="arithmatex">\(C\)</span>, and let <span class="arithmatex">\(\tilde{\mathbf r}(u)=\mathbf r(\varphi(u))\)</span>, <span class="arithmatex">\(c\le u\le d\)</span>, where <span class="arithmatex">\(\varphi\)</span> is continuously differentiable with <span class="arithmatex">\(\varphi'(u)\neq0\)</span> and maps <span class="arithmatex">\([c,d]\)</span> onto <span class="arithmatex">\([a,b]\)</span>. If <span class="arithmatex">\(\varphi'&gt;0\)</span> (same orientation), then both <span class="arithmatex">\(\int_Cf\,ds\)</span> and <span class="arithmatex">\(\int_C\mathbf F\cdot d\mathbf r\)</span> are unchanged. If <span class="arithmatex">\(\varphi'&lt;0\)</span> (reversed orientation), <span class="arithmatex">\(\int_Cf\,ds\)</span> is unchanged and <span class="arithmatex">\(\int_C\mathbf F\cdot d\mathbf r\)</span> changes sign.</p>
+</div>
+<p><strong>Proof.</strong> By the Chain Rule, <span class="arithmatex">\(\tilde{\mathbf r}'(u)=\mathbf r'(\varphi(u))\,\varphi'(u)\)</span>.</p>
+<p><em>Vector case.</em> <span class="arithmatex">\(\int_c^d\mathbf F(\tilde{\mathbf r}(u))\cdot\tilde{\mathbf r}'(u)\,du=\int_c^d\mathbf F(\mathbf r(\varphi(u)))\cdot\mathbf r'(\varphi(u))\,\varphi'(u)\,du\)</span>. Substitute <span class="arithmatex">\(t=\varphi(u)\)</span>, <span class="arithmatex">\(dt=\varphi'(u)\,du\)</span>. If <span class="arithmatex">\(\varphi'&gt;0\)</span> the limits become <span class="arithmatex">\(a\)</span> to <span class="arithmatex">\(b\)</span> and we recover <span class="arithmatex">\(\int_a^b\mathbf F(\mathbf r(t))\cdot\mathbf r'(t)\,dt\)</span>. If <span class="arithmatex">\(\varphi'&lt;0\)</span> the limits become <span class="arithmatex">\(b\)</span> to <span class="arithmatex">\(a\)</span>, which is the negative of that integral.</p>
+<p><em>Arc-length case.</em> <span class="arithmatex">\(|\tilde{\mathbf r}'(u)|=|\mathbf r'(\varphi(u))|\,|\varphi'(u)|\)</span>. If <span class="arithmatex">\(\varphi'&gt;0\)</span> the same substitution gives <span class="arithmatex">\(\int_a^bf(\mathbf r(t))\,|\mathbf r'(t)|\,dt\)</span>. If <span class="arithmatex">\(\varphi'&lt;0\)</span>, then <span class="arithmatex">\(|\varphi'|=-\varphi'\)</span> and the limits become <span class="arithmatex">\(b\)</span> to <span class="arithmatex">\(a\)</span>; the two minus signs cancel, so the value is again <span class="arithmatex">\(\int_a^bf(\mathbf r(t))\,|\mathbf r'(t)|\,dt\)</span>. <span class="arithmatex">\(\blacksquare\)</span></p>
+<ul>
+<li>中文：参数 <span class="arithmatex">\(t\)</span> 只是一个"时钟"，记录你<strong>怎么走</strong>这条路；<span class="arithmatex">\(ds\)</span> 和 <span class="arithmatex">\(d\mathbf r\)</span> 量的是<strong>路本身</strong>。走得快，每一小段用的时间短，但速度因子 <span class="arithmatex">\(|\mathbf r'|\)</span> 或 <span class="arithmatex">\(\mathbf r'\)</span> 恰好补回来，这正是链式法则。只有方向会影响 <span class="arithmatex">\(d\mathbf r\)</span>（位移有方向），不影响 <span class="arithmatex">\(ds\)</span>（长度永远为正）。这条定理也解释了 §2.2 方向规则的来源。</li>
+</ul>
+<h4 id="the-ftli-as-adding-up-small-changes-ftli">The FTLI as adding up small changes (FTLI 的本质：小变化相加)<a class="headerlink" href="#the-ftli-as-adding-up-small-changes-ftli" title="本节链接">&para;</a></h4>
+<p>If <span class="arithmatex">\(\mathbf F=\nabla f\)</span>, each piece contributes <span class="arithmatex">\(\nabla f\cdot\Delta\mathbf r\approx\Delta f\)</span>, the change of <span class="arithmatex">\(f\)</span> across that piece (linear approximation, <a href="../../Partial%20Derivatives/Partial%20Derivatives%20and%20Tangent%20Planes/">§14.4</a>). Adding the small changes along the path <strong>telescopes</strong>: <span class="arithmatex">\(\sum\Delta f=f(\text{end})-f(\text{start})\)</span>. This is exactly the content of §4.</p>
+<ul>
+<li>中文：对梯度场，每一小段的贡献就是 <span class="arithmatex">\(f\)</span> 在这一小段上的<strong>增量</strong>，全程加起来只剩"终点减起点"。就像爬山时累计的海拔变化只取决于起点和终点的海拔，和走哪条路无关。</li>
+<li>非保守场没有这样的"海拔函数"。上面的旋转场 <span class="arithmatex">\(\langle-y,x\rangle\)</span> 绕一圈积出 <span class="arithmatex">\(2\pi\)</span>，就像一座永远向上、却回到原地的旋转楼梯，所以它不可能是任何函数的梯度。</li>
+</ul>
+<h4 id="beyond-math-11-differential-forms">Beyond Math 11: differential forms (更高视角：微分形式)<a class="headerlink" href="#beyond-math-11-differential-forms" title="本节链接">&para;</a></h4>
+<div class="admonition info">
+<p class="admonition-title">🔭 Line integrals integrate 1-forms</p>
+<p>The expression <span class="arithmatex">\(P\,dx+Q\,dy+R\,dz\)</span> is a <strong>differential 1-form</strong>: a machine that takes a small displacement <span class="arithmatex">\(\Delta\mathbf r\)</span> and returns the number <span class="arithmatex">\(P\,\Delta x+Q\,\Delta y+R\,\Delta z\)</span>. A line integral is the natural way to integrate a 1-form over an <strong>oriented curve</strong>, which is why orientation matters and parametrization does not. Conservative fields correspond to <strong>exact</strong> forms <span class="arithmatex">\(df\)</span>, and the FTLI reads <span class="arithmatex">\(\int_C df=f(\text{end})-f(\text{start})\)</span>. The FTC, the FTLI, Green's, Stokes' and the Divergence Theorems are all special cases of the <strong>generalized Stokes theorem</strong> <span class="arithmatex">\(\int_{\partial M}\omega=\int_M d\omega\)</span> (see the capstone table in <a href="../Stokes%27%20Theorem%20and%20the%20Divergence%20Theorem/">4. Stokes' Theorem and the Divergence Theorem</a>). The vortex field in the FAQ below is "closed but not exact" on the plane minus the origin; measuring that failure is the starting point of de Rham cohomology. 课外拓展，证明略。</p>
+</div>
+<h2 id="4-the-fundamental-theorem-for-line-integrals-163">4. The Fundamental Theorem for Line Integrals — §16.3<a class="headerlink" href="#4-the-fundamental-theorem-for-line-integrals-163" title="本节链接">&para;</a></h2>
+<h4 id="fundamental-theorem-for-line-integrals-ftli">Fundamental Theorem for Line Integrals (FTLI)<a class="headerlink" href="#fundamental-theorem-for-line-integrals-ftli" title="本节链接">&para;</a></h4>
+<div class="admonition note">
+<p class="admonition-title">📌 Theorem</p>
+<p>Let <span class="arithmatex">\(C\)</span> be a smooth curve given by <span class="arithmatex">\(\mathbf r(t)\)</span>, <span class="arithmatex">\(a\le t\le b\)</span>, and let <span class="arithmatex">\(f\)</span> be a differentiable function of two or three variables whose gradient <span class="arithmatex">\(\nabla f\)</span> is continuous on <span class="arithmatex">\(C\)</span>. Then</p>
+<div class="arithmatex">\[\int_C\nabla f\cdot d\mathbf r=f\bigl(\mathbf r(b)\bigr)-f\bigl(\mathbf r(a)\bigr)\]</div>
+<ul>
+<li>中文：<strong>曲线积分基本定理</strong>——梯度场的曲线积分 <span class="arithmatex">\(=\)</span> 势函数在终点、起点的差，<strong><em>与路径无关</em></strong>。与 FTC <span class="arithmatex">\(\int_a^b F'(x)\,dx=F(b)-F(a)\)</span> 完全平行：<span class="arithmatex">\(\nabla f\)</span> 是「导数」，端点值之差是「答案」。</li>
+</ul>
+</div>
+<p><strong>Proof.</strong> By the definition and the <strong>Chain Rule (链式法则)</strong> (§14.5),</p>
+<div class="arithmatex">\[\int_C\nabla f\cdot d\mathbf r=\int_a^b\nabla f(\mathbf r(t))\cdot\mathbf r'(t)\,dt=\int_a^b\left(\frac{\partial f}{\partial x}\frac{dx}{dt}+\frac{\partial f}{\partial y}\frac{dy}{dt}+\frac{\partial f}{\partial z}\frac{dz}{dt}\right)dt=\int_a^b\frac{d}{dt}\,f\bigl(\mathbf r(t)\bigr)\,dt.\]</div>
+<p>The integrand is the derivative of the single-variable function <span class="arithmatex">\(t\mapsto f(\mathbf r(t))\)</span>, so the <strong>FTC</strong> gives <span class="arithmatex">\(f(\mathbf r(b))-f(\mathbf r(a))\)</span>. For a piecewise-smooth <span class="arithmatex">\(C\)</span>, apply this on each smooth piece and telescope. <span class="arithmatex">\(\blacksquare\)</span></p>
+<h3 id="41-path-independence-and-closed-curves">4.1 Path independence and closed curves<a class="headerlink" href="#41-path-independence-and-closed-curves" title="本节链接">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">📌 Definition</p>
+<p><span class="arithmatex">\(\int_C\mathbf F\cdot d\mathbf r\)</span> is <strong>independent of path (与路径无关)</strong> in a domain <span class="arithmatex">\(D\)</span> if <span class="arithmatex">\(\int_{C_1}\mathbf F\cdot d\mathbf r=\int_{C_2}\mathbf F\cdot d\mathbf r\)</span> for <strong>any</strong> two paths <span class="arithmatex">\(C_1,C_2\)</span> in <span class="arithmatex">\(D\)</span> with the same initial and terminal points. A curve is <strong>closed (闭曲线)</strong> if its terminal point coincides with its initial point: <span class="arithmatex">\(\mathbf r(b)=\mathbf r(a)\)</span>.</p>
+</div>
+<h4 id="theorem-path-independence-iff-zero-on-closed-loops">Theorem — path independence <span class="arithmatex">\(\iff\)</span> zero on closed loops<a class="headerlink" href="#theorem-path-independence-iff-zero-on-closed-loops" title="本节链接">&para;</a></h4>
+<div class="admonition note">
+<p class="admonition-title">📌 Theorem</p>
+<p><span class="arithmatex">\(\displaystyle\int_C\mathbf F\cdot d\mathbf r\)</span> is independent of path in <span class="arithmatex">\(D\)</span> <span class="arithmatex">\(\iff\)</span> <span class="arithmatex">\(\displaystyle\oint_C\mathbf F\cdot d\mathbf r=0\)</span> for <strong>every</strong> closed path <span class="arithmatex">\(C\)</span> in <span class="arithmatex">\(D\)</span>.</p>
+</div>
+<p><strong>Proof.</strong> (<span class="arithmatex">\(\Rightarrow\)</span>) Let <span class="arithmatex">\(C\)</span> be closed, from <span class="arithmatex">\(A\)</span> back to <span class="arithmatex">\(A\)</span>. Pick any point <span class="arithmatex">\(B\)</span> on <span class="arithmatex">\(C\)</span>, splitting <span class="arithmatex">\(C\)</span> into <span class="arithmatex">\(C_1\)</span> (from <span class="arithmatex">\(A\)</span> to <span class="arithmatex">\(B\)</span>) and <span class="arithmatex">\(C_2\)</span> (from <span class="arithmatex">\(B\)</span> to <span class="arithmatex">\(A\)</span>). Then <span class="arithmatex">\(-C_2\)</span> also runs from <span class="arithmatex">\(A\)</span> to <span class="arithmatex">\(B\)</span>, so path independence gives</p>
+<div class="arithmatex">\[\oint_C\mathbf F\cdot d\mathbf r=\int_{C_1}\mathbf F\cdot d\mathbf r+\int_{C_2}\mathbf F\cdot d\mathbf r=\int_{C_1}\mathbf F\cdot d\mathbf r-\int_{-C_2}\mathbf F\cdot d\mathbf r=0.\]</div>
+<p>(<span class="arithmatex">\(\Leftarrow\)</span>) Let <span class="arithmatex">\(C_1,C_2\)</span> both run from <span class="arithmatex">\(A\)</span> to <span class="arithmatex">\(B\)</span> in <span class="arithmatex">\(D\)</span>. Then <span class="arithmatex">\(C=C_1\cup(-C_2)\)</span> is a closed path, so</p>
+<div class="arithmatex">\[0=\oint_C\mathbf F\cdot d\mathbf r=\int_{C_1}\mathbf F\cdot d\mathbf r-\int_{C_2}\mathbf F\cdot d\mathbf r,\]</div>
+<p>i.e. the two integrals agree. <span class="arithmatex">\(\blacksquare\)</span></p>
+<h4 id="theorem-path-independence-rightarrow-conservative">Theorem — path independence <span class="arithmatex">\(\Rightarrow\)</span> conservative<a class="headerlink" href="#theorem-path-independence-rightarrow-conservative" title="本节链接">&para;</a></h4>
+<div class="admonition note">
+<p class="admonition-title">📌 Theorem</p>
+<p>Suppose <span class="arithmatex">\(\mathbf F\)</span> is continuous on an <strong>open connected</strong> region <span class="arithmatex">\(D\)</span>. If <span class="arithmatex">\(\int_C\mathbf F\cdot d\mathbf r\)</span> is independent of path in <span class="arithmatex">\(D\)</span>, then <span class="arithmatex">\(\mathbf F\)</span> is conservative on <span class="arithmatex">\(D\)</span>: there exists <span class="arithmatex">\(f\)</span> with <span class="arithmatex">\(\nabla f=\mathbf F\)</span>.</p>
+<ul>
+<li>中文：思路是<strong><em>用积分造势函数</em></strong>：固定基点 <span class="arithmatex">\(A\)</span>，定义 <span class="arithmatex">\(f(x,y)=\int_A^{(x,y)}\mathbf F\cdot d\mathbf r\)</span>（与路径无关故良定义），再用「最后一小段走水平/竖直线」证明 <span class="arithmatex">\(f_x=P,\ f_y=Q\)</span>。证明略，详见 Stewart §16.3 Theorem 4。</li>
+</ul>
+</div>
+<ul>
+<li>合并三个定理：在 open connected <span class="arithmatex">\(D\)</span> 上，<strong><em>conservative <span class="arithmatex">\(\iff\)</span> path independent <span class="arithmatex">\(\iff\)</span> 所有闭路积分为 <span class="arithmatex">\(0\)</span></em></strong>。</li>
+</ul>
+<h3 id="42-a-test-for-conservative-fields">4.2 A test for conservative fields<a class="headerlink" href="#42-a-test-for-conservative-fields" title="本节链接">&para;</a></h3>
+<h4 id="theorem-necessity-p_yq_x">Theorem — necessity: <span class="arithmatex">\(P_y=Q_x\)</span><a class="headerlink" href="#theorem-necessity-p_yq_x" title="本节链接">&para;</a></h4>
+<div class="admonition note">
+<p class="admonition-title">📌 Theorem</p>
+<p>If <span class="arithmatex">\(\mathbf F=P\,\mathbf i+Q\,\mathbf j\)</span> is conservative on <span class="arithmatex">\(D\)</span>, where <span class="arithmatex">\(P,Q\)</span> have continuous first-order partial derivatives on <span class="arithmatex">\(D\)</span>, then throughout <span class="arithmatex">\(D\)</span></p>
+<div class="arithmatex">\[\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}\]</div>
+</div>
+<p><strong>Proof.</strong> Since <span class="arithmatex">\(\mathbf F=\nabla f\)</span>, we have <span class="arithmatex">\(P=f_x\)</span> and <span class="arithmatex">\(Q=f_y\)</span>. Because <span class="arithmatex">\(P,Q\)</span> have continuous first partials, <span class="arithmatex">\(f\)</span> has continuous second partials, so <strong>Clairaut's Theorem</strong> applies:</p>
+<div class="arithmatex">\[\frac{\partial P}{\partial y}=f_{xy}=f_{yx}=\frac{\partial Q}{\partial x}.\qquad\blacksquare\]</div>
+<div class="admonition note">
+<p class="admonition-title">📌 Definition — connected &amp; simply-connected</p>
+<ul>
+<li>A <strong>simple curve (简单曲线)</strong> does not intersect itself between its endpoints.</li>
+<li>An open region <span class="arithmatex">\(D\)</span> is <strong>connected (连通)</strong> if any two points of <span class="arithmatex">\(D\)</span> can be joined by a path lying in <span class="arithmatex">\(D\)</span>.</li>
+<li>A connected region <span class="arithmatex">\(D\)</span> is <strong>simply-connected (单连通)</strong> if every simple closed curve in <span class="arithmatex">\(D\)</span> encloses only points of <span class="arithmatex">\(D\)</span>.</li>
+<li>中文：单连通 = <strong>没有洞、不是几块拼的</strong>。圆盘单连通；圆环 (annulus)、去掉一点的平面都<strong><em>不</em></strong>单连通。</li>
+</ul>
+</div>
+<h4 id="theorem-sufficiency-on-simply-connected-regions">Theorem — sufficiency on simply-connected regions<a class="headerlink" href="#theorem-sufficiency-on-simply-connected-regions" title="本节链接">&para;</a></h4>
+<div class="admonition note">
+<p class="admonition-title">📌 Theorem</p>
+<p>Let <span class="arithmatex">\(\mathbf F=P\,\mathbf i+Q\,\mathbf j\)</span> on an <strong>open simply-connected</strong> region <span class="arithmatex">\(D\)</span>, with <span class="arithmatex">\(P,Q\)</span> having continuous first-order partials and</p>
+<div class="arithmatex">\[\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}\quad\text{throughout }D.\]</div>
+<p>Then <span class="arithmatex">\(\mathbf F\)</span> is conservative.</p>
+<ul>
+<li>中文：这是上一定理的<strong>逆命题</strong>，多了「单连通」假设——<strong><em>不可省略</em></strong>（反例见易错点）。其证明要用 <a href="../Green%27s%20Theorem%2C%20Curl%20and%20Divergence/">Green's Theorem</a>，故 Stewart 到 §16.4 才补证。三维版本（<span class="arithmatex">\(\operatorname{curl}\mathbf F=\mathbf 0\)</span> ⟹ 保守）见同一篇笔记 §16.5。</li>
+</ul>
+</div>
+<h3 id="43-reconstructing-a-potential-function">4.3 Reconstructing a potential function (求势函数的标准流程)<a class="headerlink" href="#43-reconstructing-a-potential-function" title="本节链接">&para;</a></h3>
+<div class="admonition example">
+<p class="admonition-title">✏️ Worked pattern — <span class="arithmatex">\(\mathbf F=(3+2xy)\,\mathbf i+(x^2-3y^2)\,\mathbf j\)</span></p>
+<ol>
+<li><strong>Check</strong>: <span class="arithmatex">\(P_y=2x=Q_x\)</span>，且 <span class="arithmatex">\(\mathbf F\)</span> 定义在全平面 <span class="arithmatex">\(\mathbb R^2\)</span>（open, simply-connected）⟹ conservative。</li>
+<li><strong>Integrate <span class="arithmatex">\(P\)</span> in <span class="arithmatex">\(x\)</span></strong>: <span class="arithmatex">\(f(x,y)=\int(3+2xy)\,dx=3x+x^2y+g(y)\)</span> — <strong><em>积分“常数”是 <span class="arithmatex">\(y\)</span> 的函数 <span class="arithmatex">\(g(y)\)</span></em></strong>。</li>
+<li><strong>Differentiate in <span class="arithmatex">\(y\)</span> and match <span class="arithmatex">\(Q\)</span></strong>: <span class="arithmatex">\(f_y=x^2+g'(y)\stackrel{!}{=}x^2-3y^2\Rightarrow g'(y)=-3y^2\Rightarrow g(y)=-y^3+K\)</span>。</li>
+<li><strong>Conclude</strong>: <span class="arithmatex">\(f(x,y)=3x+x^2y-y^3+K\)</span>。</li>
+<li><strong>Use it</strong>: 沿任何从 <span class="arithmatex">\(\mathbf r(0)\)</span> 到 <span class="arithmatex">\(\mathbf r(1)\)</span> 的曲线，<span class="arithmatex">\(\int_C\mathbf F\cdot d\mathbf r=f(\text{end})-f(\text{start})\)</span>，<strong><em>完全不用参数化曲线</em></strong>。</li>
+<li>三元情形同理：对 <span class="arithmatex">\(x\)</span> 积分得 <span class="arithmatex">\(f=\cdots+g(y,z)\)</span>，再依次用 <span class="arithmatex">\(f_y=Q\)</span>、<span class="arithmatex">\(f_z=R\)</span> 确定 <span class="arithmatex">\(g\)</span>。若第 3 步出现含 <span class="arithmatex">\(x\)</span> 的项无法消去，说明场<strong><em>不保守</em></strong>。</li>
+</ol>
+</div>
+<h3 id="44-application-conservation-of-energy">4.4 Application — conservation of energy (能量守恒)<a class="headerlink" href="#44-application-conservation-of-energy" title="本节链接">&para;</a></h3>
+<p>Let <span class="arithmatex">\(\mathbf F\)</span> be a force field moving an object along <span class="arithmatex">\(C:\mathbf r(t)\)</span>, <span class="arithmatex">\(a\le t\le b\)</span>, with <span class="arithmatex">\(A=\mathbf r(a)\)</span>, <span class="arithmatex">\(B=\mathbf r(b)\)</span>. By <strong>Newton's Second Law</strong> <span class="arithmatex">\(\mathbf F(\mathbf r(t))=m\,\mathbf r''(t)\)</span>, the work is</p>
+<div class="arithmatex">\[W=\int_C\mathbf F\cdot d\mathbf r=\int_a^b m\,\mathbf r''\cdot\mathbf r'\,dt=\frac m2\int_a^b\frac{d}{dt}\bigl|\mathbf r'(t)\bigr|^2dt=\frac m2\Bigl(|\mathbf v(b)|^2-|\mathbf v(a)|^2\Bigr)=K(B)-K(A),\]</div>
+<p>where <span class="arithmatex">\(K=\tfrac12m|\mathbf v|^2\)</span> is <strong>kinetic energy (动能)</strong>——<strong><em>功 <span class="arithmatex">\(=\)</span> 动能变化</em></strong>。</p>
+<p>If moreover <span class="arithmatex">\(\mathbf F\)</span> is conservative, define <strong>potential energy (势能)</strong> <span class="arithmatex">\(P=-f\)</span> (so <span class="arithmatex">\(\mathbf F=-\nabla P\)</span>); FTLI gives <span class="arithmatex">\(W=f(B)-f(A)=P(A)-P(B)\)</span>. Equating the two expressions:</p>
+<div class="arithmatex">\[K(A)+P(A)=K(B)+P(B)\]</div>
+<ul>
+<li>中文：保守力场中<strong><em>动能 <span class="arithmatex">\(+\)</span> 势能守恒</em></strong>——这就是 "conservative" 一词的来历。<span class="arithmatex">\(\blacksquare\)</span></li>
+</ul>
+<h2 id="faq">常见易错点 / FAQ<a class="headerlink" href="#faq" title="本节链接">&para;</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">⚠️ 易错点</p>
+<ul>
+<li><strong>算 <span class="arithmatex">\(\int_C f\,ds\)</span> 忘乘 <span class="arithmatex">\(|\mathbf r'(t)|\)</span></strong>：<span class="arithmatex">\(ds\neq dt\)</span>！必须 <span class="arithmatex">\(ds=|\mathbf r'(t)|\,dt\)</span>。同理面积分里是 <span class="arithmatex">\(|\mathbf r_u\times\mathbf r_v|\)</span>。</li>
+<li>
+<p><strong>只验 <span class="arithmatex">\(P_y=Q_x\)</span> 就断定保守</strong>：还需定义域<strong>单连通</strong>。反例（涡旋场）：</p>
+<div class="arithmatex">\[\mathbf F=\Bigl\langle\frac{-y}{x^2+y^2},\ \frac{x}{x^2+y^2}\Bigr\rangle\quad\text{满足 }P_y=Q_x\ \text{处处成立（}(0,0)\text{ 除外）},\]</div>
+<p>但沿单位圆 <span class="arithmatex">\(\oint_C\mathbf F\cdot d\mathbf r=2\pi\neq0\)</span>，故在 <span class="arithmatex">\(\mathbb R^2\setminus\{(0,0)\}\)</span>（有洞，非单连通）上<strong><em>不保守</em></strong>。</p>
+</li>
+<li>
+<p><strong>方向</strong>：<span class="arithmatex">\(\int_{-C}f\,ds=\int_C f\,ds\)</span>，但 <span class="arithmatex">\(dx,dy,dz\)</span> 型与 <span class="arithmatex">\(\mathbf F\cdot d\mathbf r\)</span> 型<strong>反向变号</strong>。题目给「从 <span class="arithmatex">\((0,1)\)</span> 到 <span class="arithmatex">\((1,2)\)</span>」时参数化方向必须一致。</p>
+</li>
+<li><strong>FTLI 只对梯度场成立</strong>：一般场 <span class="arithmatex">\(\int_C\mathbf F\cdot d\mathbf r\)</span> 依赖路径，不能只代端点。先判保守，再享受捷径。</li>
+<li><strong>势函数的积分常数</strong>：对 <span class="arithmatex">\(x\)</span> 积分后的“常数”是 <span class="arithmatex">\(g(y)\)</span>（或 <span class="arithmatex">\(g(y,z)\)</span>），不是数字 <span class="arithmatex">\(C\)</span>。</li>
+</ul>
+</div>
+<div class="admonition question">
+<p class="admonition-title">❓ 常见问题</p>
+<ul>
+<li><em>线积分和普通定积分什么关系？</em> 取 <span class="arithmatex">\(C\)</span> 为 <span class="arithmatex">\(x\)</span> 轴上区间 <span class="arithmatex">\([a,b]\)</span>（<span class="arithmatex">\(\mathbf r(t)=\langle t,0\rangle\)</span>），则 <span class="arithmatex">\(\int_C f\,ds=\int_a^b f(x,0)\,dx\)</span>——普通积分是曲线积分的特例。</li>
+<li><em>为什么功只用切向分量？</em> 位移方向是切向；法向分量不产生位移方向的贡献（<span class="arithmatex">\(\mathbf F\cdot\mathbf T\)</span> 是 <span class="arithmatex">\(\mathbf F\)</span> 在运动方向上的投影）。</li>
+<li><em>换参数化会改变答案吗？</em> 不会（同向、单次遍历时）：曲线积分的值只依赖曲线与定向，这是代换法则的直接推论。证明见 §3.1。</li>
+<li><em>怎么快速判断一个场不保守？</em> ① <span class="arithmatex">\(P_y\neq Q_x\)</span>；② 找到一条闭路积分 <span class="arithmatex">\(\neq0\)</span>；③ 图像上箭头「绕圈」（沿某闭环处处顺着走）都说明不保守。</li>
+</ul>
+</div>
+<h2 id="recommended-exercises">推荐练习 (Recommended Exercises)<a class="headerlink" href="#recommended-exercises" title="本节链接">&para;</a></h2>
+<div class="admonition info">
+<p class="admonition-title">✏️ Stewart <em>Calculus</em> 9e — §16.1 / §16.2 / §16.3（课程指定题目）</p>
+<p><strong>基础 (Fundamentals)</strong> — 认识向量场、掌握参数化计算</p>
+<ul>
+<li>§16.1 <strong>1–10</strong>（画向量场，建立几何直觉）、<strong>11–18</strong>（场与图配对，练"看公式想图像"）</li>
+<li>§16.1 <strong>25–29</strong>（梯度场：求 <span class="arithmatex">\(\nabla f\)</span> 并与图形对照）</li>
+<li>§16.2 <strong>1–8</strong>（平面曲线上 <span class="arithmatex">\(ds\)</span> 型积分，练熟 <span class="arithmatex">\(ds=|\mathbf r'|dt\)</span>）、<strong>9–16</strong>（空间曲线与 <span class="arithmatex">\(dx,dy,dz\)</span> 型）</li>
+<li>§16.3 <strong>3–10</strong>（判定保守并求势函数——本节核心技能）</li>
+</ul>
+<p><strong>综合 (Consolidation)</strong> — 向量场积分与 FTLI</p>
+<ul>
+<li>§16.2 <strong>17</strong>、<strong>21–24</strong>（<span class="arithmatex">\(\int_C\mathbf F\cdot d\mathbf r\)</span> 的计算）</li>
+<li>§16.2 <strong>31a</strong>、<strong>32a</strong>、<strong>34a</strong>（结合具体场景列式计算）</li>
+<li>§16.3 <strong>12–20</strong>（求 <span class="arithmatex">\(f\)</span> 并用 FTLI 算积分，体会"免参数化"的捷径）</li>
+<li>§16.3 <strong>23–24</strong>（验证与路径无关）</li>
+</ul>
+<p><strong>挑战 (Challenge)</strong></p>
+<ul>
+<li>§16.2 <strong>36</strong>（细丝的质量与质心：物理应用）、<strong>41</strong>（变力做功）</li>
+<li>§16.3 <strong>25</strong>（用 FTLI 求功）、<strong>29–30</strong>（connected / simply-connected 概念辨析）</li>
+</ul>
+</div>
+<p><strong>关联</strong>：<a href="../Green%27s%20Theorem%2C%20Curl%20and%20Divergence/">2. Green's Theorem, Curl and Divergence</a>（<span class="arithmatex">\(\oint\)</span> 与二重积分的桥梁）· <a href="../Surface%20Integrals/">3. Surface Integrals</a> · <a href="../Stokes%27%20Theorem%20and%20the%20Divergence%20Theorem/">4. Stokes' Theorem and the Divergence Theorem</a>（五大定理的统一图景）· <a href="../../Vectors%20and%20Vector%20Functions/Arc%20Length%2C%20Curvature%2C%20and%20Motion%20in%20Space/">3. Arc Length, Curvature, and Motion in Space</a>（<span class="arithmatex">\(ds\)</span> 与弧长参数）· <a href="../../Vectors%20and%20Vector%20Functions/Vectors%2C%20the%20Dot%20Product%2C%20and%20the%20Cross%20Product/">Dot/Cross Products</a>（<span class="arithmatex">\(\mathbf F\cdot\mathbf T\)</span> 与功）。</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../../Multiple%20Integrals/Triple%20Integrals/" class="md-footer__link md-footer__link--prev" aria-label="上一页: Triple Integrals">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                Triple Integrals
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../Green%27s%20Theorem%2C%20Curl%20and%20Divergence/" class="md-footer__link md-footer__link--next" aria-label="下一页: Green&#39;s Theorem, Curl and Divergence">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                Green's Theorem, Curl and Divergence
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2025-2026 Yessi
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/Yessi-zzz" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://space.bilibili.com/290156913" target="_blank" rel="noopener" title="space.bilibili.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M488.6 104.1c16.7 18.1 24.4 39.7 23.3 65.7v202.4c-.4 26.4-9.2 48.1-26.5 65.1-17.2 17-39.1 25.9-65.5 26.7H92c-26.4-.8-48.2-9.8-65.3-27.2S.7 396.5 0 368.2V169.8c.8-26 9.7-47.6 26.7-65.7C43.8 87.8 65.5 78.8 92 78h29.4L96 52.2c-5.7-5.7-8.6-13-8.6-21.8S90.3 14.3 96 8.6 109 0 117.9 0s16.1 2.9 21.9 8.6L213.1 78h88l74.5-69.4C381.7 2.9 389.2 0 398 0s16.1 2.9 21.9 8.6c5.7 5.7 8.6 13 8.6 21.8s-2.9 16.1-8.6 21.8L394.6 78h29.3c26.4.8 48 9.8 64.7 26.1m-38.8 69.7c-.4-9.6-3.7-17.4-10.7-23.5-5.2-6.1-14-9.4-22.7-9.8H96c-9.6.4-17.4 3.7-23.6 9.8-6.1 6.1-9.4 13.9-9.8 23.5v194.4c0 9.2 3.3 17 9.8 23.5s14.4 9.8 23.6 9.8h320.4c9.2 0 17-3.3 23.3-9.8s9.7-14.3 10.1-23.5zm-264.3 42.7c6.3 6.3 9.7 14.1 10.1 23.2V273c-.4 9.2-3.7 16.9-9.8 23.2-6.2 6.3-14 9.5-23.6 9.5s-17.5-3.2-23.6-9.5-9.4-14-9.8-23.2v-33.3c.4-9.1 3.8-16.9 10.1-23.2s13.2-9.6 23.3-10c9.2.4 17 3.7 23.3 10m191.5 0c6.3 6.3 9.7 14.1 10.1 23.2V273c-.4 9.2-3.7 16.9-9.8 23.2s-14 9.5-23.6 9.5-17.4-3.2-23.6-9.5c-7-6.3-9.4-14-9.7-23.2v-33.3c.3-9.1 3.7-16.9 10-23.2s14.1-9.6 23.3-10c9.2.4 17 3.7 23.3 10"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.path", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "navigation.indexes", "navigation.footer", "content.code.copy", "content.code.annotate"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

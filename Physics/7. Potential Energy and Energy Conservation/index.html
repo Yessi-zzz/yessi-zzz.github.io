@@ -1,0 +1,5465 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Yessi 的个人网站：数学、物理和算法的学习笔记，还有在用的装备清单。">
+      
+      
+        <meta name="author" content="Yessi">
+      
+      
+        <link rel="canonical" href="https://yessi-zzz.github.io/Physics/7.%20Potential%20Energy%20and%20Energy%20Conservation/">
+      
+      
+        <link rel="prev" href="../6.%20Work%20and%20Kinetic%20Energy/">
+      
+      
+        <link rel="next" href="../8.%20Momentum%2C%20Impulse%2C%20and%20Collisions/">
+      
+      
+        
+      
+      
+        <link rel="alternate" type="application/rss+xml" title="RSS 订阅" href="../../feed_rss_created.xml">
+        <link rel="alternate" type="application/rss+xml" title="已更新内容的 RSS 订阅" href="../../feed_rss_updated.xml">
+      
+      <link rel="icon" href="../../images/ye-icon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>7. Potential Energy and Energy Conservation - Yessi的个人网站</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+SC:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Noto Sans SC";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#english-version" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="Yessi的个人网站" class="md-header__button md-logo" aria-label="Yessi的个人网站" data-md-component="logo">
+      
+  <img src="../../images/ye-icon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Yessi的个人网站
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              7. Potential Energy and Energy Conservation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="deep-orange"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="deep-orange"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Math/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  数学
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  物理
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../DP/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  算法和工具
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Yessi/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  装备
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Yessi的个人网站" class="md-nav__button md-logo" aria-label="Yessi的个人网站" data-md-component="logo">
+      
+  <img src="../../images/ye-icon.png" alt="logo">
+
+    </a>
+    Yessi的个人网站
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Math/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数学
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    数学
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    微积分
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    微积分
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_1" id="__nav_2_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Differentiation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Differentiation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Differentiation/The%20Mean%20Value%20Theorem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Mean Value Theorem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Differentiation/Taylor%27s%20Theorem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Taylor's Theorem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_2" id="__nav_2_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integrals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Integrals/Techniques%20of%20Integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Techniques of Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Integrals/Improper%20Integrals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Improper Integrals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Integrals/Area%20of%20a%20Surface%20of%20Revolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Area of a Surface of Revolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Integrals/Arc%20Length/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arc Length
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Integrals/Applications%20to%20Physics%20and%20Engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Applications to Physics and Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_3" id="__nav_2_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequences and Series
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sequences and Series
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Sequences%20and%20Series/Sequences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Sequences%20and%20Series/Existence%20of%20Sequence%20Limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Existence of Sequence Limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Sequences%20and%20Series/Infinite%20Series%20and%20Convergence%20Tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Infinite Series and Convergence Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Sequences%20and%20Series/Power%20Series%20and%20Taylor%20Series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Power Series and Taylor Series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_4" id="__nav_2_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parametric and Polar
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Parametric and Polar
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Parametric%20and%20Polar/Curves%20Defined%20by%20Parametric%20Equations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Curves Defined by Parametric Equations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Parametric%20and%20Polar/Calculus%20with%20Parametric%20Curves/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calculus with Parametric Curves
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Parametric%20and%20Polar/Polar%20Coordinates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polar Coordinates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Parametric%20and%20Polar/Areas%20and%20Lengths%20in%20Polar%20Coordinates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Areas and Lengths in Polar Coordinates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_5" id="__nav_2_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vectors and Vector Functions
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Vectors and Vector Functions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Vectors%20and%20Vector%20Functions/Vectors%2C%20the%20Dot%20Product%2C%20and%20the%20Cross%20Product/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vectors, the Dot Product, and the Cross Product
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Vectors%20and%20Vector%20Functions/Lines%2C%20Planes%2C%20and%20Quadric%20Surfaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lines, Planes, and Quadric Surfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Vectors%20and%20Vector%20Functions/Vector%20Functions%20and%20Their%20Calculus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Functions and Their Calculus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Vectors%20and%20Vector%20Functions/Arc%20Length%2C%20Curvature%2C%20and%20Motion%20in%20Space/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arc Length, Curvature, and Motion in Space
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_6" id="__nav_2_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Partial Derivatives
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Partial Derivatives
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Partial%20Derivatives/Functions%20of%20Several%20Variables%2C%20Limits%20and%20Continuity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functions of Several Variables, Limits and Continuity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Partial%20Derivatives/Partial%20Derivatives%20and%20Tangent%20Planes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Partial Derivatives and Tangent Planes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Partial%20Derivatives/The%20Chain%20Rule%20and%20Directional%20Derivatives/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Chain Rule and Directional Derivatives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Partial%20Derivatives/Maxima%2C%20Minima%2C%20and%20Lagrange%20Multipliers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maxima, Minima, and Lagrange Multipliers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_7" id="__nav_2_2_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multiple Integrals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Multiple Integrals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Multiple%20Integrals/Double%20Integrals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Double Integrals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Multiple%20Integrals/Applications%20of%20Double%20Integrals%20and%20Surface%20Area/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Applications of Double Integrals and Surface Area
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Multiple%20Integrals/Triple%20Integrals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Triple Integrals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_8" id="__nav_2_2_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Calculus
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Vector Calculus
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Vector%20Calculus/Vector%20Fields%20and%20Line%20Integrals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Fields and Line Integrals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Vector%20Calculus/Green%27s%20Theorem%2C%20Curl%20and%20Divergence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Green's Theorem, Curl and Divergence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Vector%20Calculus/Surface%20Integrals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Surface Integrals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Vector%20Calculus/Stokes%27%20Theorem%20and%20the%20Divergence%20Theorem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stokes' Theorem and the Divergence Theorem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_9" id="__nav_2_2_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Reference/Derivative%20and%20Integral%20Formulas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Derivative and Integral Formulas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    线性代数
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    线性代数
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Linear%20Algebra/Vectors%20and%20Matrices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vectors and Matrices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概率论
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    概率论
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Probability%20and%20Stochastic%20Processes/1.%20Axioms%20of%20Probability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Axioms of Probability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Probability%20and%20Stochastic%20Processes/2.%20Combinatorial%20Methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combinatorial Methods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Probability%20and%20Stochastic%20Processes/3.%20Conditional%20Probability%20and%20Independence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conditional Probability and Independence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Probability%20and%20Stochastic%20Processes/4.%20Distribution%20Functions%20and%20Discrete%20Random%20Variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distribution Functions and Discrete Random Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Probability%20and%20Stochastic%20Processes/5.%20Special%20Discrete%20Distributions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Special Discrete Distributions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Probability%20and%20Stochastic%20Processes/6.%20Continuous%20Random%20Variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Continuous Random Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Probability%20and%20Stochastic%20Processes/7.%20Special%20Continuous%20Distributions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Special Continuous Distributions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Probability%20and%20Stochastic%20Processes/8.%20Bivariate%20Distributions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bivariate Distributions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    微分方程
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    微分方程
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Differential%20Equation/Introduction%20to%20Differential%20Equations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction to Differential Equations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数学写作
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    数学写作
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Mathematical%20Writing%20and%20Presentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mathematical Writing and Presentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    物理
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    物理
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.%20Units%2C%20Physical%20Quantities%2C%20and%20Vectors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Units, Physical Quantities, and Vectors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.%20Motion%20Along%20a%20Straight%20Line/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Motion Along a Straight Line
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.%20Motion%20in%20Two%20or%20Three%20Dimensions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Motion in Two or Three Dimensions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4.%20Newton%27s%20Laws%20of%20Motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Newton's Laws of Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5.%20Applying%20Newton%27s%20Laws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Applying Newton's Laws
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../6.%20Work%20and%20Kinetic%20Energy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Work and Kinetic Energy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Potential Energy and Energy Conservation
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Potential Energy and Energy Conservation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#english-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        English Version
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="English Version">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#0-formula-sheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Formula Sheet (公式速查)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-gravitational-potential-energy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Gravitational Potential Energy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-elastic-potential-energy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Elastic Potential Energy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-conservation-of-mechanical-energy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Conservation of Mechanical Energy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Conservation of Mechanical Energy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#conservation-of-mechanical-energy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conservation of mechanical energy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-nonconservative-forces-the-master-equation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Nonconservative Forces: the Master Equation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-force-and-potential-energy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Force and Potential Energy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Force and Potential Energy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#conservative-force-the-definition-and-why-u-exists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conservative force: the definition and why \(U\) exists
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Conservative force: the definition and why \(U\) exists">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#building-u-from-vec-f-integrate-then-match" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building \(U\) from \(\vec F\): integrate, then match
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-it-fails-vec-g-cxyhatimath-hw7-p6c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When it fails: \(\vec G = cxy\,\hat\imath\) (HW7 P6(c))
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-energy-diagrams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Energy Diagrams
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#faq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见易错点 / FAQ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommended-exercises" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        推荐练习 (Recommended Exercises)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        中文版
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="中文版">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#0-formula-sheet_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. 公式速查 (Formula Sheet)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 重力势能
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 弹性势能
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 机械能守恒
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 机械能守恒">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        机械能守恒定律
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 非保守力：主方程
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 由势能求力
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. 由势能求力">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        保守力：定义，以及势能为什么存在
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="保守力：定义，以及势能为什么存在">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vec-f-u" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        由 \(\vec F\) 求 \(U\)：先积分，再匹配
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vec-g-cxyhatimathhw7-p6c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        失败的情形：\(\vec G = cxy\,\hat\imath\)（HW7 P6(c)）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 能量图
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#faq_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见易错点 / FAQ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommended-exercises_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        推荐练习 (Recommended Exercises)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../8.%20Momentum%2C%20Impulse%2C%20and%20Collisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Momentum, Impulse, and Collisions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../9.%20Rotation%20of%20Rigid%20Bodies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Rotation of Rigid Bodies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10.%20Dynamics%20of%20Rotational%20Motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Dynamics of Rotational Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11.%20Equilibrium%20and%20Elasticity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Equilibrium and Elasticity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12.%20Fluid%20Mechanics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Fluid Mechanics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13.%20Gravitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Gravitation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14.%20Periodic%20Motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Periodic Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    算法和工具
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    算法和工具
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../DP/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    动态规划
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    动态规划
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DP/Two%20approaches%20of%20DP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Two approaches to DP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DP/Steps%20to%20solve%20a%20DP%20Problem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Steps to solve a DP Problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DP/yahtzee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快艇骰子研究
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    代码
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    代码
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notes/codes/Fibonacci%20Number/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fibonacci Number
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notes/codes/Rod%20Cutting%20Problem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rod Cutting Problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notes/codes/Knapsack%20Problem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knapsack Problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    工具
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    工具
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notes/tools/Obsidian%20Writing%20Principle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Obsidian Writing Principle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notes/tools/Git-GitHub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git & GitHub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Yessi/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    装备
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    装备
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Yessi/Desktop/PC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    电脑
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Yessi/Desktop/phone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    手机和平板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Yessi/Desktop/earphone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    耳机
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Yessi/Desktop/game%26eqs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    游戏和外设
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Yessi/Desktop/shooting%20eqs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    拍摄设备
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Yessi/Desktop/accessories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    配件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Yessi/Desktop/everyday%20items/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    日常使用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Yessi/Desktop/clothes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    穿搭
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#english-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        English Version
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="English Version">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#0-formula-sheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Formula Sheet (公式速查)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-gravitational-potential-energy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Gravitational Potential Energy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-elastic-potential-energy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Elastic Potential Energy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-conservation-of-mechanical-energy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Conservation of Mechanical Energy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Conservation of Mechanical Energy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#conservation-of-mechanical-energy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conservation of mechanical energy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-nonconservative-forces-the-master-equation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Nonconservative Forces: the Master Equation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-force-and-potential-energy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Force and Potential Energy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Force and Potential Energy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#conservative-force-the-definition-and-why-u-exists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conservative force: the definition and why \(U\) exists
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Conservative force: the definition and why \(U\) exists">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#building-u-from-vec-f-integrate-then-match" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building \(U\) from \(\vec F\): integrate, then match
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-it-fails-vec-g-cxyhatimath-hw7-p6c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When it fails: \(\vec G = cxy\,\hat\imath\) (HW7 P6(c))
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-energy-diagrams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Energy Diagrams
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#faq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见易错点 / FAQ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommended-exercises" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        推荐练习 (Recommended Exercises)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        中文版
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="中文版">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#0-formula-sheet_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. 公式速查 (Formula Sheet)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 重力势能
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 弹性势能
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 机械能守恒
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 机械能守恒">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        机械能守恒定律
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 非保守力：主方程
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 由势能求力
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. 由势能求力">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        保守力：定义，以及势能为什么存在
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="保守力：定义，以及势能为什么存在">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vec-f-u" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        由 \(\vec F\) 求 \(U\)：先积分，再匹配
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vec-g-cxyhatimathhw7-p6c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        失败的情形：\(\vec G = cxy\,\hat\imath\)（HW7 P6(c)）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 能量图
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#faq_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见易错点 / FAQ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommended-exercises_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        推荐练习 (Recommended Exercises)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="导航栏" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    首页
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    物理
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <span class="md-tag">physics</span>
+      
+    
+  </nav>
+
+
+
+  <h1>7. Potential Energy and Energy Conservation</h1>
+
+<h2 id="english-version">English Version<a class="headerlink" href="#english-version" title="本节链接">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Overview</p>
+<ul>
+<li>Young &amp; Freedman 15e, <strong>Ch. 7</strong> (pp. 201-234)</li>
+<li>This note: gravitational PE → elastic PE → conservation of mechanical energy → nonconservative forces &amp; the master energy equation → force from potential (<span class="arithmatex">\(F = -dU/dx\)</span>), conservative-force test, building <span class="arithmatex">\(U\)</span> from <span class="arithmatex">\(\vec F\)</span> → energy diagrams</li>
+<li>Prev: <a href="../6.%20Work%20and%20Kinetic%20Energy/">6. Work and Kinetic Energy</a> · Next: <a href="../8.%20Momentum%2C%20Impulse%2C%20and%20Collisions/">8. Momentum, Impulse, and Collisions</a></li>
+</ul>
+</div>
+<h3 id="0-formula-sheet">0. Formula Sheet (公式速查)<a class="headerlink" href="#0-formula-sheet" title="本节链接">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Variants / solved forms</th>
+<th>Valid when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(U_{\mathrm{grav}} = mgy\)</span></td>
+<td><span class="arithmatex">\(y = U/mg\)</span>; only <span class="arithmatex">\(\Delta U\)</span> physical; <span class="arithmatex">\(W_{\mathrm{grav}} = -\Delta U\)</span></td>
+<td>near surface</td>
+</tr>
+<tr>
+<td>Pendulum rise: <span class="arithmatex">\(h = L(1-\cos\theta)\)</span></td>
+<td><span class="arithmatex">\(\cos\theta = 1 - h/L\)</span></td>
+<td>swing geometry</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(U_{\mathrm{el}} = \tfrac12kx^2\)</span></td>
+<td><span class="arithmatex">\(x = \sqrt{2U/k}\)</span>; <span class="arithmatex">\(x\)</span> from natural length; <span class="arithmatex">\(\ge 0\)</span> both ways</td>
+<td>ideal spring</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(K_1 + U_1 = K_2 + U_2\)</span></td>
+<td><span class="arithmatex">\(v_2 = \sqrt{v_1^2 + 2g(y_1-y_2)}\)</span>; slide: <span class="arithmatex">\(v = \sqrt{2gh}\)</span></td>
+<td>conservative forces only</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(K_1 + U_1 + W_{\mathrm{other}} = K_2 + U_2\)</span></td>
+<td><span class="arithmatex">\(W_{\mathrm{other}} = \Delta K + \Delta U\)</span> (solve for the loss)</td>
+<td>always (master equation)</td>
+</tr>
+<tr>
+<td>Friction: <span class="arithmatex">\(W_f = -f_kd\)</span></td>
+<td><span class="arithmatex">\(d\)</span> = total path slid; round trip: <span class="arithmatex">\(2f_kd\)</span></td>
+<td>kinetic friction</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(F_x = -dU/dx\)</span></td>
+<td>equilibria at <span class="arithmatex">\(dU/dx = 0\)</span>; min <span class="arithmatex">\(U\)</span> stable, max unstable</td>
+<td>1-D potential</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\vec F = -\nabla U\)</span></td>
+<td><span class="arithmatex">\(F_x = -\partial U/\partial x\)</span>, <span class="arithmatex">\(F_y = -\partial U/\partial y\)</span>; <span class="arithmatex">\(W_{A\to B} = U(A) - U(B)\)</span></td>
+<td>conservative force</td>
+</tr>
+<tr>
+<td>Test: <span class="arithmatex">\(\partial F_y/\partial x = \partial F_x/\partial y\)</span></td>
+<td>3-D: <span class="arithmatex">\(\nabla\times\vec F = \vec 0\)</span>; loop work <span class="arithmatex">\(= \iint(\partial F_y/\partial x - \partial F_x/\partial y)\,dA\)</span> (Green)</td>
+<td>region with no holes</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(U(P) = -\int_O^P \vec F\cdot d\vec l\)</span></td>
+<td>from partials: <span class="arithmatex">\(U = -\int F_x\,dx + g(y)\)</span> (hold <span class="arithmatex">\(y\)</span> constant), then find <span class="arithmatex">\(g\)</span> from <span class="arithmatex">\(-\partial U/\partial y = F_y\)</span></td>
+<td>after the test passes</td>
+</tr>
+<tr>
+<td>Energy diagram: <span class="arithmatex">\(K = E - U(x)\)</span></td>
+<td>turning points at <span class="arithmatex">\(U = E\)</span></td>
+<td>fixed total <span class="arithmatex">\(E\)</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="1-gravitational-potential-energy">1. Gravitational Potential Energy<a class="headerlink" href="#1-gravitational-potential-energy" title="本节链接">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Definition</p>
+<p>Near the earth's surface, <strong>gravitational potential energy</strong> relative to a chosen reference level (<span class="arithmatex">\(y = 0\)</span>):</p>
+<div class="arithmatex">\[U_{\mathrm{grav}} = mgy\]</div>
+<p>Work done by gravity: <span class="arithmatex">\(W_{\mathrm{grav}} = U_1 - U_2 = -\Delta U_{\mathrm{grav}}\)</span>. It depends <strong>only on the change in height</strong>, not on the path.</p>
+</div>
+<ul>
+<li>The reference level is <em>yours to choose</em>; only <span class="arithmatex">\(\Delta U\)</span> is physical. Negative <span class="arithmatex">\(U\)</span> is fine (below your zero).</li>
+<li>Path independence is what lets curved ramps, swings, and slides be solved without knowing the shape.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">考点</p>
+<p>Pendulum/swing geometry: a swing of rope length <span class="arithmatex">\(L\)</span> pulled to angle <span class="arithmatex">\(\theta\)</span> rises <span class="arithmatex">\(h = L(1-\cos\theta)\)</span>, <strong>not</strong> <span class="arithmatex">\(L\sin\theta\)</span>. This one line is the most common geometry error in energy problems.</p>
+</div>
+<h3 id="2-elastic-potential-energy">2. Elastic Potential Energy<a class="headerlink" href="#2-elastic-potential-energy" title="本节链接">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Definition</p>
+<p>For an ideal spring stretched/compressed by <span class="arithmatex">\(x\)</span> from natural length:</p>
+<div class="arithmatex">\[U_{\mathrm{el}} = \tfrac12 kx^{2} \ \ge 0\]</div>
+<p>Work by the spring: <span class="arithmatex">\(W_{\mathrm{el}} = \tfrac12kx_1^2 - \tfrac12kx_2^2 = -\Delta U_{\mathrm{el}}\)</span>.</p>
+</div>
+<ul>
+<li><span class="arithmatex">\(x\)</span> is measured <strong>from the unstretched length</strong>, and <span class="arithmatex">\(U_{\mathrm{el}}\)</span> is positive for both stretch and compression.</li>
+<li>With both gravity and a spring acting: <span class="arithmatex">\(E = K + U_{\mathrm{grav}} + U_{\mathrm{el}}\)</span>, each with its own bookkeeping.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">考点</p>
+<p>Vertical spring problems: you may either (a) measure <span class="arithmatex">\(x\)</span> from natural length and keep both <span class="arithmatex">\(U_{\mathrm{grav}}\)</span> and <span class="arithmatex">\(U_{\mathrm{el}}\)</span>, or (b) measure from the equilibrium position and fold gravity in. <strong>Never mix the two conventions.</strong> For this course, method (a) is safer and matches the textbook.</p>
+</div>
+<h3 id="3-conservation-of-mechanical-energy">3. Conservation of Mechanical Energy<a class="headerlink" href="#3-conservation-of-mechanical-energy" title="本节链接">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Definition</p>
+<p>A force is <strong>conservative</strong> if its work is path-independent (equivalently: zero over any closed loop; expressible as <span class="arithmatex">\(W = -\Delta U\)</span>). Gravity and spring forces are conservative; <strong>friction and air drag are not</strong> (their work depends on path length and is irreversible). Full definition, the test, and how to build <span class="arithmatex">\(U\)</span> from <span class="arithmatex">\(\vec F\)</span>: §5.</p>
+</div>
+<h5 id="conservation-of-mechanical-energy">Conservation of mechanical energy<a class="headerlink" href="#conservation-of-mechanical-energy" title="本节链接">&para;</a></h5>
+<p>If <strong>only conservative forces do work</strong>:</p>
+<div class="arithmatex">\[K_1 + U_1 = K_2 + U_2 \qquad (E = K + U = \text{const})\]</div>
+<p><strong>Derivation.</strong> <span class="arithmatex">\(W_{\text{tot}} = \Delta K\)</span> (work-energy theorem, <a href="../6.%20Work%20and%20Kinetic%20Energy/">6. Work and Kinetic Energy</a>); if all work is conservative, <span class="arithmatex">\(W_{\text{tot}} = -\Delta U\)</span>; hence <span class="arithmatex">\(\Delta K + \Delta U = 0\)</span>. <span class="arithmatex">\(\blacksquare\)</span></p>
+<ul>
+<li>Select two states (1 = release, 2 = point of interest), write the four terms, cancel zeros, solve. <strong>No FBD, no time, no path shape needed.</strong></li>
+<li>Speed at the bottom of any frictionless slide of height <span class="arithmatex">\(h\)</span>: <span class="arithmatex">\(v = \sqrt{2gh}\)</span>, independent of path and mass.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">考点</p>
+<ul>
+<li>Normal forces and tensions (perpendicular to motion) do no work, so they don't break conservation even though they're "nonconservative-looking."</li>
+<li>Energy gives <strong>speed</strong>, not direction: at the same height on a projectile's arc the speed is the same going up and coming down.</li>
+<li>"Frictionless" in the problem statement is your license to use this; the word "rough" is your signal to go to §4.</li>
+</ul>
+</div>
+<h3 id="4-nonconservative-forces-the-master-equation">4. Nonconservative Forces: the Master Equation<a class="headerlink" href="#4-nonconservative-forces-the-master-equation" title="本节链接">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">General energy relation (this is the exam workhorse)</p>
+<div class="arithmatex">\[K_1 + U_1 + W_{\mathrm{other}} = K_2 + U_2\]</div>
+<p>where <span class="arithmatex">\(W_{\mathrm{other}}\)</span> is the work of every force not represented by a potential (friction: <span class="arithmatex">\(W_f = -f_k d\)</span> with <span class="arithmatex">\(d\)</span> = <strong>path length actually slid</strong>; applied pushes: <span class="arithmatex">\(\pm\)</span>).</p>
+</div>
+<ul>
+<li>Friction converts mechanical energy into internal (thermal) energy: <span class="arithmatex">\(\Delta U_{\mathrm{int}} = f_k d = -W_{\mathrm{other}}\)</span>. Total energy is <em>always</em> conserved; <em>mechanical</em> energy is not.</li>
+<li>Typical structure: slide down rough incline → cross rough floor → compress spring. One equation, states chosen at the two ends, <span class="arithmatex">\(W_{\mathrm{other}} = -f_k(d_{\text{incline}} + d_{\text{floor}})\)</span>.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">考点</p>
+<ul>
+<li><span class="arithmatex">\(d\)</span> in <span class="arithmatex">\(f_kd\)</span> is total <strong>distance slid</strong>, not displacement: on a round trip up-and-down a rough incline, the friction losses <strong>add</strong> (<span class="arithmatex">\(2f_kd\)</span>), they don't cancel.</li>
+<li>Sign discipline: <span class="arithmatex">\(W_{\mathrm{other}}\)</span> goes on the <strong>left</strong> (initial side) in the form above; a wrong side flips every conclusion.</li>
+<li>Block launched by spring across rough patch: <span class="arithmatex">\(\tfrac12kx^2 = \tfrac12mv^2 + f_k d\)</span>. Students routinely forget the friction term under the spring itself if the surface there is also rough.</li>
+</ul>
+</div>
+<h3 id="5-force-and-potential-energy">5. Force and Potential Energy<a class="headerlink" href="#5-force-and-potential-energy" title="本节链接">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Definition</p>
+<p>In one dimension:</p>
+<div class="arithmatex">\[F_x = -\frac{dU}{dx}\]</div>
+<p>In three: <span class="arithmatex">\(\vec F = -\left(\dfrac{\partial U}{\partial x}\hat\imath + \dfrac{\partial U}{\partial y}\hat\jmath + \dfrac{\partial U}{\partial z}\hat k\right) = -\vec\nabla U\)</span>. The force points <strong>downhill</strong> on the <span class="arithmatex">\(U\)</span>-graph.</p>
+</div>
+<ul>
+<li>Check: <span class="arithmatex">\(U = \tfrac12kx^2 \Rightarrow F_x = -kx\)</span> ✓; <span class="arithmatex">\(U = mgy \Rightarrow F_y = -mg\)</span> ✓.</li>
+<li>In 2-D, picture <span class="arithmatex">\(U(x,y)\)</span> as a landscape: <span class="arithmatex">\(-\nabla U\)</span> points straight downhill, perpendicular to the contour lines of <span class="arithmatex">\(U\)</span>.</li>
+</ul>
+<h4 id="conservative-force-the-definition-and-why-u-exists">Conservative force: the definition and why <span class="arithmatex">\(U\)</span> exists<a class="headerlink" href="#conservative-force-the-definition-and-why-u-exists" title="本节链接">&para;</a></h4>
+<div class="admonition note">
+<p class="admonition-title">Definition: four equivalent statements</p>
+<ol>
+<li><strong>Path independence</strong>: the work <span class="arithmatex">\(W_{A\to B} = \int_A^B \vec F\cdot d\vec l\)</span> depends only on the endpoints <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(B\)</span>.</li>
+<li><strong>Zero loop work</strong>: <span class="arithmatex">\(\oint \vec F\cdot d\vec l = 0\)</span> around every closed path.</li>
+<li><strong>A potential exists</strong>: <span class="arithmatex">\(\vec F = -\nabla U\)</span>, i.e. <span class="arithmatex">\(F_x = -\partial U/\partial x\)</span>, <span class="arithmatex">\(F_y = -\partial U/\partial y\)</span>, <span class="arithmatex">\(F_z = -\partial U/\partial z\)</span>; then <span class="arithmatex">\(W_{A\to B} = U(A) - U(B)\)</span>.</li>
+<li><strong>Curl test</strong>: <span class="arithmatex">\(\nabla\times\vec F = \vec 0\)</span>; in 2-D, <span class="arithmatex">\(\dfrac{\partial F_y}{\partial x} = \dfrac{\partial F_x}{\partial y}\)</span>.</li>
+</ol>
+<p>(1), (2), (3) are always equivalent. (4) follows from them, and gives them back on a region with no holes (see the math box below).</p>
+</div>
+<p>Why they are the same:</p>
+<ul>
+<li><strong>1 ⇔ 2.</strong> Going <span class="arithmatex">\(A\to B\)</span> on path 1 and back on path 2 is a loop with work <span class="arithmatex">\(W_1 - W_2\)</span>. So "every pair of paths gives the same work" and "every loop gives zero" are the same statement.</li>
+<li><strong>1 ⇒ 3 (this is why <span class="arithmatex">\(U\)</span> exists).</strong> Fix a reference point <span class="arithmatex">\(O\)</span> and define <span class="arithmatex">\(U(P) = -\int_O^P \vec F\cdot d\vec l\)</span>, the work you do <em>against</em> <span class="arithmatex">\(\vec F\)</span> to bring the particle from <span class="arithmatex">\(O\)</span> to <span class="arithmatex">\(P\)</span>. This number is well defined only because the integral is path independent. A force whose work depends on the path cannot have a potential energy.</li>
+<li><strong>3 ⇒ 1.</strong> <span class="arithmatex">\(\vec F\cdot d\vec l = -\left(\frac{\partial U}{\partial x}dx + \frac{\partial U}{\partial y}dy + \frac{\partial U}{\partial z}dz\right) = -dU\)</span>, so <span class="arithmatex">\(\int_A^B \vec F\cdot d\vec l = -[U(B) - U(A)]\)</span> whatever the path (chain rule; Stewart 16.3, Fundamental Theorem for Line Integrals).</li>
+<li><strong>3 ⇒ 4 (why the test works).</strong> <span class="arithmatex">\(\dfrac{\partial F_x}{\partial y} = -\dfrac{\partial^2 U}{\partial y\,\partial x}\)</span> and <span class="arithmatex">\(\dfrac{\partial F_y}{\partial x} = -\dfrac{\partial^2 U}{\partial x\,\partial y}\)</span>; mixed partials of a smooth function are equal (Clairaut's theorem, Stewart 14.3), so the two sides match.</li>
+<li><strong>4 ⇒ 2.</strong> Green's theorem: <span class="arithmatex">\(\oint \vec F\cdot d\vec l = \iint_R\left(\dfrac{\partial F_y}{\partial x} - \dfrac{\partial F_x}{\partial y}\right)dA\)</span>, which is zero for every loop when the integrand is zero everywhere inside (Stewart 16.4).</li>
+</ul>
+<p>Physical picture: the work of a conservative force is <em>stored</em>, not spent. Whatever it takes on the way out, it gives back on the way home, so it can be booked as a change in <span class="arithmatex">\(U\)</span>. The name comes from §3: when only conservative forces do work, <span class="arithmatex">\(K + U\)</span> stays constant. Friction always opposes the velocity, so it takes energy on every leg and never gives it back: loop work <span class="arithmatex">\(= -f\times(\text{loop length}) &lt; 0\)</span>.</p>
+<h5 id="building-u-from-vec-f-integrate-then-match">Building <span class="arithmatex">\(U\)</span> from <span class="arithmatex">\(\vec F\)</span>: integrate, then match<a class="headerlink" href="#building-u-from-vec-f-integrate-then-match" title="本节链接">&para;</a></h5>
+<div class="admonition example">
+<p class="admonition-title">HW7 P6(b): <span class="arithmatex">\(\vec F = c\,(y^2\,\hat\imath + 2xy\,\hat\jmath)\)</span>, <span class="arithmatex">\(c = 2.00\ \mathrm{N/m^2}\)</span>, <span class="arithmatex">\(O = (0,0)\)</span>, <span class="arithmatex">\(P = (4.00, 3.00)\)</span> m</p>
+<p><strong>Step 0, test.</strong> <span class="arithmatex">\(\partial F_y/\partial x = 2cy\)</span> and <span class="arithmatex">\(\partial F_x/\partial y = 2cy\)</span>: equal, so <span class="arithmatex">\(U\)</span> exists.<br>
+<strong>Step 1, integrate one equation.</strong> <span class="arithmatex">\(-\partial U/\partial x = F_x = cy^2\)</span>, so <span class="arithmatex">\(\partial U/\partial x = -cy^2\)</span>. Integrate in <span class="arithmatex">\(x\)</span> with <span class="arithmatex">\(y\)</span> held fixed:</p>
+<div class="arithmatex">\[U = -cxy^2 + g(y)\]</div>
+<p>The "constant" is any function of <span class="arithmatex">\(y\)</span> alone, because <span class="arithmatex">\(\partial g(y)/\partial x = 0\)</span>.<br>
+<strong>Step 2, match the other.</strong> <span class="arithmatex">\(\partial U/\partial y = -2cxy + g'(y)\)</span> must equal <span class="arithmatex">\(-F_y = -2cxy\)</span>, so <span class="arithmatex">\(g'(y) = 0\)</span> and <span class="arithmatex">\(g = C\)</span>.<br>
+<strong>Step 3, choose the zero.</strong> <span class="arithmatex">\(U(O) = 0\)</span> gives <span class="arithmatex">\(C = 0\)</span>:</p>
+<div class="arithmatex">\[U(x,y) = -cxy^2\]</div>
+<p><strong>Step 4, check.</strong> <span class="arithmatex">\(-\partial U/\partial x = cy^2 = F_x\)</span> ✓, <span class="arithmatex">\(-\partial U/\partial y = 2cxy = F_y\)</span> ✓.<br>
+<strong>Use it.</strong> <span class="arithmatex">\(W_{O\to P} = U(O) - U(P) = 0 - (-2.00\times4.00\times9.00) = 72.0\)</span> J.</p>
+</div>
+<ul>
+<li><strong>Method 2, the definition itself (works for every conservative force).</strong> <span class="arithmatex">\(U(x,y) = -\int_O^{(x,y)}\vec F\cdot d\vec l\)</span> along any path you like. Go along the <span class="arithmatex">\(x\)</span>-axis first (<span class="arithmatex">\(y = 0\)</span> there, so <span class="arithmatex">\(F_x = 0\)</span>, no work), then straight up at fixed <span class="arithmatex">\(x\)</span>: <span class="arithmatex">\(\int_0^y 2cx\,y'\,dy' = cxy^2\)</span>. So <span class="arithmatex">\(U = -cxy^2\)</span>, same answer.</li>
+<li><strong>In 3-D</strong> the same steps run three times: integrate in <span class="arithmatex">\(x\)</span> to get <span class="arithmatex">\(U = \dots + g(y,z)\)</span>; match <span class="arithmatex">\(F_y\)</span> to pin <span class="arithmatex">\(g\)</span> down to an unknown <span class="arithmatex">\(h(z)\)</span>; match <span class="arithmatex">\(F_z\)</span> to find <span class="arithmatex">\(h\)</span>.</li>
+<li><strong>Path check.</strong> Path 2 (<span class="arithmatex">\(x\)</span> then <span class="arithmatex">\(y\)</span>): <span class="arithmatex">\(0 + \int_0^3 2c(4)y\,dy = 36c\)</span>. Path 3 (<span class="arithmatex">\(y\)</span> then <span class="arithmatex">\(x\)</span>): <span class="arithmatex">\(0 + c(3^2)(4) = 36c\)</span>. Straight line <span class="arithmatex">\(y = \tfrac34x\)</span>: <span class="arithmatex">\(\int_0^4 \tfrac{27}{16}c\,x^2\,dx = 36c\)</span>. All give <span class="arithmatex">\(72.0\)</span> J <span class="arithmatex">\(= U(O) - U(P)\)</span>.</li>
+</ul>
+<h4 id="when-it-fails-vec-g-cxyhatimath-hw7-p6c">When it fails: <span class="arithmatex">\(\vec G = cxy\,\hat\imath\)</span> (HW7 P6(c))<a class="headerlink" href="#when-it-fails-vec-g-cxyhatimath-hw7-p6c" title="本节链接">&para;</a></h4>
+<ul>
+<li>Same steps: <span class="arithmatex">\(-\partial U/\partial x = cxy\)</span> gives <span class="arithmatex">\(U = -\tfrac12cx^2y + g(y)\)</span>. Then <span class="arithmatex">\(-\partial U/\partial y = \tfrac12cx^2 - g'(y)\)</span> must equal <span class="arithmatex">\(G_y = 0\)</span>, so <span class="arithmatex">\(g'(y) = \tfrac12cx^2\)</span>. A function of <span class="arithmatex">\(y\)</span> alone cannot equal something that changes with <span class="arithmatex">\(x\)</span>: <strong>no <span class="arithmatex">\(U\)</span> exists</strong>.</li>
+<li>The test catches it at once: <span class="arithmatex">\(\partial G_y/\partial x = 0 \ne \partial G_x/\partial y = cx\)</span>.</li>
+<li>The paths agree: <span class="arithmatex">\(W_2 = 0\)</span> but <span class="arithmatex">\(W_3 = 48.0\)</span> J. The loop "path 2 out, path 3 back" gives <span class="arithmatex">\(-48.0\)</span> J <span class="arithmatex">\(= \iint(-cx)\,dA\)</span> over the <span class="arithmatex">\(4\times3\)</span> rectangle (Green).</li>
+<li>Lesson: depending only on position is <strong>not enough</strong>. <span class="arithmatex">\(\vec G\)</span> depends only on <span class="arithmatex">\((x, y)\)</span>, yet it has a swirl (<span class="arithmatex">\(\nabla\times\vec G \ne 0\)</span>).</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">考点</p>
+<ul>
+<li>The minus sign is the answer to every conceptual question here: force pushes toward <strong>lower</strong> <span class="arithmatex">\(U\)</span>. Given a <span class="arithmatex">\(U(x)\)</span> formula (molecular potentials are the favorite), <span class="arithmatex">\(F = 0\)</span> where <span class="arithmatex">\(dU/dx = 0\)</span>.</li>
+<li>Integrating <span class="arithmatex">\(\partial U/\partial x\)</span> in <span class="arithmatex">\(x\)</span> leaves <strong><span class="arithmatex">\(+g(y)\)</span>, not <span class="arithmatex">\(+C\)</span></strong>. Writing <span class="arithmatex">\(+C\)</span> skips Step 2, and Step 2 is the only step that can catch a nonconservative force.</li>
+<li>Sign convention: math (Stewart) writes <span class="arithmatex">\(\vec F = \nabla f\)</span>; physics writes <span class="arithmatex">\(\vec F = -\nabla U\)</span>, so <span class="arithmatex">\(U = -f\)</span>. Copying a math answer without the minus flips the sign of every work.</li>
+<li>Run the test <strong>before</strong> hunting for <span class="arithmatex">\(U\)</span>. If it fails, compute the work path by path with <span class="arithmatex">\(\int \vec F\cdot d\vec l\)</span>; there is no shortcut.</li>
+</ul>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Math connection (Math 11)</p>
+<ul>
+<li>This is Stewart 16.3 (conservative fields, Fundamental Theorem for Line Integrals), 16.4 (Green's theorem) and 16.5 (curl), with physics's extra minus sign.</li>
+<li>Integrate-then-match is the same procedure used for exact differential equations <span class="arithmatex">\(M\,dx + N\,dy = 0\)</span> (test <span class="arithmatex">\(\partial M/\partial y = \partial N/\partial x\)</span>).</li>
+<li>The test needs a region with no holes (simply connected). Counterexample: <span class="arithmatex">\(\vec F = \dfrac{-y\,\hat\imath + x\,\hat\jmath}{x^2+y^2}\)</span> passes it everywhere except the origin, yet once around the unit circle it gives <span class="arithmatex">\(2\pi\)</span>, not 0.</li>
+<li>General form: in <span class="arithmatex">\(n\)</span> dimensions the test is <span class="arithmatex">\(\partial F_i/\partial x_j = \partial F_j/\partial x_i\)</span> for every pair <span class="arithmatex">\(i, j\)</span>. In the language of differential forms: on a simply connected region every closed form is exact (Poincaré lemma).</li>
+</ul>
+</div>
+<h3 id="6-energy-diagrams">6. Energy Diagrams<a class="headerlink" href="#6-energy-diagrams" title="本节链接">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Definition</p>
+<p>On a graph of <span class="arithmatex">\(U(x)\)</span> with fixed total <span class="arithmatex">\(E\)</span>: motion is allowed only where <span class="arithmatex">\(U(x) \le E\)</span>; <span class="arithmatex">\(K = E - U(x)\)</span>; <strong>turning points</strong> where <span class="arithmatex">\(U = E\)</span> (so <span class="arithmatex">\(K=0\)</span>).</p>
+<ul>
+<li>Minima of <span class="arithmatex">\(U\)</span>: <strong>stable equilibrium</strong> (restoring force on both sides).</li>
+<li>Maxima of <span class="arithmatex">\(U\)</span>: <strong>unstable equilibrium</strong>.</li>
+</ul>
+</div>
+<ul>
+<li>Read speed qualitatively: deepest <span class="arithmatex">\(U\)</span> → fastest. Trapped between two turning points → oscillation (the seed of <a href="../14.%20Periodic%20Motion/">14. Periodic Motion</a>).</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">考点</p>
+<p>At a turning point <span class="arithmatex">\(v = 0\)</span> but <span class="arithmatex">\(F = -dU/dx \ne 0\)</span> in general: the same trap as the top of projectile flight. Particle does <em>not</em> stop permanently there; it turns around.</p>
+</div>
+<h3 id="faq">常见易错点 / FAQ<a class="headerlink" href="#faq" title="本节链接">&para;</a></h3>
+<div class="admonition warning">
+<p class="admonition-title">易错点</p>
+<ul>
+<li><span class="arithmatex">\(h = L(1-\cos\theta)\)</span> for pendulums, not <span class="arithmatex">\(L\sin\theta\)</span>.</li>
+<li>Friction distance = path length; losses accumulate on round trips.</li>
+<li>Forgetting <span class="arithmatex">\(U_{\mathrm{el}} \ge 0\)</span> for compression too; measuring spring <span class="arithmatex">\(x\)</span> from the wrong point.</li>
+<li>Using energy conservation when a rope jerks taut or surfaces are rough (mechanical energy lost).</li>
+<li>Dropping <span class="arithmatex">\(W_{\mathrm{other}}\)</span> or putting it on the wrong side of the equation.</li>
+<li>Writing <span class="arithmatex">\(+C\)</span> instead of <span class="arithmatex">\(+g(y)\)</span> when integrating a partial derivative; dropping the minus in <span class="arithmatex">\(\vec F = -\nabla U\)</span>.</li>
+</ul>
+</div>
+<div class="admonition question">
+<p class="admonition-title">FAQ</p>
+<ul>
+<li><em>Energy method or Newton's laws?</em> Want speed at a position, path is curved or unknown → energy. Want forces, acceleration, or time → Newton. Many problems need both (energy for speed at the top of a loop, then Newton for the normal force).</li>
+<li><em>Is friction always nonconservative?</em> Kinetic friction, yes (work depends on path). Static friction that does no work (rolling without slipping, Ch. 10) doesn't drain mechanical energy.</li>
+<li><em>Why is my speed independent of mass on a frictionless slide?</em> Both <span class="arithmatex">\(K\)</span> and <span class="arithmatex">\(U_{\mathrm{grav}}\)</span> scale with <span class="arithmatex">\(m\)</span>, the same cancellation as free fall. Kinetic friction keeps the cancellation: <span class="arithmatex">\(f_k = \mu_kN\)</span> and <span class="arithmatex">\(N \propto m\)</span> on any fixed surface, so <span class="arithmatex">\(m\)</span> still drops out. Air drag breaks it, because drag does not scale with <span class="arithmatex">\(m\)</span>.</li>
+</ul>
+</div>
+<h3 id="recommended-exercises">推荐练习 (Recommended Exercises)<a class="headerlink" href="#recommended-exercises" title="本节链接">&para;</a></h3>
+<ul>
+<li>基础: <strong>7.1</strong> (climber's <span class="arithmatex">\(\Delta U\)</span>), <strong>7.6</strong> (crate down a frictionless ramp), <strong>7.15</strong> (spring constant then <span class="arithmatex">\(U_{\mathrm{el}}\)</span>), <strong>7.17</strong> (spring energy scaling with <span class="arithmatex">\(x_0\)</span>), <strong>7.27</strong> (book vs. friction: energy dissipated).</li>
+<li>综合: <strong>7.5</strong> (baseball off a roof: energy beats projectile decomposition), <strong>7.10</strong> (child on a swing: the <span class="arithmatex">\(L(1-\cos\theta)\)</span> geometry), <strong>7.12</strong> (Tarzan and Jane), <strong>7.21</strong> (spring launches block up an incline), <strong>7.31</strong> (CALC <span class="arithmatex">\(F_x\)</span> from <span class="arithmatex">\(U(x)\)</span>), <strong>7.35</strong> (CALC diatomic-molecule energy diagram).</li>
+<li>挑战: <strong>7.47</strong> (box pressed against a spring, rough floor), <strong>7.49</strong> (The Great Sandini: spring + gravity + friction, full master equation), <strong>7.51</strong> (two paint buckets: system energy), <strong>7.53</strong> (CP potato on a string: energy for speed, Newton for tension).</li>
+</ul>
+<hr />
+<h2 id="_1">中文版<a class="headerlink" href="#_1" title="本节链接">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">总览</p>
+<ul>
+<li>Young &amp; Freedman 15e <strong>第 7 章</strong>（pp. 201-234）</li>
+<li>本篇：重力势能 → 弹性势能 → 机械能守恒 → 非保守力与主方程 → 由势能求力（<span class="arithmatex">\(F = -dU/dx\)</span>）、保守力判据、由 <span class="arithmatex">\(\vec F\)</span> 求 <span class="arithmatex">\(U\)</span> → 能量图</li>
+<li>上一篇：<a href="../6.%20Work%20and%20Kinetic%20Energy/">6. Work and Kinetic Energy</a> · 下一篇：<a href="../8.%20Momentum%2C%20Impulse%2C%20and%20Collisions/">8. Momentum, Impulse, and Collisions</a></li>
+</ul>
+</div>
+<h3 id="0-formula-sheet_1">0. 公式速查 (Formula Sheet)<a class="headerlink" href="#0-formula-sheet_1" title="本节链接">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>公式</th>
+<th>变形</th>
+<th>适用条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(U_{\mathrm{grav}} = mgy\)</span></td>
+<td><span class="arithmatex">\(y = U/mg\)</span>；只有 <span class="arithmatex">\(\Delta U\)</span> 有意义；<span class="arithmatex">\(W_{\mathrm{grav}} = -\Delta U\)</span></td>
+<td>近地表</td>
+</tr>
+<tr>
+<td>摆升高：<span class="arithmatex">\(h = L(1-\cos\theta)\)</span></td>
+<td><span class="arithmatex">\(\cos\theta = 1 - h/L\)</span></td>
+<td>摆的几何</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(U_{\mathrm{el}} = \tfrac12kx^2\)</span></td>
+<td><span class="arithmatex">\(x = \sqrt{2U/k}\)</span>；<span class="arithmatex">\(x\)</span> 从自然长度量；拉压皆 <span class="arithmatex">\(\ge 0\)</span></td>
+<td>理想弹簧</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(K_1 + U_1 = K_2 + U_2\)</span></td>
+<td><span class="arithmatex">\(v_2 = \sqrt{v_1^2 + 2g(y_1-y_2)}\)</span>；滑道 <span class="arithmatex">\(v = \sqrt{2gh}\)</span></td>
+<td>仅保守力做功</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(K_1 + U_1 + W_{\mathrm{other}} = K_2 + U_2\)</span></td>
+<td><span class="arithmatex">\(W_{\mathrm{other}} = \Delta K + \Delta U\)</span>（反解损耗）</td>
+<td>恒成立（主方程）</td>
+</tr>
+<tr>
+<td>摩擦：<span class="arithmatex">\(W_f = -f_kd\)</span></td>
+<td><span class="arithmatex">\(d\)</span> = 滑过总路程；往返 <span class="arithmatex">\(2f_kd\)</span></td>
+<td>动摩擦</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(F_x = -dU/dx\)</span></td>
+<td>平衡点在 <span class="arithmatex">\(dU/dx = 0\)</span>；<span class="arithmatex">\(U\)</span> 极小稳定、极大不稳定</td>
+<td>一维势能</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\vec F = -\nabla U\)</span></td>
+<td><span class="arithmatex">\(F_x = -\partial U/\partial x\)</span>，<span class="arithmatex">\(F_y = -\partial U/\partial y\)</span>；<span class="arithmatex">\(W_{A\to B} = U(A) - U(B)\)</span></td>
+<td>保守力</td>
+</tr>
+<tr>
+<td>判据：<span class="arithmatex">\(\partial F_y/\partial x = \partial F_x/\partial y\)</span></td>
+<td>三维：<span class="arithmatex">\(\nabla\times\vec F = \vec 0\)</span>；回路功 <span class="arithmatex">\(= \iint(\partial F_y/\partial x - \partial F_x/\partial y)\,dA\)</span>（格林）</td>
+<td>区域内没有洞</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(U(P) = -\int_O^P \vec F\cdot d\vec l\)</span></td>
+<td>偏导法：<span class="arithmatex">\(U = -\int F_x\,dx + g(y)\)</span>（<span class="arithmatex">\(y\)</span> 当常数），再由 <span class="arithmatex">\(-\partial U/\partial y = F_y\)</span> 求 <span class="arithmatex">\(g\)</span></td>
+<td>判据通过之后</td>
+</tr>
+<tr>
+<td>能量图：<span class="arithmatex">\(K = E - U(x)\)</span></td>
+<td>折返点在 <span class="arithmatex">\(U = E\)</span></td>
+<td>总能 <span class="arithmatex">\(E\)</span> 固定</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1">1. 重力势能<a class="headerlink" href="#1" title="本节链接">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Definition</p>
+<p>地表附近，相对所选参考面（<span class="arithmatex">\(y = 0\)</span>）的<strong>重力势能</strong>：</p>
+<div class="arithmatex">\[U_{\mathrm{grav}} = mgy\]</div>
+<p>重力做的功：<span class="arithmatex">\(W_{\mathrm{grav}} = U_1 - U_2 = -\Delta U_{\mathrm{grav}}\)</span>，只取决于<strong>高度变化</strong>，与路径无关。</p>
+</div>
+<ul>
+<li>参考面<em>随你选</em>；只有 <span class="arithmatex">\(\Delta U\)</span> 有物理意义。<span class="arithmatex">\(U\)</span> 为负完全正常（在零点之下而已）。</li>
+<li>正是路径无关性，让弯曲滑道、秋千、滑梯可以不知道形状就求解。</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">考点</p>
+<p>摆/秋千的几何：绳长 <span class="arithmatex">\(L\)</span> 摆到角 <span class="arithmatex">\(\theta\)</span>，升高 <span class="arithmatex">\(h = L(1-\cos\theta)\)</span>，<strong>不是</strong> <span class="arithmatex">\(L\sin\theta\)</span>。这一行是能量题里最高频的几何错误。</p>
+</div>
+<h3 id="2">2. 弹性势能<a class="headerlink" href="#2" title="本节链接">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Definition</p>
+<p>理想弹簧偏离自然长度 <span class="arithmatex">\(x\)</span> 时：</p>
+<div class="arithmatex">\[U_{\mathrm{el}} = \tfrac12 kx^{2} \ \ge 0\]</div>
+<p>弹簧做的功：<span class="arithmatex">\(W_{\mathrm{el}} = \tfrac12kx_1^2 - \tfrac12kx_2^2 = -\Delta U_{\mathrm{el}}\)</span>。</p>
+</div>
+<ul>
+<li><span class="arithmatex">\(x\)</span> <strong>从自然长度</strong>量起；拉伸和压缩的 <span class="arithmatex">\(U_{\mathrm{el}}\)</span> 都为正。</li>
+<li>重力与弹簧同时存在时：<span class="arithmatex">\(E = K + U_{\mathrm{grav}} + U_{\mathrm{el}}\)</span>，各记各的账。</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">考点</p>
+<p>竖直弹簧问题：要么 (a) 从自然长度量 <span class="arithmatex">\(x\)</span>、同时保留 <span class="arithmatex">\(U_{\mathrm{grav}}\)</span> 和 <span class="arithmatex">\(U_{\mathrm{el}}\)</span>，要么 (b) 从平衡位置量、把重力折进去。<strong>两种约定绝不能混用</strong>。本课程用 (a) 更稳、与教材一致。</p>
+</div>
+<h3 id="3">3. 机械能守恒<a class="headerlink" href="#3" title="本节链接">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Definition</p>
+<p>功与路径无关的力叫<strong>保守力 (conservative force)</strong>（等价说法：任意闭合回路做功为零；可写成 <span class="arithmatex">\(W = -\Delta U\)</span>）。重力、弹簧力是保守力；<strong>摩擦与空气阻力不是</strong>（做功依赖路径长度、不可逆）。完整定义、判据以及由 <span class="arithmatex">\(\vec F\)</span> 求 <span class="arithmatex">\(U\)</span> 的方法见 §5。</p>
+</div>
+<h5 id="_2">机械能守恒定律<a class="headerlink" href="#_2" title="本节链接">&para;</a></h5>
+<p>若<strong>只有保守力做功</strong>：</p>
+<div class="arithmatex">\[K_1 + U_1 = K_2 + U_2 \qquad (E = K + U = \text{const})\]</div>
+<p><strong>推导。</strong> <span class="arithmatex">\(W_{\text{tot}} = \Delta K\)</span>（功能定理，见 <a href="../6.%20Work%20and%20Kinetic%20Energy/">6. Work and Kinetic Energy</a>）；全部功都保守时 <span class="arithmatex">\(W_{\text{tot}} = -\Delta U\)</span>；故 <span class="arithmatex">\(\Delta K + \Delta U = 0\)</span>。<span class="arithmatex">\(\blacksquare\)</span></p>
+<ul>
+<li>选两个状态（1 = 释放、2 = 关心的位置），写四项、消零项、求解。<strong>不用受力图、不用时间、不用路径形状。</strong></li>
+<li>任何无摩擦滑道从高度 <span class="arithmatex">\(h\)</span> 滑到底：<span class="arithmatex">\(v = \sqrt{2gh}\)</span>，与路径、质量都无关。</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">考点</p>
+<ul>
+<li>法向力、张力（垂直于运动）不做功，所以不破坏守恒，虽然名字听着"非保守"。</li>
+<li>能量给出<strong>速率</strong>不给方向：抛体同一高度处，上行与下行速率相同。</li>
+<li>题面写 "frictionless" 是让你用守恒的许可证；写 "rough" 是让你去 §4 的信号。</li>
+</ul>
+</div>
+<h3 id="4">4. 非保守力：主方程<a class="headerlink" href="#4" title="本节链接">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">一般能量关系（考试主力方程）</p>
+<div class="arithmatex">\[K_1 + U_1 + W_{\mathrm{other}} = K_2 + U_2\]</div>
+<p>其中 <span class="arithmatex">\(W_{\mathrm{other}}\)</span> 是所有没被势能收编的力做的功（摩擦：<span class="arithmatex">\(W_f = -f_k d\)</span>，<span class="arithmatex">\(d\)</span> = <strong>实际滑过的路程</strong>；外加推力：<span class="arithmatex">\(\pm\)</span>）。</p>
+</div>
+<ul>
+<li>摩擦把机械能转成内能（热）：<span class="arithmatex">\(\Delta U_{\mathrm{int}} = f_k d = -W_{\mathrm{other}}\)</span>。总能量<em>永远</em>守恒；<em>机械</em>能不守恒。</li>
+<li>典型结构：粗糙斜面下滑 → 粗糙地面滑行 → 压缩弹簧。一条方程、状态取两端，<span class="arithmatex">\(W_{\mathrm{other}} = -f_k(d_{\text{斜面}} + d_{\text{地面}})\)</span>。</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">考点</p>
+<ul>
+<li><span class="arithmatex">\(f_kd\)</span> 里的 <span class="arithmatex">\(d\)</span> 是<strong>滑过的总路程</strong>不是位移：粗糙斜面上去再下来，摩擦损耗<strong>相加</strong>（<span class="arithmatex">\(2f_kd\)</span>），不会抵消。</li>
+<li>符号纪律：上式中 <span class="arithmatex">\(W_{\mathrm{other}}\)</span> 放在<strong>左边</strong>（初态一侧）；放错边所有结论全反。</li>
+<li>弹簧把物块射过粗糙地带：<span class="arithmatex">\(\tfrac12kx^2 = \tfrac12mv^2 + f_k d\)</span>。弹簧压缩段下方若也粗糙，那段摩擦经常被漏掉。</li>
+</ul>
+</div>
+<h3 id="5">5. 由势能求力<a class="headerlink" href="#5" title="本节链接">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Definition</p>
+<p>一维：</p>
+<div class="arithmatex">\[F_x = -\frac{dU}{dx}\]</div>
+<p>三维：<span class="arithmatex">\(\vec F = -\left(\dfrac{\partial U}{\partial x}\hat\imath + \dfrac{\partial U}{\partial y}\hat\jmath + \dfrac{\partial U}{\partial z}\hat k\right) = -\vec\nabla U\)</span>。力指向 <span class="arithmatex">\(U\)</span> 图上的<strong>下坡方向</strong>。</p>
+</div>
+<ul>
+<li>验证：<span class="arithmatex">\(U = \tfrac12kx^2 \Rightarrow F_x = -kx\)</span> ✓；<span class="arithmatex">\(U = mgy \Rightarrow F_y = -mg\)</span> ✓。</li>
+<li>二维时把 <span class="arithmatex">\(U(x,y)\)</span> 想成一片地形：<span class="arithmatex">\(-\nabla U\)</span> 指向最陡的下坡方向，并且垂直于 <span class="arithmatex">\(U\)</span> 的等高线。</li>
+</ul>
+<h4 id="_3">保守力：定义，以及势能为什么存在<a class="headerlink" href="#_3" title="本节链接">&para;</a></h4>
+<div class="admonition note">
+<p class="admonition-title">定义：四个等价说法</p>
+<ol>
+<li><strong>与路径无关</strong>：功 <span class="arithmatex">\(W_{A\to B} = \int_A^B \vec F\cdot d\vec l\)</span> 只取决于端点 <span class="arithmatex">\(A\)</span>、<span class="arithmatex">\(B\)</span>。</li>
+<li><strong>回路功为零</strong>：沿任意闭合路径 <span class="arithmatex">\(\oint \vec F\cdot d\vec l = 0\)</span>。</li>
+<li><strong>存在势能</strong>：<span class="arithmatex">\(\vec F = -\nabla U\)</span>，即 <span class="arithmatex">\(F_x = -\partial U/\partial x\)</span>，<span class="arithmatex">\(F_y = -\partial U/\partial y\)</span>，<span class="arithmatex">\(F_z = -\partial U/\partial z\)</span>；于是 <span class="arithmatex">\(W_{A\to B} = U(A) - U(B)\)</span>。</li>
+<li><strong>旋度判据</strong>：<span class="arithmatex">\(\nabla\times\vec F = \vec 0\)</span>；二维时 <span class="arithmatex">\(\dfrac{\partial F_y}{\partial x} = \dfrac{\partial F_x}{\partial y}\)</span>。</li>
+</ol>
+<p>(1)(2)(3) 永远等价。(4) 可以由它们推出，并且在没有洞的区域上能反推回去（见下方数学框）。</p>
+</div>
+<p>为什么四者等价：</p>
+<ul>
+<li><strong>1 ⇔ 2。</strong> 沿路径 1 从 <span class="arithmatex">\(A\)</span> 到 <span class="arithmatex">\(B\)</span>、再沿路径 2 回到 <span class="arithmatex">\(A\)</span>，构成一个回路，回路功 <span class="arithmatex">\(= W_1 - W_2\)</span>。所以"任意两条路径功相等"和"任意回路功为零"是同一句话。</li>
+<li><strong>1 ⇒ 3（势能存在的原因）。</strong> 取参考点 <span class="arithmatex">\(O\)</span>，定义 <span class="arithmatex">\(U(P) = -\int_O^P \vec F\cdot d\vec l\)</span>，即从 <span class="arithmatex">\(O\)</span> 把物体搬到 <span class="arithmatex">\(P\)</span> 时你<em>克服</em> <span class="arithmatex">\(\vec F\)</span> 做的功。只有积分与路径无关，这个数才有确定的值。做功依赖路径的力不可能有势能。</li>
+<li><strong>3 ⇒ 1。</strong> <span class="arithmatex">\(\vec F\cdot d\vec l = -\left(\frac{\partial U}{\partial x}dx + \frac{\partial U}{\partial y}dy + \frac{\partial U}{\partial z}dz\right) = -dU\)</span>，所以不论走哪条路，<span class="arithmatex">\(\int_A^B \vec F\cdot d\vec l = -[U(B) - U(A)]\)</span>（链式法则；Stewart 16.3 线积分基本定理）。</li>
+<li><strong>3 ⇒ 4（判据为什么成立）。</strong> <span class="arithmatex">\(\dfrac{\partial F_x}{\partial y} = -\dfrac{\partial^2 U}{\partial y\,\partial x}\)</span>，<span class="arithmatex">\(\dfrac{\partial F_y}{\partial x} = -\dfrac{\partial^2 U}{\partial x\,\partial y}\)</span>；光滑函数的混合偏导相等（Clairaut 定理，Stewart 14.3），两边自然相等。</li>
+<li><strong>4 ⇒ 2。</strong> 格林定理：<span class="arithmatex">\(\oint \vec F\cdot d\vec l = \iint_R\left(\dfrac{\partial F_y}{\partial x} - \dfrac{\partial F_x}{\partial y}\right)dA\)</span>，被积函数处处为零时，任何回路做功都为零（Stewart 16.4）。</li>
+</ul>
+<p>物理图像：保守力做的功是<em>存起来</em>的，不是<em>花掉</em>的。出去时拿走多少，回来时如数还给你，所以可以记成 <span class="arithmatex">\(U\)</span> 的变化。"保守"这个名字来自 §3：只有保守力做功时 <span class="arithmatex">\(K + U\)</span> 不变。摩擦总是与速度反向，每一段都拿走能量、从不归还：回路功 <span class="arithmatex">\(= -f\times(\text{回路长度}) &lt; 0\)</span>。</p>
+<h5 id="vec-f-u">由 <span class="arithmatex">\(\vec F\)</span> 求 <span class="arithmatex">\(U\)</span>：先积分，再匹配<a class="headerlink" href="#vec-f-u" title="本节链接">&para;</a></h5>
+<div class="admonition example">
+<p class="admonition-title">HW7 P6(b)：<span class="arithmatex">\(\vec F = c\,(y^2\,\hat\imath + 2xy\,\hat\jmath)\)</span>，<span class="arithmatex">\(c = 2.00\ \mathrm{N/m^2}\)</span>，<span class="arithmatex">\(O = (0,0)\)</span>，<span class="arithmatex">\(P = (4.00, 3.00)\)</span> m</p>
+<p><strong>第 0 步，判据。</strong> <span class="arithmatex">\(\partial F_y/\partial x = 2cy\)</span>，<span class="arithmatex">\(\partial F_x/\partial y = 2cy\)</span>，相等，所以 <span class="arithmatex">\(U\)</span> 存在。<br>
+<strong>第 1 步，积一个方程。</strong> <span class="arithmatex">\(-\partial U/\partial x = F_x = cy^2\)</span>，即 <span class="arithmatex">\(\partial U/\partial x = -cy^2\)</span>。把 <span class="arithmatex">\(y\)</span> 当常数对 <span class="arithmatex">\(x\)</span> 积分：</p>
+<div class="arithmatex">\[U = -cxy^2 + g(y)\]</div>
+<p>积分"常数"可以是任意只含 <span class="arithmatex">\(y\)</span> 的函数，因为 <span class="arithmatex">\(\partial g(y)/\partial x = 0\)</span>。<br>
+<strong>第 2 步，匹配另一个方程。</strong> <span class="arithmatex">\(\partial U/\partial y = -2cxy + g'(y)\)</span> 必须等于 <span class="arithmatex">\(-F_y = -2cxy\)</span>，所以 <span class="arithmatex">\(g'(y) = 0\)</span>，<span class="arithmatex">\(g = C\)</span>。<br>
+<strong>第 3 步，选零点。</strong> <span class="arithmatex">\(U(O) = 0\)</span> 给出 <span class="arithmatex">\(C = 0\)</span>：</p>
+<div class="arithmatex">\[U(x,y) = -cxy^2\]</div>
+<p><strong>第 4 步，验算。</strong> <span class="arithmatex">\(-\partial U/\partial x = cy^2 = F_x\)</span> ✓，<span class="arithmatex">\(-\partial U/\partial y = 2cxy = F_y\)</span> ✓。<br>
+<strong>使用。</strong> <span class="arithmatex">\(W_{O\to P} = U(O) - U(P) = 0 - (-2.00\times4.00\times9.00) = 72.0\)</span> J。</p>
+</div>
+<ul>
+<li><strong>方法二，直接用定义（对任何保守力都适用）。</strong> <span class="arithmatex">\(U(x,y) = -\int_O^{(x,y)}\vec F\cdot d\vec l\)</span>，路径随你挑最方便的。先沿 <span class="arithmatex">\(x\)</span> 轴走（那里 <span class="arithmatex">\(y = 0\)</span>，<span class="arithmatex">\(F_x = 0\)</span>，不做功），再在固定 <span class="arithmatex">\(x\)</span> 处竖直向上：<span class="arithmatex">\(\int_0^y 2cx\,y'\,dy' = cxy^2\)</span>。所以 <span class="arithmatex">\(U = -cxy^2\)</span>，结果相同。</li>
+<li><strong>三维</strong>同样的步骤做三遍：对 <span class="arithmatex">\(x\)</span> 积分得 <span class="arithmatex">\(U = \dots + g(y,z)\)</span>；用 <span class="arithmatex">\(F_y\)</span> 把 <span class="arithmatex">\(g\)</span> 确定到只剩未知的 <span class="arithmatex">\(h(z)\)</span>；再用 <span class="arithmatex">\(F_z\)</span> 求出 <span class="arithmatex">\(h\)</span>。</li>
+<li><strong>路径验算。</strong> 路径 2（先 <span class="arithmatex">\(x\)</span> 后 <span class="arithmatex">\(y\)</span>）：<span class="arithmatex">\(0 + \int_0^3 2c(4)y\,dy = 36c\)</span>。路径 3（先 <span class="arithmatex">\(y\)</span> 后 <span class="arithmatex">\(x\)</span>）：<span class="arithmatex">\(0 + c(3^2)(4) = 36c\)</span>。直线 <span class="arithmatex">\(y = \tfrac34x\)</span>：<span class="arithmatex">\(\int_0^4 \tfrac{27}{16}c\,x^2\,dx = 36c\)</span>。全都是 <span class="arithmatex">\(72.0\)</span> J <span class="arithmatex">\(= U(O) - U(P)\)</span>。</li>
+</ul>
+<h4 id="vec-g-cxyhatimathhw7-p6c">失败的情形：<span class="arithmatex">\(\vec G = cxy\,\hat\imath\)</span>（HW7 P6(c)）<a class="headerlink" href="#vec-g-cxyhatimathhw7-p6c" title="本节链接">&para;</a></h4>
+<ul>
+<li>走同样的步骤：<span class="arithmatex">\(-\partial U/\partial x = cxy\)</span> 得 <span class="arithmatex">\(U = -\tfrac12cx^2y + g(y)\)</span>。再要求 <span class="arithmatex">\(-\partial U/\partial y = \tfrac12cx^2 - g'(y)\)</span> 等于 <span class="arithmatex">\(G_y = 0\)</span>，即 <span class="arithmatex">\(g'(y) = \tfrac12cx^2\)</span>。只含 <span class="arithmatex">\(y\)</span> 的函数不可能等于随 <span class="arithmatex">\(x\)</span> 变化的量：<strong><span class="arithmatex">\(U\)</span> 不存在</strong>。</li>
+<li>判据一眼看出：<span class="arithmatex">\(\partial G_y/\partial x = 0 \ne \partial G_x/\partial y = cx\)</span>。</li>
+<li>路径结果吻合：<span class="arithmatex">\(W_2 = 0\)</span>，<span class="arithmatex">\(W_3 = 48.0\)</span> J。回路"路径 2 出去、路径 3 回来"的功为 <span class="arithmatex">\(-48.0\)</span> J <span class="arithmatex">\(= \iint(-cx)\,dA\)</span>（在 <span class="arithmatex">\(4\times3\)</span> 矩形上，格林定理）。</li>
+<li>教训：只依赖位置<strong>还不够</strong>。<span class="arithmatex">\(\vec G\)</span> 只依赖 <span class="arithmatex">\((x, y)\)</span>，却有"旋涡"（<span class="arithmatex">\(\nabla\times\vec G \ne 0\)</span>）。</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">考点</p>
+<ul>
+<li>这里所有概念题的答案都在负号上：力把物体推向 <span class="arithmatex">\(U\)</span> <strong>更低</strong>处。给 <span class="arithmatex">\(U(x)\)</span> 公式（分子势能是最爱），<span class="arithmatex">\(F = 0\)</span> 的位置就是 <span class="arithmatex">\(dU/dx = 0\)</span> 处。</li>
+<li>对 <span class="arithmatex">\(x\)</span> 积分 <span class="arithmatex">\(\partial U/\partial x\)</span> 后要加 <strong><span class="arithmatex">\(g(y)\)</span>，不是 <span class="arithmatex">\(C\)</span></strong>。写成 <span class="arithmatex">\(+C\)</span> 就跳过了第 2 步，而第 2 步是唯一能抓出非保守力的地方。</li>
+<li>符号约定：数学（Stewart）写 <span class="arithmatex">\(\vec F = \nabla f\)</span>；物理写 <span class="arithmatex">\(\vec F = -\nabla U\)</span>，所以 <span class="arithmatex">\(U = -f\)</span>。照抄数学答案不加负号，所有功的符号全反。</li>
+<li><strong>先</strong>做判据，再找 <span class="arithmatex">\(U\)</span>。判据不通过就只能按路径逐段算 <span class="arithmatex">\(\int \vec F\cdot d\vec l\)</span>，没有捷径。</li>
+</ul>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">数学联系（Math 11）</p>
+<ul>
+<li>这就是 Stewart 16.3（保守场、线积分基本定理）、16.4（格林定理）和 16.5（旋度），只是物理多一个负号。</li>
+<li>"先积分再匹配"与微分方程里恰当方程 <span class="arithmatex">\(M\,dx + N\,dy = 0\)</span> 的解法是同一套（判据 <span class="arithmatex">\(\partial M/\partial y = \partial N/\partial x\)</span>）。</li>
+<li>判据要求区域没有洞（单连通）。反例：<span class="arithmatex">\(\vec F = \dfrac{-y\,\hat\imath + x\,\hat\jmath}{x^2+y^2}\)</span> 在除原点外处处满足判据，但绕单位圆一圈做功 <span class="arithmatex">\(2\pi\)</span>，不是 0。</li>
+<li>一般形式：<span class="arithmatex">\(n\)</span> 维时判据是对每一对 <span class="arithmatex">\(i, j\)</span> 都有 <span class="arithmatex">\(\partial F_i/\partial x_j = \partial F_j/\partial x_i\)</span>。用微分形式的语言：在单连通区域上，闭形式一定是恰当形式（Poincaré 引理）。</li>
+</ul>
+</div>
+<h3 id="6">6. 能量图<a class="headerlink" href="#6" title="本节链接">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Definition</p>
+<p>在 <span class="arithmatex">\(U(x)\)</span> 图上画一条总能量 <span class="arithmatex">\(E\)</span> 的水平线：只允许在 <span class="arithmatex">\(U(x) \le E\)</span> 的区域运动；<span class="arithmatex">\(K = E - U(x)\)</span>；<span class="arithmatex">\(U = E\)</span> 处是<strong>折返点</strong>（<span class="arithmatex">\(K=0\)</span>）。</p>
+<ul>
+<li><span class="arithmatex">\(U\)</span> 的极小值：<strong>稳定平衡</strong>（两侧都是回复力）。</li>
+<li><span class="arithmatex">\(U\)</span> 的极大值：<strong>不稳定平衡</strong>。</li>
+</ul>
+</div>
+<ul>
+<li>定性读速率：<span class="arithmatex">\(U\)</span> 最深处 → 最快。被两个折返点夹住 → 振荡（<a href="../14.%20Periodic%20Motion/">14. Periodic Motion</a> 的种子）。</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">考点</p>
+<p>折返点处 <span class="arithmatex">\(v = 0\)</span> 但一般 <span class="arithmatex">\(F = -dU/dx \ne 0\)</span>，与抛体最高点同款陷阱。粒子不会<em>停</em>在那里，它会掉头。</p>
+</div>
+<h3 id="faq_1">常见易错点 / FAQ<a class="headerlink" href="#faq_1" title="本节链接">&para;</a></h3>
+<div class="admonition warning">
+<p class="admonition-title">易错点</p>
+<ul>
+<li>摆的升高是 <span class="arithmatex">\(h = L(1-\cos\theta)\)</span>，不是 <span class="arithmatex">\(L\sin\theta\)</span>。</li>
+<li>摩擦用路程；往返时损耗累加。</li>
+<li>忘了压缩时 <span class="arithmatex">\(U_{\mathrm{el}}\)</span> 也为正；弹簧 <span class="arithmatex">\(x\)</span> 的起量点搞错。</li>
+<li>绳突然绷紧、表面粗糙时还用机械能守恒（机械能有损失）。</li>
+<li>丢掉 <span class="arithmatex">\(W_{\mathrm{other}}\)</span> 或放错方程的边。</li>
+<li>偏导积分后写 <span class="arithmatex">\(+C\)</span> 而不是 <span class="arithmatex">\(+g(y)\)</span>；漏掉 <span class="arithmatex">\(\vec F = -\nabla U\)</span> 的负号。</li>
+</ul>
+</div>
+<div class="admonition question">
+<p class="admonition-title">FAQ</p>
+<ul>
+<li><em>能量法还是牛顿定律？</em> 要"某位置的速率"、路径弯曲或未知 → 能量。要力、加速度或时间 → 牛顿。很多题两者都要（先能量求环顶速率、再牛顿求法向力）。</li>
+<li><em>摩擦一定非保守吗？</em> 动摩擦是（做功依赖路径）。不做功的静摩擦（无滑滚动，第 10 章）不消耗机械能。</li>
+<li><em>为什么无摩擦滑道末速与质量无关？</em> <span class="arithmatex">\(K\)</span> 和 <span class="arithmatex">\(U_{\mathrm{grav}}\)</span> 都正比于 <span class="arithmatex">\(m\)</span>，与自由落体同款抵消。加上动摩擦也照样抵消：<span class="arithmatex">\(f_k = \mu_kN\)</span>，而在固定表面上 <span class="arithmatex">\(N \propto m\)</span>，<span class="arithmatex">\(m\)</span> 仍然约掉。真正破坏抵消的是空气阻力，因为阻力不随 <span class="arithmatex">\(m\)</span> 成比例。</li>
+</ul>
+</div>
+<h3 id="recommended-exercises_1">推荐练习 (Recommended Exercises)<a class="headerlink" href="#recommended-exercises_1" title="本节链接">&para;</a></h3>
+<ul>
+<li>基础：<strong>7.1</strong>（登山者的 <span class="arithmatex">\(\Delta U\)</span>）、<strong>7.6</strong>（无摩擦坡道下滑的货箱）、<strong>7.15</strong>（先求 <span class="arithmatex">\(k\)</span> 再求 <span class="arithmatex">\(U_{\mathrm{el}}\)</span>）、<strong>7.17</strong>（弹簧能量随 <span class="arithmatex">\(x_0\)</span> 的标度）、<strong>7.27</strong>（书与摩擦：耗散能量）。</li>
+<li>综合：<strong>7.5</strong>（楼顶棒球：能量法完胜抛体分解）、<strong>7.10</strong>（秋千：<span class="arithmatex">\(L(1-\cos\theta)\)</span> 几何）、<strong>7.12</strong>（Tarzan and Jane）、<strong>7.21</strong>（弹簧沿斜面发射物块）、<strong>7.31</strong>（CALC 由 <span class="arithmatex">\(U(x)\)</span> 求 <span class="arithmatex">\(F_x\)</span>）、<strong>7.35</strong>（CALC 双原子分子能量图）。</li>
+<li>挑战：<strong>7.47</strong>（弹簧压箱 + 粗糙地面）、<strong>7.49</strong>（The Great Sandini：弹簧 + 重力 + 摩擦全套主方程）、<strong>7.51</strong>（双漆桶系统能量）、<strong>7.53</strong>（CP 绳上土豆：能量求速率、牛顿求张力）。</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../6.%20Work%20and%20Kinetic%20Energy/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 6. Work and Kinetic Energy">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                6. Work and Kinetic Energy
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../8.%20Momentum%2C%20Impulse%2C%20and%20Collisions/" class="md-footer__link md-footer__link--next" aria-label="下一页: 8. Momentum, Impulse, and Collisions">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                8. Momentum, Impulse, and Collisions
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2025-2026 Yessi
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/Yessi-zzz" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://space.bilibili.com/290156913" target="_blank" rel="noopener" title="space.bilibili.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M488.6 104.1c16.7 18.1 24.4 39.7 23.3 65.7v202.4c-.4 26.4-9.2 48.1-26.5 65.1-17.2 17-39.1 25.9-65.5 26.7H92c-26.4-.8-48.2-9.8-65.3-27.2S.7 396.5 0 368.2V169.8c.8-26 9.7-47.6 26.7-65.7C43.8 87.8 65.5 78.8 92 78h29.4L96 52.2c-5.7-5.7-8.6-13-8.6-21.8S90.3 14.3 96 8.6 109 0 117.9 0s16.1 2.9 21.9 8.6L213.1 78h88l74.5-69.4C381.7 2.9 389.2 0 398 0s16.1 2.9 21.9 8.6c5.7 5.7 8.6 13 8.6 21.8s-2.9 16.1-8.6 21.8L394.6 78h29.3c26.4.8 48 9.8 64.7 26.1m-38.8 69.7c-.4-9.6-3.7-17.4-10.7-23.5-5.2-6.1-14-9.4-22.7-9.8H96c-9.6.4-17.4 3.7-23.6 9.8-6.1 6.1-9.4 13.9-9.8 23.5v194.4c0 9.2 3.3 17 9.8 23.5s14.4 9.8 23.6 9.8h320.4c9.2 0 17-3.3 23.3-9.8s9.7-14.3 10.1-23.5zm-264.3 42.7c6.3 6.3 9.7 14.1 10.1 23.2V273c-.4 9.2-3.7 16.9-9.8 23.2-6.2 6.3-14 9.5-23.6 9.5s-17.5-3.2-23.6-9.5-9.4-14-9.8-23.2v-33.3c.4-9.1 3.8-16.9 10.1-23.2s13.2-9.6 23.3-10c9.2.4 17 3.7 23.3 10m191.5 0c6.3 6.3 9.7 14.1 10.1 23.2V273c-.4 9.2-3.7 16.9-9.8 23.2s-14 9.5-23.6 9.5-17.4-3.2-23.6-9.5c-7-6.3-9.4-14-9.7-23.2v-33.3c.3-9.1 3.7-16.9 10-23.2s14.1-9.6 23.3-10c9.2.4 17 3.7 23.3 10"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.path", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "navigation.indexes", "navigation.footer", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

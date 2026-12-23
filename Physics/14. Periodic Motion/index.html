@@ -1,0 +1,5181 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Yessi 的个人网站：数学、物理和算法的学习笔记，还有在用的装备清单。">
+      
+      
+        <meta name="author" content="Yessi">
+      
+      
+        <link rel="canonical" href="https://yessi-zzz.github.io/Physics/14.%20Periodic%20Motion/">
+      
+      
+        <link rel="prev" href="../13.%20Gravitation/">
+      
+      
+        <link rel="next" href="../../DP/">
+      
+      
+        
+      
+      
+        <link rel="alternate" type="application/rss+xml" title="RSS 订阅" href="../../feed_rss_created.xml">
+        <link rel="alternate" type="application/rss+xml" title="已更新内容的 RSS 订阅" href="../../feed_rss_updated.xml">
+      
+      <link rel="icon" href="../../images/ye-icon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>14. Periodic Motion - Yessi的个人网站</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+SC:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Noto Sans SC";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#english-version" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="Yessi的个人网站" class="md-header__button md-logo" aria-label="Yessi的个人网站" data-md-component="logo">
+      
+  <img src="../../images/ye-icon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Yessi的个人网站
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              14. Periodic Motion
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="deep-orange"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="deep-orange"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Math/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  数学
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  物理
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../DP/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  算法和工具
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Yessi/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  装备
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Yessi的个人网站" class="md-nav__button md-logo" aria-label="Yessi的个人网站" data-md-component="logo">
+      
+  <img src="../../images/ye-icon.png" alt="logo">
+
+    </a>
+    Yessi的个人网站
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Math/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数学
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    数学
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    微积分
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    微积分
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_1" id="__nav_2_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Differentiation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Differentiation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Differentiation/The%20Mean%20Value%20Theorem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Mean Value Theorem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Differentiation/Taylor%27s%20Theorem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Taylor's Theorem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_2" id="__nav_2_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integrals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Integrals/Techniques%20of%20Integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Techniques of Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Integrals/Improper%20Integrals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Improper Integrals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Integrals/Area%20of%20a%20Surface%20of%20Revolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Area of a Surface of Revolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Integrals/Arc%20Length/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arc Length
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Integrals/Applications%20to%20Physics%20and%20Engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Applications to Physics and Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_3" id="__nav_2_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequences and Series
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sequences and Series
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Sequences%20and%20Series/Sequences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Sequences%20and%20Series/Existence%20of%20Sequence%20Limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Existence of Sequence Limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Sequences%20and%20Series/Infinite%20Series%20and%20Convergence%20Tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Infinite Series and Convergence Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Sequences%20and%20Series/Power%20Series%20and%20Taylor%20Series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Power Series and Taylor Series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_4" id="__nav_2_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parametric and Polar
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Parametric and Polar
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Parametric%20and%20Polar/Curves%20Defined%20by%20Parametric%20Equations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Curves Defined by Parametric Equations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Parametric%20and%20Polar/Calculus%20with%20Parametric%20Curves/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calculus with Parametric Curves
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Parametric%20and%20Polar/Polar%20Coordinates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polar Coordinates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Parametric%20and%20Polar/Areas%20and%20Lengths%20in%20Polar%20Coordinates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Areas and Lengths in Polar Coordinates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_5" id="__nav_2_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vectors and Vector Functions
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Vectors and Vector Functions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Vectors%20and%20Vector%20Functions/Vectors%2C%20the%20Dot%20Product%2C%20and%20the%20Cross%20Product/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vectors, the Dot Product, and the Cross Product
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Vectors%20and%20Vector%20Functions/Lines%2C%20Planes%2C%20and%20Quadric%20Surfaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lines, Planes, and Quadric Surfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Vectors%20and%20Vector%20Functions/Vector%20Functions%20and%20Their%20Calculus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Functions and Their Calculus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Vectors%20and%20Vector%20Functions/Arc%20Length%2C%20Curvature%2C%20and%20Motion%20in%20Space/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arc Length, Curvature, and Motion in Space
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_6" id="__nav_2_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Partial Derivatives
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Partial Derivatives
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Partial%20Derivatives/Functions%20of%20Several%20Variables%2C%20Limits%20and%20Continuity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functions of Several Variables, Limits and Continuity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Partial%20Derivatives/Partial%20Derivatives%20and%20Tangent%20Planes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Partial Derivatives and Tangent Planes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Partial%20Derivatives/The%20Chain%20Rule%20and%20Directional%20Derivatives/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Chain Rule and Directional Derivatives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Partial%20Derivatives/Maxima%2C%20Minima%2C%20and%20Lagrange%20Multipliers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maxima, Minima, and Lagrange Multipliers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_7" id="__nav_2_2_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multiple Integrals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Multiple Integrals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Multiple%20Integrals/Double%20Integrals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Double Integrals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Multiple%20Integrals/Applications%20of%20Double%20Integrals%20and%20Surface%20Area/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Applications of Double Integrals and Surface Area
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Multiple%20Integrals/Triple%20Integrals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Triple Integrals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_8" id="__nav_2_2_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Calculus
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Vector Calculus
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Vector%20Calculus/Vector%20Fields%20and%20Line%20Integrals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Fields and Line Integrals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Vector%20Calculus/Green%27s%20Theorem%2C%20Curl%20and%20Divergence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Green's Theorem, Curl and Divergence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Vector%20Calculus/Surface%20Integrals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Surface Integrals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Vector%20Calculus/Stokes%27%20Theorem%20and%20the%20Divergence%20Theorem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stokes' Theorem and the Divergence Theorem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_9" id="__nav_2_2_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Reference/Derivative%20and%20Integral%20Formulas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Derivative and Integral Formulas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    线性代数
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    线性代数
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Linear%20Algebra/Vectors%20and%20Matrices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vectors and Matrices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概率论
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    概率论
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Probability%20and%20Stochastic%20Processes/1.%20Axioms%20of%20Probability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Axioms of Probability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Probability%20and%20Stochastic%20Processes/2.%20Combinatorial%20Methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combinatorial Methods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Probability%20and%20Stochastic%20Processes/3.%20Conditional%20Probability%20and%20Independence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conditional Probability and Independence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Probability%20and%20Stochastic%20Processes/4.%20Distribution%20Functions%20and%20Discrete%20Random%20Variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distribution Functions and Discrete Random Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Probability%20and%20Stochastic%20Processes/5.%20Special%20Discrete%20Distributions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Special Discrete Distributions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Probability%20and%20Stochastic%20Processes/6.%20Continuous%20Random%20Variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Continuous Random Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Probability%20and%20Stochastic%20Processes/7.%20Special%20Continuous%20Distributions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Special Continuous Distributions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Probability%20and%20Stochastic%20Processes/8.%20Bivariate%20Distributions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bivariate Distributions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    微分方程
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    微分方程
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Calculus/Differential%20Equation/Introduction%20to%20Differential%20Equations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction to Differential Equations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数学写作
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    数学写作
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Math/Mathematical%20Writing%20and%20Presentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mathematical Writing and Presentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    物理
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    物理
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.%20Units%2C%20Physical%20Quantities%2C%20and%20Vectors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Units, Physical Quantities, and Vectors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.%20Motion%20Along%20a%20Straight%20Line/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Motion Along a Straight Line
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.%20Motion%20in%20Two%20or%20Three%20Dimensions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Motion in Two or Three Dimensions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4.%20Newton%27s%20Laws%20of%20Motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Newton's Laws of Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5.%20Applying%20Newton%27s%20Laws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Applying Newton's Laws
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../6.%20Work%20and%20Kinetic%20Energy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Work and Kinetic Energy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../7.%20Potential%20Energy%20and%20Energy%20Conservation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Potential Energy and Energy Conservation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../8.%20Momentum%2C%20Impulse%2C%20and%20Collisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Momentum, Impulse, and Collisions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../9.%20Rotation%20of%20Rigid%20Bodies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Rotation of Rigid Bodies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10.%20Dynamics%20of%20Rotational%20Motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Dynamics of Rotational Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11.%20Equilibrium%20and%20Elasticity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Equilibrium and Elasticity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12.%20Fluid%20Mechanics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Fluid Mechanics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13.%20Gravitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Gravitation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Periodic Motion
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Periodic Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#english-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        English Version
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="English Version">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#0-formula-sheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Formula Sheet (公式速查)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-describing-oscillation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Describing Oscillation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-simple-harmonic-motion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Simple Harmonic Motion
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Simple Harmonic Motion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#3-energy-in-shm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Energy in SHM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-vertical-springs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Vertical Springs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-the-simple-pendulum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. The Simple Pendulum
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-the-physical-pendulum-this-courses-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. The Physical Pendulum (this course's lab)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-damped-and-forced-oscillations-qualitative" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Damped and Forced Oscillations (qualitative)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#faq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见易错点 / FAQ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommended-exercises" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        推荐练习 (Recommended Exercises)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        中文版
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="中文版">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#0-formula-sheet_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. 公式速查 (Formula Sheet)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 振动的描述
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 简谐运动
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 简谐运动">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#3-shm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. SHM 中的能量
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 竖直弹簧
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 单摆
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 复摆（本课程的实验）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 阻尼与受迫振动（定性）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#faq_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见易错点 / FAQ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommended-exercises_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        推荐练习 (Recommended Exercises)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    算法和工具
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    算法和工具
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../DP/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    动态规划
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    动态规划
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DP/Two%20approaches%20of%20DP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Two approaches to DP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DP/Steps%20to%20solve%20a%20DP%20Problem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Steps to solve a DP Problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DP/yahtzee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快艇骰子研究
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    代码
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    代码
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notes/codes/Fibonacci%20Number/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fibonacci Number
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notes/codes/Rod%20Cutting%20Problem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rod Cutting Problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notes/codes/Knapsack%20Problem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knapsack Problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    工具
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    工具
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notes/tools/Obsidian%20Writing%20Principle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Obsidian Writing Principle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notes/tools/Git-GitHub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git & GitHub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Yessi/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    装备
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    装备
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Yessi/Desktop/PC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    电脑
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Yessi/Desktop/phone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    手机和平板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Yessi/Desktop/earphone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    耳机
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Yessi/Desktop/game%26eqs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    游戏和外设
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Yessi/Desktop/shooting%20eqs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    拍摄设备
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Yessi/Desktop/accessories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    配件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Yessi/Desktop/everyday%20items/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    日常使用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Yessi/Desktop/clothes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    穿搭
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#english-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        English Version
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="English Version">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#0-formula-sheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Formula Sheet (公式速查)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-describing-oscillation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Describing Oscillation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-simple-harmonic-motion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Simple Harmonic Motion
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Simple Harmonic Motion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#3-energy-in-shm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Energy in SHM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-vertical-springs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Vertical Springs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-the-simple-pendulum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. The Simple Pendulum
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-the-physical-pendulum-this-courses-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. The Physical Pendulum (this course's lab)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-damped-and-forced-oscillations-qualitative" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Damped and Forced Oscillations (qualitative)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#faq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见易错点 / FAQ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommended-exercises" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        推荐练习 (Recommended Exercises)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        中文版
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="中文版">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#0-formula-sheet_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. 公式速查 (Formula Sheet)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 振动的描述
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 简谐运动
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 简谐运动">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#3-shm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. SHM 中的能量
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 竖直弹簧
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 单摆
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 复摆（本课程的实验）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 阻尼与受迫振动（定性）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#faq_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见易错点 / FAQ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommended-exercises_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        推荐练习 (Recommended Exercises)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="导航栏" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    首页
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    物理
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <span class="md-tag">physics</span>
+      
+    
+  </nav>
+
+
+
+  <h1>14. Periodic Motion</h1>
+
+<h2 id="english-version">English Version<a class="headerlink" href="#english-version" title="本节链接">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Overview</p>
+<ul>
+<li>Young &amp; Freedman 15e, <strong>Ch. 14</strong> (pp. 429–465)</li>
+<li>This note: describing oscillation → SHM (the defining ODE and its solution) → energy in SHM → vertical springs → simple pendulum → physical pendulum → damped &amp; forced oscillations (qualitative)</li>
+<li>Prev: <a href="../11.%20Equilibrium%20and%20Elasticity/">11. Equilibrium and Elasticity</a> · Uses: <a href="../9.%20Rotation%20of%20Rigid%20Bodies/">9. Rotation of Rigid Bodies</a> (moment of inertia), <a href="../7.%20Potential%20Energy%20and%20Energy%20Conservation/">7. Potential Energy and Energy Conservation</a></li>
+</ul>
+</div>
+<h3 id="0-formula-sheet">0. Formula Sheet (公式速查)<a class="headerlink" href="#0-formula-sheet" title="本节链接">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Variants / solved forms</th>
+<th>Valid when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\omega = 2\pi f = \dfrac{2\pi}{T}\)</span></td>
+<td><span class="arithmatex">\(f = 1/T\)</span>; <span class="arithmatex">\(T = 2\pi/\omega\)</span></td>
+<td>always</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x(t) = A\cos(\omega t + \phi)\)</span></td>
+<td><span class="arithmatex">\(v_x = -\omega A\sin(\omega t+\phi)\)</span>; <span class="arithmatex">\(a_x = -\omega^2x\)</span></td>
+<td>SHM</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\omega = \sqrt{k/m}\)</span>, <span class="arithmatex">\(T = 2\pi\sqrt{m/k}\)</span></td>
+<td><span class="arithmatex">\(k = \dfrac{4\pi^2m}{T^2}\)</span>; <span class="arithmatex">\(m = \dfrac{kT^2}{4\pi^2}\)</span> (weighing astronauts)</td>
+<td>ideal spring, any <span class="arithmatex">\(A\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(v_{\max} = \omega A\)</span>; <span class="arithmatex">\(a_{\max} = \omega^2A\)</span></td>
+<td><span class="arithmatex">\(A = v_{\max}/\omega\)</span></td>
+<td>at center / endpoints</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(E = \tfrac12kA^2 = \tfrac12mv_{\max}^2\)</span></td>
+<td><span class="arithmatex">\(A = \sqrt{2E/k}\)</span>; <span class="arithmatex">\(E \propto A^2\)</span></td>
+<td>SHM</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(v = \omega\sqrt{A^2 - x^2}\)</span></td>
+<td><span class="arithmatex">\(x = \sqrt{A^2 - v^2/\omega^2}\)</span>; <span class="arithmatex">\(K = U\)</span> at <span class="arithmatex">\(x = \pm A/\sqrt2\)</span></td>
+<td>SHM</td>
+</tr>
+<tr>
+<td>From initial conditions</td>
+<td><span class="arithmatex">\(A = \sqrt{x_0^2 + v_0^2/\omega^2}\)</span>; <span class="arithmatex">\(\tan\phi = -\dfrac{v_0}{\omega x_0}\)</span></td>
+<td>SHM</td>
+</tr>
+<tr>
+<td>Vertical spring: <span class="arithmatex">\(\Delta l = mg/k\)</span></td>
+<td><span class="arithmatex">\(k = mg/\Delta l\)</span>; same <span class="arithmatex">\(T\)</span> as horizontal, about hanging equilibrium</td>
+<td>ideal spring</td>
+</tr>
+<tr>
+<td>Simple pendulum: <span class="arithmatex">\(T = 2\pi\sqrt{L/g}\)</span></td>
+<td><span class="arithmatex">\(g = \dfrac{4\pi^2L}{T^2}\)</span>; <span class="arithmatex">\(L = \dfrac{gT^2}{4\pi^2}\)</span>; no <span class="arithmatex">\(m\)</span>, no <span class="arithmatex">\(A\)</span></td>
+<td>small angles</td>
+</tr>
+<tr>
+<td>Physical pendulum: <span class="arithmatex">\(T = 2\pi\sqrt{\dfrac{I}{mgd}}\)</span></td>
+<td><span class="arithmatex">\(I = \dfrac{mgdT^2}{4\pi^2}\)</span>; <span class="arithmatex">\(I\)</span> about <strong>pivot</strong> (<span class="arithmatex">\(= I_{\mathrm{cm}}+md^2\)</span>), <span class="arithmatex">\(d\)</span> to <strong>CM</strong></td>
+<td>small angles</td>
+</tr>
+<tr>
+<td>Damping envelope: <span class="arithmatex">\(Ae^{-(b/2m)t}\)</span></td>
+<td>critical damping fastest return, no oscillation</td>
+<td>light damping</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1-describing-oscillation">1. Describing Oscillation<a class="headerlink" href="#1-describing-oscillation" title="本节链接">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Definition</p>
+<p><strong>Period</strong> <span class="arithmatex">\(T\)</span> (s per cycle), <strong>frequency</strong> <span class="arithmatex">\(f = 1/T\)</span> (Hz), <strong>angular frequency</strong> <span class="arithmatex">\(\omega = 2\pi f = 2\pi/T\)</span> (rad/s). <strong>Amplitude</strong> <span class="arithmatex">\(A\)</span>: maximum displacement from equilibrium.</p>
+</div>
+<ul>
+<li><span class="arithmatex">\(\omega\)</span> here is <em>not</em> a rotation rate of anything physical — it's the phase's rate of change; same math as circular motion's shadow.</li>
+</ul>
+<h2 id="2-simple-harmonic-motion">2. Simple Harmonic Motion<a class="headerlink" href="#2-simple-harmonic-motion" title="本节链接">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Definition</p>
+<p><strong>SHM</strong> occurs when the restoring force is proportional to displacement:</p>
+<div class="arithmatex">\[F_x = -kx \quad\Longrightarrow\quad \frac{d^{2}x}{dt^{2}} = -\frac{k}{m}\,x = -\omega^{2}x\]</div>
+<p>Solution:</p>
+<div class="arithmatex">\[x(t) = A\cos(\omega t + \phi), \qquad \omega = \sqrt{\frac{k}{m}}, \qquad T = 2\pi\sqrt{\frac{m}{k}}\]</div>
+</div>
+<p><strong>Verification.</strong> <span class="arithmatex">\(x = A\cos(\omega t+\phi) \Rightarrow \ddot x = -\omega^2A\cos(\omega t+\phi) = -\omega^2 x\)</span> ✓ — and any <span class="arithmatex">\(x(0), v(0)\)</span> can be matched by <span class="arithmatex">\(A\)</span>, <span class="arithmatex">\(\phi\)</span>: <span class="arithmatex">\(A = \sqrt{x_0^2 + v_0^2/\omega^2}\)</span>, <span class="arithmatex">\(\tan\phi = -v_0/(\omega x_0)\)</span>.</p>
+<p>Derived motion:</p>
+<div class="arithmatex">\[v_x = -\omega A\sin(\omega t + \phi), \qquad a_x = -\omega^{2}A\cos(\omega t + \phi) = -\omega^2 x\]</div>
+<ul>
+<li><span class="arithmatex">\(v_{\max} = \omega A\)</span> (at equilibrium); <span class="arithmatex">\(a_{\max} = \omega^{2}A\)</span> (at the endpoints).</li>
+<li><strong>Period is independent of amplitude</strong> (isochronism) — the surprising hallmark of SHM.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">考点</p>
+<ul>
+<li><span class="arithmatex">\(T = 2\pi\sqrt{m/k}\)</span>: period <strong>does not depend on <span class="arithmatex">\(A\)</span></strong> or on <span class="arithmatex">\(g\)</span>. Doubling the amplitude changes neither <span class="arithmatex">\(T\)</span> nor <span class="arithmatex">\(\omega\)</span>, but doubles <span class="arithmatex">\(v_{\max}\)</span> and <span class="arithmatex">\(a_{\max}\)</span>.</li>
+<li>At the endpoints: <span class="arithmatex">\(v = 0\)</span>, <span class="arithmatex">\(|a|\)</span> max (spring most stretched). At equilibrium: <span class="arithmatex">\(|v|\)</span> max, <span class="arithmatex">\(a = 0\)</span>. The "<span class="arithmatex">\(v=0\)</span> so <span class="arithmatex">\(a=0\)</span>" trap rides again.</li>
+<li>Frequency in Hz vs. <span class="arithmatex">\(\omega\)</span> in rad/s — a <span class="arithmatex">\(2\pi\)</span> lurks between them; check which one the problem hands you.</li>
+<li>"Weighing astronauts" / "weighing a virus": measure <span class="arithmatex">\(T\)</span> with a known <span class="arithmatex">\(k\)</span> → <span class="arithmatex">\(m = kT^2/4\pi^2\)</span>. Standard lab-style exam question.</li>
+</ul>
+</div>
+<h3 id="3-energy-in-shm">3. Energy in SHM<a class="headerlink" href="#3-energy-in-shm" title="本节链接">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Energy conservation</p>
+<div class="arithmatex">\[E = \tfrac12mv_x^{2} + \tfrac12kx^{2} = \tfrac12kA^{2} = \tfrac12m v_{\max}^{2} = \text{const}\]</div>
+</div>
+<ul>
+<li>Speed at any position: <span class="arithmatex">\(v = \omega\sqrt{A^2 - x^2}\)</span>.</li>
+<li>At <span class="arithmatex">\(x = \pm A\)</span>: all potential. At <span class="arithmatex">\(x = 0\)</span>: all kinetic. At <span class="arithmatex">\(x = A/\sqrt2\)</span>: half and half.</li>
+<li>Average over a cycle: <span class="arithmatex">\(\langle K\rangle = \langle U\rangle = E/2\)</span>.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">考点</p>
+<ul>
+<li><span class="arithmatex">\(E \propto A^2\)</span>: doubling amplitude quadruples the energy (same trap family as <span class="arithmatex">\(K \propto v^2\)</span>).</li>
+<li>"Where is <span class="arithmatex">\(K = U\)</span>?" → <span class="arithmatex">\(x = \pm A/\sqrt{2}\)</span>, <strong>not</strong> <span class="arithmatex">\(\pm A/2\)</span>. Perennial multiple-choice bait.</li>
+<li>Adding mass to the block at <span class="arithmatex">\(x=0\)</span> (moving) vs at <span class="arithmatex">\(x=\pm A\)</span> (at rest) changes different quantities — think about what's conserved in each case (momentum at center; amplitude at ends).</li>
+</ul>
+</div>
+<h3 id="4-vertical-springs">4. Vertical Springs<a class="headerlink" href="#4-vertical-springs" title="本节链接">&para;</a></h3>
+<ul>
+<li>Hanging equilibrium: spring stretches <span class="arithmatex">\(\Delta l = mg/k\)</span>. Oscillation about the <strong>new equilibrium</strong> is <em>exactly</em> SHM with the same <span class="arithmatex">\(\omega = \sqrt{k/m}\)</span> — gravity only shifts the center.</li>
+<li>Practical reading: "fish stretches the spring 12 cm" → <span class="arithmatex">\(k = mg/0.12\)</span> → period follows.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">考点</p>
+<p>Gravity does <strong>not</strong> change a vertical spring's period. Measure displacement from the <em>hanging</em> equilibrium and every horizontal-spring formula applies verbatim.</p>
+</div>
+<h3 id="5-the-simple-pendulum">5. The Simple Pendulum<a class="headerlink" href="#5-the-simple-pendulum" title="本节链接">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Simple pendulum (point mass, massless string, small angles)</p>
+<p>Restoring force <span class="arithmatex">\(\approx -\dfrac{mg}{L}x\)</span> for small <span class="arithmatex">\(\theta\)</span> (where <span class="arithmatex">\(\sin\theta \approx \theta\)</span>), so</p>
+<div class="arithmatex">\[\omega = \sqrt{\frac{g}{L}}, \qquad T = 2\pi\sqrt{\frac{L}{g}}\]</div>
+</div>
+<ul>
+<li>Independent of <strong>mass</strong> (gravity ∝ m, inertia ∝ m — the <a href="../13.%20Gravitation/">13. Gravitation</a> equivalence again) and, for small angles, independent of amplitude.</li>
+<li>Pendulum clock on the Moon (<span class="arithmatex">\(g/6\)</span>): <span class="arithmatex">\(T \to \sqrt6\,T\)</span>. A pendulum measures <span class="arithmatex">\(g\)</span>: <span class="arithmatex">\(g = 4\pi^2L/T^2\)</span> (the lab's method: plot <span class="arithmatex">\(T^2\)</span> vs <span class="arithmatex">\(L\)</span>, slope <span class="arithmatex">\(4\pi^2/g\)</span>).</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">考点</p>
+<ul>
+<li>Valid <strong>only for small amplitudes</strong>: at large <span class="arithmatex">\(\theta\)</span> the true period exceeds <span class="arithmatex">\(2\pi\sqrt{L/g}\)</span> (the textbook's Eq. 14.35 series) — a favorite "state the limitation" short answer.</li>
+<li>Spring <span class="arithmatex">\(T\)</span> has <span class="arithmatex">\(m\)</span> but no <span class="arithmatex">\(g\)</span>; pendulum <span class="arithmatex">\(T\)</span> has <span class="arithmatex">\(g\)</span> but no <span class="arithmatex">\(m\)</span>. Swap-what-depends-on-what questions are guaranteed.</li>
+</ul>
+</div>
+<h3 id="6-the-physical-pendulum-this-courses-lab">6. The Physical Pendulum (this course's lab)<a class="headerlink" href="#6-the-physical-pendulum-this-courses-lab" title="本节链接">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Physical pendulum</p>
+<p>Any rigid body pivoted at <span class="arithmatex">\(O\)</span>, distance <span class="arithmatex">\(d\)</span> from the CM, moment of inertia <span class="arithmatex">\(I\)</span> about <span class="arithmatex">\(O\)</span>:</p>
+<div class="arithmatex">\[\tau = -mgd\sin\theta \approx -mgd\,\theta \quad\Longrightarrow\quad \omega = \sqrt{\frac{mgd}{I}}, \qquad T = 2\pi\sqrt{\frac{I}{mgd}}\]</div>
+</div>
+<ul>
+<li><span class="arithmatex">\(I\)</span> about the <strong>pivot</strong> — use the parallel-axis theorem from <a href="../9.%20Rotation%20of%20Rigid%20Bodies/">9. Rotation of Rigid Bodies</a>: <span class="arithmatex">\(I = I_{\mathrm{cm}} + md^2\)</span>.</li>
+<li>Check: point mass on a string, <span class="arithmatex">\(I = mL^2\)</span>, <span class="arithmatex">\(d = L\)</span> → <span class="arithmatex">\(T = 2\pi\sqrt{L/g}\)</span> ✓.</li>
+<li>Uniform rod pivoted at one end: <span class="arithmatex">\(I = \tfrac13mL^2\)</span>, <span class="arithmatex">\(d = L/2\)</span> → <span class="arithmatex">\(T = 2\pi\sqrt{2L/3g}\)</span> — shorter than a simple pendulum of length <span class="arithmatex">\(L\)</span>.</li>
+<li>Lab use: measure <span class="arithmatex">\(T\)</span> → extract <span class="arithmatex">\(I\)</span> or locate the CM (monkey-wrench problem 14.52).</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">考点</p>
+<ul>
+<li>Three quantities to keep straight: <span class="arithmatex">\(m\)</span> total mass, <span class="arithmatex">\(d\)</span> = pivot-to-<strong>CM</strong> distance, <span class="arithmatex">\(I\)</span> = inertia about the <strong>pivot</strong>. Mixing <span class="arithmatex">\(I_{\mathrm{cm}}\)</span> with pivot-<span class="arithmatex">\(I\)</span> is the lab report's classic bug.</li>
+<li>The mass does <em>not</em> cancel in general (<span class="arithmatex">\(I\)</span> carries it) — but for any <em>shape-scaled</em> body it does: <span class="arithmatex">\(T\)</span> of a hoop on a nail depends only on <span class="arithmatex">\(R\)</span> (<span class="arithmatex">\(T = 2\pi\sqrt{2R/g}\)</span>).</li>
+</ul>
+</div>
+<h3 id="7-damped-and-forced-oscillations-qualitative">7. Damped and Forced Oscillations (qualitative)<a class="headerlink" href="#7-damped-and-forced-oscillations-qualitative" title="本节链接">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Definition</p>
+<p><strong>Damping</strong> (force <span class="arithmatex">\(-bv\)</span>): amplitude decays as <span class="arithmatex">\(A e^{-(b/2m)t}\)</span>; frequency slightly lowered; <strong>critical damping</strong> returns to equilibrium fastest without oscillating (car shock absorbers); more → <strong>overdamped</strong>.<br>
+<strong>Forced oscillation</strong>: driving at frequency <span class="arithmatex">\(\omega_d\)</span> near the natural <span class="arithmatex">\(\omega_0\)</span> produces large amplitude — <strong>resonance</strong> (lightly damped → sharp, tall peak).</p>
+</div>
+<ul>
+<li>Resonance examples: swing pushing, Tacoma Narrows (cautionary), tuned circuits later in E&amp;M.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">考点</p>
+<p>Conceptual only on this exam, most likely: know the three damping regimes and that resonance amplitude peaks near <span class="arithmatex">\(\omega_0\)</span> and is limited by damping.</p>
+</div>
+<h3 id="faq">常见易错点 / FAQ<a class="headerlink" href="#faq" title="本节链接">&para;</a></h3>
+<div class="admonition warning">
+<p class="admonition-title">易错点</p>
+<ul>
+<li>Confusing <span class="arithmatex">\(f\)</span> and <span class="arithmatex">\(\omega\)</span> (<span class="arithmatex">\(2\pi\)</span>); reading <span class="arithmatex">\(T\)</span> where <span class="arithmatex">\(f\)</span> is given.</li>
+<li>Thinking amplitude affects the period of ideal SHM / small-angle pendulum.</li>
+<li><span class="arithmatex">\(K = U\)</span> at <span class="arithmatex">\(A/2\)</span> (wrong; it's <span class="arithmatex">\(A/\sqrt2\)</span>).</li>
+<li>Physical pendulum with <span class="arithmatex">\(I_{\mathrm{cm}}\)</span> instead of pivot-<span class="arithmatex">\(I\)</span>, or <span class="arithmatex">\(d\)</span> = pivot-to-end instead of pivot-to-CM.</li>
+<li>Vertical spring: measuring <span class="arithmatex">\(x\)</span> from natural length instead of hanging equilibrium and double-counting gravity.</li>
+</ul>
+</div>
+<div class="admonition question">
+<p class="admonition-title">FAQ</p>
+<ul>
+<li><em>Is every oscillation SHM?</em> No — only linear restoring force (<span class="arithmatex">\(F \propto -x\)</span>). Large-angle pendulum, bouncing ball are periodic but not SHM.</li>
+<li><em>What survives from a <span class="arithmatex">\(U(x)\)</span> energy diagram?</em> Near any stable minimum, <span class="arithmatex">\(U \approx U_0 + \tfrac12U''(x_0)(x-x_0)^2\)</span>, so <strong>small oscillations about any stable equilibrium are SHM</strong> with <span class="arithmatex">\(k_{\mathrm{eff}} = U''(x_0)\)</span> — the deep reason SHM is everywhere (<a href="../7.%20Potential%20Energy%20and%20Energy%20Conservation/">7. Potential Energy and Energy Conservation</a> §6).</li>
+<li><em>Does the pendulum formula give a way to measure <span class="arithmatex">\(g\)</span>?</em> Yes — that's the Physical Pendulum lab: <span class="arithmatex">\(g = 4\pi^2L/T^2\)</span> with uncertainty propagated from <span class="arithmatex">\(T\)</span> and <span class="arithmatex">\(L\)</span>.</li>
+</ul>
+</div>
+<h3 id="recommended-exercises">推荐练习 (Recommended Exercises)<a class="headerlink" href="#recommended-exercises" title="本节链接">&para;</a></h3>
+<ul>
+<li>基础: <strong>14.3</strong> (tuning fork: <span class="arithmatex">\(T\)</span>, <span class="arithmatex">\(f\)</span>, <span class="arithmatex">\(\omega\)</span>), <strong>14.7</strong> (find <span class="arithmatex">\(k\)</span> from oscillation), <strong>14.13</strong> (block at <span class="arithmatex">\(t=0\)</span> at max displacement: write <span class="arithmatex">\(x(t)\)</span>), <strong>14.27</strong> (toy on a spring: energy), <strong>14.43</strong> (pendulum released from the side).</li>
+<li>综合: <strong>14.17</strong> (Weighing Astronauts), <strong>14.28</strong> (where are <span class="arithmatex">\(K\)</span> and <span class="arithmatex">\(U\)</span> equal fractions), <strong>14.33</strong> (deduce SHM state from observations), <strong>14.46</strong> (A Pendulum on Mars), <strong>14.48</strong> (student's pendulum graph → <span class="arithmatex">\(g\)</span>), <strong>14.52</strong> (monkey wrench physical pendulum — the lab's problem).</li>
+<li>挑战: <strong>14.50</strong> (hoop on a nail), <strong>14.54</strong> (CP hollow-sphere ornament pendulum), <strong>14.62</strong> (SHM timing between positions), <strong>14.64</strong> (passengers compress a car's springs → oscillation after a bump).</li>
+</ul>
+<hr />
+<h2 id="_1">中文版<a class="headerlink" href="#_1" title="本节链接">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">总览</p>
+<ul>
+<li>Young &amp; Freedman 15e <strong>第 14 章</strong>（pp. 429–465）</li>
+<li>本篇：振动的描述 → 简谐运动（定义性 ODE 及其解）→ SHM 中的能量 → 竖直弹簧 → 单摆 → 复摆 → 阻尼与受迫振动（定性）</li>
+<li>上一篇：<a href="../11.%20Equilibrium%20and%20Elasticity/">11. Equilibrium and Elasticity</a> · 前置：<a href="../9.%20Rotation%20of%20Rigid%20Bodies/">9. Rotation of Rigid Bodies</a>（转动惯量）、<a href="../7.%20Potential%20Energy%20and%20Energy%20Conservation/">7. Potential Energy and Energy Conservation</a></li>
+</ul>
+</div>
+<h3 id="0-formula-sheet_1">0. 公式速查 (Formula Sheet)<a class="headerlink" href="#0-formula-sheet_1" title="本节链接">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>公式</th>
+<th>变形</th>
+<th>适用条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\omega = 2\pi f = \dfrac{2\pi}{T}\)</span></td>
+<td><span class="arithmatex">\(f = 1/T\)</span>；<span class="arithmatex">\(T = 2\pi/\omega\)</span></td>
+<td>恒成立</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x(t) = A\cos(\omega t + \phi)\)</span></td>
+<td><span class="arithmatex">\(v_x = -\omega A\sin(\omega t+\phi)\)</span>；<span class="arithmatex">\(a_x = -\omega^2x\)</span></td>
+<td>SHM</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\omega = \sqrt{k/m}\)</span>、<span class="arithmatex">\(T = 2\pi\sqrt{m/k}\)</span></td>
+<td><span class="arithmatex">\(k = \dfrac{4\pi^2m}{T^2}\)</span>；<span class="arithmatex">\(m = \dfrac{kT^2}{4\pi^2}\)</span>（称宇航员）</td>
+<td>理想弹簧、与 <span class="arithmatex">\(A\)</span> 无关</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(v_{\max} = \omega A\)</span>；<span class="arithmatex">\(a_{\max} = \omega^2A\)</span></td>
+<td><span class="arithmatex">\(A = v_{\max}/\omega\)</span></td>
+<td>平衡点 / 端点</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(E = \tfrac12kA^2 = \tfrac12mv_{\max}^2\)</span></td>
+<td><span class="arithmatex">\(A = \sqrt{2E/k}\)</span>；<span class="arithmatex">\(E \propto A^2\)</span></td>
+<td>SHM</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(v = \omega\sqrt{A^2 - x^2}\)</span></td>
+<td><span class="arithmatex">\(x = \sqrt{A^2 - v^2/\omega^2}\)</span>；<span class="arithmatex">\(K = U\)</span> 在 <span class="arithmatex">\(x = \pm A/\sqrt2\)</span></td>
+<td>SHM</td>
+</tr>
+<tr>
+<td>由初条件定</td>
+<td><span class="arithmatex">\(A = \sqrt{x_0^2 + v_0^2/\omega^2}\)</span>；<span class="arithmatex">\(\tan\phi = -\dfrac{v_0}{\omega x_0}\)</span></td>
+<td>SHM</td>
+</tr>
+<tr>
+<td>竖直弹簧：<span class="arithmatex">\(\Delta l = mg/k\)</span></td>
+<td><span class="arithmatex">\(k = mg/\Delta l\)</span>；周期与水平相同、绕悬挂平衡点振动</td>
+<td>理想弹簧</td>
+</tr>
+<tr>
+<td>单摆：<span class="arithmatex">\(T = 2\pi\sqrt{L/g}\)</span></td>
+<td><span class="arithmatex">\(g = \dfrac{4\pi^2L}{T^2}\)</span>；<span class="arithmatex">\(L = \dfrac{gT^2}{4\pi^2}\)</span>；无 <span class="arithmatex">\(m\)</span>、无 <span class="arithmatex">\(A\)</span></td>
+<td>小角度</td>
+</tr>
+<tr>
+<td>复摆：<span class="arithmatex">\(T = 2\pi\sqrt{\dfrac{I}{mgd}}\)</span></td>
+<td><span class="arithmatex">\(I = \dfrac{mgdT^2}{4\pi^2}\)</span>；<span class="arithmatex">\(I\)</span> 绕<strong>支点</strong>（<span class="arithmatex">\(= I_{\mathrm{cm}}+md^2\)</span>）、<span class="arithmatex">\(d\)</span> 到<strong>质心</strong></td>
+<td>小角度</td>
+</tr>
+<tr>
+<td>阻尼包络：<span class="arithmatex">\(Ae^{-(b/2m)t}\)</span></td>
+<td>临界阻尼回得最快且不振荡</td>
+<td>弱阻尼</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1">1. 振动的描述<a class="headerlink" href="#1" title="本节链接">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Definition</p>
+<p><strong>周期 (period)</strong> <span class="arithmatex">\(T\)</span>（秒/次）、<strong>频率 (frequency)</strong> <span class="arithmatex">\(f = 1/T\)</span>（Hz）、<strong>角频率 (angular frequency)</strong> <span class="arithmatex">\(\omega = 2\pi f = 2\pi/T\)</span>（rad/s）。<strong>振幅 (amplitude)</strong> <span class="arithmatex">\(A\)</span>：偏离平衡的最大位移。</p>
+</div>
+<ul>
+<li>这里的 <span class="arithmatex">\(\omega\)</span> <em>不是</em>什么东西真的在转——它是相位的变化率；数学上等同于圆周运动的投影。</li>
+</ul>
+<h2 id="2">2. 简谐运动<a class="headerlink" href="#2" title="本节链接">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Definition</p>
+<p>回复力正比于位移时发生 <strong>SHM</strong>：</p>
+<div class="arithmatex">\[F_x = -kx \quad\Longrightarrow\quad \frac{d^{2}x}{dt^{2}} = -\frac{k}{m}\,x = -\omega^{2}x\]</div>
+<p>解：</p>
+<div class="arithmatex">\[x(t) = A\cos(\omega t + \phi), \qquad \omega = \sqrt{\frac{k}{m}}, \qquad T = 2\pi\sqrt{\frac{m}{k}}\]</div>
+</div>
+<p><strong>验证。</strong> <span class="arithmatex">\(x = A\cos(\omega t+\phi) \Rightarrow \ddot x = -\omega^2A\cos(\omega t+\phi) = -\omega^2 x\)</span> ✓——且任意初条件 <span class="arithmatex">\(x(0), v(0)\)</span> 都能由 <span class="arithmatex">\(A\)</span>、<span class="arithmatex">\(\phi\)</span> 匹配：<span class="arithmatex">\(A = \sqrt{x_0^2 + v_0^2/\omega^2}\)</span>、<span class="arithmatex">\(\tan\phi = -v_0/(\omega x_0)\)</span>。</p>
+<p>导出运动：</p>
+<div class="arithmatex">\[v_x = -\omega A\sin(\omega t + \phi), \qquad a_x = -\omega^{2}A\cos(\omega t + \phi) = -\omega^2 x\]</div>
+<ul>
+<li><span class="arithmatex">\(v_{\max} = \omega A\)</span>（过平衡点时）；<span class="arithmatex">\(a_{\max} = \omega^{2}A\)</span>（端点处）。</li>
+<li><strong>周期与振幅无关</strong>（等时性）——SHM 最令人惊讶的标志。</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">考点</p>
+<ul>
+<li><span class="arithmatex">\(T = 2\pi\sqrt{m/k}\)</span>：周期<strong>不依赖 <span class="arithmatex">\(A\)</span></strong>、也不依赖 <span class="arithmatex">\(g\)</span>。振幅翻倍不改 <span class="arithmatex">\(T\)</span>、<span class="arithmatex">\(\omega\)</span>，但 <span class="arithmatex">\(v_{\max}\)</span>、<span class="arithmatex">\(a_{\max}\)</span> 翻倍。</li>
+<li>端点：<span class="arithmatex">\(v = 0\)</span>、<span class="arithmatex">\(|a|\)</span> 最大（弹簧最紧）。平衡点：<span class="arithmatex">\(|v|\)</span> 最大、<span class="arithmatex">\(a = 0\)</span>。"<span class="arithmatex">\(v=0\)</span> 所以 <span class="arithmatex">\(a=0\)</span>"的老陷阱再次上岗。</li>
+<li>Hz 的 <span class="arithmatex">\(f\)</span> 与 rad/s 的 <span class="arithmatex">\(\omega\)</span>——中间藏着 <span class="arithmatex">\(2\pi\)</span>；看清题目给的是哪个。</li>
+<li>"称宇航员""称病毒"：已知 <span class="arithmatex">\(k\)</span> 测 <span class="arithmatex">\(T\)</span> → <span class="arithmatex">\(m = kT^2/4\pi^2\)</span>。标准实验型考题。</li>
+</ul>
+</div>
+<h3 id="3-shm">3. SHM 中的能量<a class="headerlink" href="#3-shm" title="本节链接">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">能量守恒</p>
+<div class="arithmatex">\[E = \tfrac12mv_x^{2} + \tfrac12kx^{2} = \tfrac12kA^{2} = \tfrac12m v_{\max}^{2} = \text{const}\]</div>
+</div>
+<ul>
+<li>任意位置的速率：<span class="arithmatex">\(v = \omega\sqrt{A^2 - x^2}\)</span>。</li>
+<li><span class="arithmatex">\(x = \pm A\)</span>：全势能。<span class="arithmatex">\(x = 0\)</span>：全动能。<span class="arithmatex">\(x = A/\sqrt2\)</span>：各一半。</li>
+<li>全周期平均：<span class="arithmatex">\(\langle K\rangle = \langle U\rangle = E/2\)</span>。</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">考点</p>
+<ul>
+<li><span class="arithmatex">\(E \propto A^2\)</span>：振幅翻倍能量四倍（与 <span class="arithmatex">\(K \propto v^2\)</span> 同族陷阱）。</li>
+<li>"哪里 <span class="arithmatex">\(K = U\)</span>？"→ <span class="arithmatex">\(x = \pm A/\sqrt{2}\)</span>，<strong>不是</strong> <span class="arithmatex">\(\pm A/2\)</span>。选择题常年埋伏。</li>
+<li>在 <span class="arithmatex">\(x=0\)</span>（运动中）与 <span class="arithmatex">\(x=\pm A\)</span>（静止时）给滑块加质量，改变的量不同——想清各情形守恒的是什么（中点守动量；端点守振幅）。</li>
+</ul>
+</div>
+<h3 id="4">4. 竖直弹簧<a class="headerlink" href="#4" title="本节链接">&para;</a></h3>
+<ul>
+<li>悬挂平衡：弹簧伸长 <span class="arithmatex">\(\Delta l = mg/k\)</span>。绕<strong>新平衡点</strong>的振动<em>严格</em>就是 SHM，<span class="arithmatex">\(\omega = \sqrt{k/m}\)</span> 不变——重力只平移中心。</li>
+<li>实用读法："鱼把弹簧拉长 12 cm" → <span class="arithmatex">\(k = mg/0.12\)</span> → 周期随之而来。</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">考点</p>
+<p>重力<strong>不</strong>改变竖直弹簧的周期。从<em>悬挂</em>平衡点量位移，所有水平弹簧公式原样可用。</p>
+</div>
+<h3 id="5">5. 单摆<a class="headerlink" href="#5" title="本节链接">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">单摆（质点、无质量绳、小角度）</p>
+<p>小 <span class="arithmatex">\(\theta\)</span> 时回复力 <span class="arithmatex">\(\approx -\dfrac{mg}{L}x\)</span>（<span class="arithmatex">\(\sin\theta \approx \theta\)</span>），故</p>
+<div class="arithmatex">\[\omega = \sqrt{\frac{g}{L}}, \qquad T = 2\pi\sqrt{\frac{L}{g}}\]</div>
+</div>
+<ul>
+<li>与<strong>质量</strong>无关（引力 ∝ m、惯性 ∝ m——又是 <a href="../13.%20Gravitation/">13. Gravitation</a> 的等价性），小角度下也与振幅无关。</li>
+<li>摆钟到月球（<span class="arithmatex">\(g/6\)</span>）：<span class="arithmatex">\(T \to \sqrt6\,T\)</span>。摆测 <span class="arithmatex">\(g\)</span>：<span class="arithmatex">\(g = 4\pi^2L/T^2\)</span>（实验方法：<span class="arithmatex">\(T^2\)</span> 对 <span class="arithmatex">\(L\)</span> 作图，斜率 <span class="arithmatex">\(4\pi^2/g\)</span>）。</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">考点</p>
+<ul>
+<li><strong>只在小振幅下成立</strong>：大 <span class="arithmatex">\(\theta\)</span> 时真实周期大于 <span class="arithmatex">\(2\pi\sqrt{L/g}\)</span>（教材 Eq. 14.35 级数）——"指出适用条件"型简答题最爱。</li>
+<li>弹簧 <span class="arithmatex">\(T\)</span> 含 <span class="arithmatex">\(m\)</span> 不含 <span class="arithmatex">\(g\)</span>；单摆 <span class="arithmatex">\(T\)</span> 含 <span class="arithmatex">\(g\)</span> 不含 <span class="arithmatex">\(m\)</span>。"谁依赖谁"的交换题必出。</li>
+</ul>
+</div>
+<h3 id="6">6. 复摆（本课程的实验）<a class="headerlink" href="#6" title="本节链接">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">复摆（物理摆）</p>
+<p>任意刚体绕 <span class="arithmatex">\(O\)</span> 转动，<span class="arithmatex">\(O\)</span> 到质心距离 <span class="arithmatex">\(d\)</span>、绕 <span class="arithmatex">\(O\)</span> 的转动惯量 <span class="arithmatex">\(I\)</span>：</p>
+<div class="arithmatex">\[\tau = -mgd\sin\theta \approx -mgd\,\theta \quad\Longrightarrow\quad \omega = \sqrt{\frac{mgd}{I}}, \qquad T = 2\pi\sqrt{\frac{I}{mgd}}\]</div>
+</div>
+<ul>
+<li><span class="arithmatex">\(I\)</span> 绕<strong>支点</strong>——用 <a href="../9.%20Rotation%20of%20Rigid%20Bodies/">9. Rotation of Rigid Bodies</a> 的平行轴定理：<span class="arithmatex">\(I = I_{\mathrm{cm}} + md^2\)</span>。</li>
+<li>验证：绳上质点 <span class="arithmatex">\(I = mL^2\)</span>、<span class="arithmatex">\(d = L\)</span> → <span class="arithmatex">\(T = 2\pi\sqrt{L/g}\)</span> ✓。</li>
+<li>端点悬挂的均匀杆：<span class="arithmatex">\(I = \tfrac13mL^2\)</span>、<span class="arithmatex">\(d = L/2\)</span> → <span class="arithmatex">\(T = 2\pi\sqrt{2L/3g}\)</span>——比等长单摆短。</li>
+<li>实验用途：测 <span class="arithmatex">\(T\)</span> → 反推 <span class="arithmatex">\(I\)</span> 或定质心位置（扳手题 14.52）。</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">考点</p>
+<ul>
+<li>三个量要摆正：<span class="arithmatex">\(m\)</span> 总质量、<span class="arithmatex">\(d\)</span> = 支点到<strong>质心</strong>、<span class="arithmatex">\(I\)</span> = 绕<strong>支点</strong>的惯量。把 <span class="arithmatex">\(I_{\mathrm{cm}}\)</span> 当支点 <span class="arithmatex">\(I\)</span> 是实验报告的经典 bug。</li>
+<li>一般情况下质量<em>不</em>约掉（藏在 <span class="arithmatex">\(I\)</span> 里）——但对<em>形状自相似</em>的物体会：钉子上的圆环 <span class="arithmatex">\(T\)</span> 只依赖 <span class="arithmatex">\(R\)</span>（<span class="arithmatex">\(T = 2\pi\sqrt{2R/g}\)</span>）。</li>
+</ul>
+</div>
+<h3 id="7">7. 阻尼与受迫振动（定性）<a class="headerlink" href="#7" title="本节链接">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Definition</p>
+<p><strong>阻尼</strong>（力 <span class="arithmatex">\(-bv\)</span>）：振幅按 <span class="arithmatex">\(A e^{-(b/2m)t}\)</span> 衰减；频率略降；<strong>临界阻尼</strong>最快回到平衡且不振荡（汽车减震器）；更大 → <strong>过阻尼</strong>。<br>
+<strong>受迫振动</strong>：驱动频率 <span class="arithmatex">\(\omega_d\)</span> 接近固有频率 <span class="arithmatex">\(\omega_0\)</span> 时振幅剧增——<strong>共振</strong>（阻尼小 → 峰又尖又高）。</p>
+</div>
+<ul>
+<li>共振实例：推秋千、塔科马海峡大桥（反面教材）、之后电磁学的调谐电路。</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">考点</p>
+<p>本单元大概率只考概念：记住三种阻尼状态，以及共振峰在 <span class="arithmatex">\(\omega_0\)</span> 附近、高度受阻尼限制。</p>
+</div>
+<h3 id="faq_1">常见易错点 / FAQ<a class="headerlink" href="#faq_1" title="本节链接">&para;</a></h3>
+<div class="admonition warning">
+<p class="admonition-title">易错点</p>
+<ul>
+<li><span class="arithmatex">\(f\)</span> 与 <span class="arithmatex">\(\omega\)</span> 混用（差 <span class="arithmatex">\(2\pi\)</span>）；把给的 <span class="arithmatex">\(f\)</span> 当 <span class="arithmatex">\(T\)</span>。</li>
+<li>以为振幅影响理想 SHM/小角单摆的周期。</li>
+<li><span class="arithmatex">\(K = U\)</span> 发生在 <span class="arithmatex">\(A/2\)</span>（错；是 <span class="arithmatex">\(A/\sqrt2\)</span>）。</li>
+<li>复摆用 <span class="arithmatex">\(I_{\mathrm{cm}}\)</span> 而非支点 <span class="arithmatex">\(I\)</span>；<span class="arithmatex">\(d\)</span> 用支点到端点而非支点到质心。</li>
+<li>竖直弹簧从自然长度量 <span class="arithmatex">\(x\)</span>，重力被重复计账。</li>
+</ul>
+</div>
+<div class="admonition question">
+<p class="admonition-title">FAQ</p>
+<ul>
+<li><em>所有振动都是 SHM 吗？</em> 不是——只有线性回复力（<span class="arithmatex">\(F \propto -x\)</span>）才是。大角度摆、弹跳球是周期运动但非 SHM。</li>
+<li><em>能量图还能告诉我们什么？</em> 任何稳定极小值附近 <span class="arithmatex">\(U \approx U_0 + \tfrac12U''(x_0)(x-x_0)^2\)</span>，所以<strong>绕任何稳定平衡的小振动都是 SHM</strong>，<span class="arithmatex">\(k_{\mathrm{eff}} = U''(x_0)\)</span>——这是 SHM 无处不在的深层原因（见 <a href="../7.%20Potential%20Energy%20and%20Energy%20Conservation/">7. Potential Energy and Energy Conservation</a> §6）。</li>
+<li><em>摆能测 <span class="arithmatex">\(g\)</span> 吗？</em> 能——Physical Pendulum 实验正是：<span class="arithmatex">\(g = 4\pi^2L/T^2\)</span>，并从 <span class="arithmatex">\(T\)</span>、<span class="arithmatex">\(L\)</span> 传播不确定度。</li>
+</ul>
+</div>
+<h3 id="recommended-exercises_1">推荐练习 (Recommended Exercises)<a class="headerlink" href="#recommended-exercises_1" title="本节链接">&para;</a></h3>
+<ul>
+<li>基础：<strong>14.3</strong>（音叉：<span class="arithmatex">\(T\)</span>、<span class="arithmatex">\(f\)</span>、<span class="arithmatex">\(\omega\)</span>）、<strong>14.7</strong>（由振动求 <span class="arithmatex">\(k\)</span>）、<strong>14.13</strong>（<span class="arithmatex">\(t=0\)</span> 位于最大位移：写出 <span class="arithmatex">\(x(t)\)</span>）、<strong>14.27</strong>（弹簧玩具的能量）、<strong>14.43</strong>（侧向释放的单摆）。</li>
+<li>综合：<strong>14.17</strong>（Weighing Astronauts）、<strong>14.28</strong>（<span class="arithmatex">\(K\)</span>、<span class="arithmatex">\(U\)</span> 各占多少的位置）、<strong>14.33</strong>（由观测反推 SHM 状态）、<strong>14.46</strong>（A Pendulum on Mars）、<strong>14.48</strong>（学生摆实验图 → <span class="arithmatex">\(g\)</span>）、<strong>14.52</strong>（扳手复摆——实验对应题）。</li>
+<li>挑战：<strong>14.50</strong>（钉子上的圆环）、<strong>14.54</strong>（CP 空心球挂饰摆）、<strong>14.62</strong>（SHM 两位置间计时）、<strong>14.64</strong>（乘客压缩汽车弹簧 → 过坎后的振动）。</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../13.%20Gravitation/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 13. Gravitation">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                13. Gravitation
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../DP/" class="md-footer__link md-footer__link--next" aria-label="下一页: Introduction to DP">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                Introduction to DP
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2025-2026 Yessi
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/Yessi-zzz" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://space.bilibili.com/290156913" target="_blank" rel="noopener" title="space.bilibili.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M488.6 104.1c16.7 18.1 24.4 39.7 23.3 65.7v202.4c-.4 26.4-9.2 48.1-26.5 65.1-17.2 17-39.1 25.9-65.5 26.7H92c-26.4-.8-48.2-9.8-65.3-27.2S.7 396.5 0 368.2V169.8c.8-26 9.7-47.6 26.7-65.7C43.8 87.8 65.5 78.8 92 78h29.4L96 52.2c-5.7-5.7-8.6-13-8.6-21.8S90.3 14.3 96 8.6 109 0 117.9 0s16.1 2.9 21.9 8.6L213.1 78h88l74.5-69.4C381.7 2.9 389.2 0 398 0s16.1 2.9 21.9 8.6c5.7 5.7 8.6 13 8.6 21.8s-2.9 16.1-8.6 21.8L394.6 78h29.3c26.4.8 48 9.8 64.7 26.1m-38.8 69.7c-.4-9.6-3.7-17.4-10.7-23.5-5.2-6.1-14-9.4-22.7-9.8H96c-9.6.4-17.4 3.7-23.6 9.8-6.1 6.1-9.4 13.9-9.8 23.5v194.4c0 9.2 3.3 17 9.8 23.5s14.4 9.8 23.6 9.8h320.4c9.2 0 17-3.3 23.3-9.8s9.7-14.3 10.1-23.5zm-264.3 42.7c6.3 6.3 9.7 14.1 10.1 23.2V273c-.4 9.2-3.7 16.9-9.8 23.2-6.2 6.3-14 9.5-23.6 9.5s-17.5-3.2-23.6-9.5-9.4-14-9.8-23.2v-33.3c.4-9.1 3.8-16.9 10.1-23.2s13.2-9.6 23.3-10c9.2.4 17 3.7 23.3 10m191.5 0c6.3 6.3 9.7 14.1 10.1 23.2V273c-.4 9.2-3.7 16.9-9.8 23.2s-14 9.5-23.6 9.5-17.4-3.2-23.6-9.5c-7-6.3-9.4-14-9.7-23.2v-33.3c.3-9.1 3.7-16.9 10-23.2s14.1-9.6 23.3-10c9.2.4 17 3.7 23.3 10"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.path", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "navigation.indexes", "navigation.footer", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

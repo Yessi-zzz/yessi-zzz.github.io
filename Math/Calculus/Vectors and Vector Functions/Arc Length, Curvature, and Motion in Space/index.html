@@ -1,0 +1,5280 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Yessi 的个人网站：数学、物理和算法的学习笔记，还有在用的装备清单。">
+      
+      
+        <meta name="author" content="Yessi">
+      
+      
+        <link rel="canonical" href="https://yessi-zzz.github.io/Math/Calculus/Vectors%20and%20Vector%20Functions/Arc%20Length%2C%20Curvature%2C%20and%20Motion%20in%20Space/">
+      
+      
+        <link rel="prev" href="../Vector%20Functions%20and%20Their%20Calculus/">
+      
+      
+        <link rel="next" href="../../Partial%20Derivatives/Functions%20of%20Several%20Variables%2C%20Limits%20and%20Continuity/">
+      
+      
+        
+      
+      
+        <link rel="alternate" type="application/rss+xml" title="RSS 订阅" href="../../../../feed_rss_created.xml">
+        <link rel="alternate" type="application/rss+xml" title="已更新内容的 RSS 订阅" href="../../../../feed_rss_updated.xml">
+      
+      <link rel="icon" href="../../../../images/ye-icon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Arc Length, Curvature, and Motion in Space - Yessi的个人网站</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+SC:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Noto Sans SC";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1-arc-length" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../../.." title="Yessi的个人网站" class="md-header__button md-logo" aria-label="Yessi的个人网站" data-md-component="logo">
+      
+  <img src="../../../../images/ye-icon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Yessi的个人网站
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Arc Length, Curvature, and Motion in Space
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="deep-orange"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="deep-orange"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  数学
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../Physics/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  物理
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../DP/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  算法和工具
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../Yessi/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  装备
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Yessi的个人网站" class="md-nav__button md-logo" aria-label="Yessi的个人网站" data-md-component="logo">
+      
+  <img src="../../../../images/ye-icon.png" alt="logo">
+
+    </a>
+    Yessi的个人网站
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数学
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    数学
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    微积分
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    微积分
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_1" id="__nav_2_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Differentiation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Differentiation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Differentiation/The%20Mean%20Value%20Theorem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Mean Value Theorem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Differentiation/Taylor%27s%20Theorem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Taylor's Theorem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_2" id="__nav_2_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integrals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Integrals/Techniques%20of%20Integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Techniques of Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Integrals/Improper%20Integrals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Improper Integrals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Integrals/Area%20of%20a%20Surface%20of%20Revolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Area of a Surface of Revolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Integrals/Arc%20Length/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arc Length
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Integrals/Applications%20to%20Physics%20and%20Engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Applications to Physics and Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_3" id="__nav_2_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequences and Series
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sequences and Series
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Sequences%20and%20Series/Sequences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Sequences%20and%20Series/Existence%20of%20Sequence%20Limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Existence of Sequence Limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Sequences%20and%20Series/Infinite%20Series%20and%20Convergence%20Tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Infinite Series and Convergence Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Sequences%20and%20Series/Power%20Series%20and%20Taylor%20Series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Power Series and Taylor Series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_4" id="__nav_2_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parametric and Polar
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Parametric and Polar
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Parametric%20and%20Polar/Curves%20Defined%20by%20Parametric%20Equations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Curves Defined by Parametric Equations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Parametric%20and%20Polar/Calculus%20with%20Parametric%20Curves/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calculus with Parametric Curves
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Parametric%20and%20Polar/Polar%20Coordinates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polar Coordinates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Parametric%20and%20Polar/Areas%20and%20Lengths%20in%20Polar%20Coordinates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Areas and Lengths in Polar Coordinates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_5" id="__nav_2_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vectors and Vector Functions
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Vectors and Vector Functions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Vectors%2C%20the%20Dot%20Product%2C%20and%20the%20Cross%20Product/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vectors, the Dot Product, and the Cross Product
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Lines%2C%20Planes%2C%20and%20Quadric%20Surfaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lines, Planes, and Quadric Surfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Vector%20Functions%20and%20Their%20Calculus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Functions and Their Calculus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arc Length, Curvature, and Motion in Space
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arc Length, Curvature, and Motion in Space
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-arc-length" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Arc Length (弧长)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Arc Length (弧长)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-the-arc-length-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 The arc length function (弧长函数)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-reparametrization-by-arc-length" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Reparametrization by arc length (以弧长为参数)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-curvature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Curvature (曲率)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Curvature (曲率)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-computable-formulas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Computable formulas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1 Computable formulas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theorem-the-cross-product-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theorem — the cross-product formula
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#corollary-curvature-of-a-plane-curve-yfx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Corollary — curvature of a plane curve \(y=f(x)\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-two-benchmark-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Two benchmark results
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-the-tnb-frame" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The TNB Frame (活动标架)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. The TNB Frame (活动标架)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#two-associated-planes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two associated planes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#31-torsion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Torsion (挠率)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1 Torsion (挠率)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lemma-dmathbf-bds-is-parallel-to-mathbf-n" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lemma: \(d\mathbf B/ds\) is parallel to \(\mathbf N\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#theorem-15-torsion-from-mathbf-r-alone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theorem 15: torsion from \(\mathbf r\) alone
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-motion-in-space" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Motion in Space (空间运动)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Motion in Space (空间运动)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-recovering-motion-by-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Recovering motion by integration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-projectile-motion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Projectile motion (抛体运动)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-tangential-and-normal-components-of-acceleration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Tangential and normal components of acceleration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-keplers-laws-of-planetary-motion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Kepler's Laws of Planetary Motion (开普勒行星运动定律)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.4 Kepler&#39;s Laws of Planetary Motion (开普勒行星运动定律)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-the-orbit-lies-in-a-plane" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: the orbit lies in a plane
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-keplers-first-law" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Kepler's First Law
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keplers-second-law" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kepler's Second Law
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keplers-third-law" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kepler's Third Law
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#faq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见易错点 / FAQ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recommended-exercises" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        推荐练习 (Recommended Exercises)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        拓展 Extensions
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_6" id="__nav_2_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Partial Derivatives
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Partial Derivatives
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Partial%20Derivatives/Functions%20of%20Several%20Variables%2C%20Limits%20and%20Continuity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functions of Several Variables, Limits and Continuity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Partial%20Derivatives/Partial%20Derivatives%20and%20Tangent%20Planes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Partial Derivatives and Tangent Planes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Partial%20Derivatives/The%20Chain%20Rule%20and%20Directional%20Derivatives/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Chain Rule and Directional Derivatives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Partial%20Derivatives/Maxima%2C%20Minima%2C%20and%20Lagrange%20Multipliers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maxima, Minima, and Lagrange Multipliers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_7" id="__nav_2_2_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multiple Integrals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Multiple Integrals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Multiple%20Integrals/Double%20Integrals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Double Integrals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Multiple%20Integrals/Applications%20of%20Double%20Integrals%20and%20Surface%20Area/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Applications of Double Integrals and Surface Area
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Multiple%20Integrals/Triple%20Integrals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Triple Integrals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_8" id="__nav_2_2_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Calculus
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Vector Calculus
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Vector%20Calculus/Vector%20Fields%20and%20Line%20Integrals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Fields and Line Integrals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Vector%20Calculus/Green%27s%20Theorem%2C%20Curl%20and%20Divergence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Green's Theorem, Curl and Divergence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Vector%20Calculus/Surface%20Integrals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Surface Integrals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Vector%20Calculus/Stokes%27%20Theorem%20and%20the%20Divergence%20Theorem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stokes' Theorem and the Divergence Theorem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_9" id="__nav_2_2_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Reference/Derivative%20and%20Integral%20Formulas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Derivative and Integral Formulas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    线性代数
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    线性代数
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Linear%20Algebra/Vectors%20and%20Matrices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vectors and Matrices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概率论
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    概率论
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Probability%20and%20Stochastic%20Processes/1.%20Axioms%20of%20Probability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Axioms of Probability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Probability%20and%20Stochastic%20Processes/2.%20Combinatorial%20Methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combinatorial Methods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Probability%20and%20Stochastic%20Processes/3.%20Conditional%20Probability%20and%20Independence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conditional Probability and Independence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Probability%20and%20Stochastic%20Processes/4.%20Distribution%20Functions%20and%20Discrete%20Random%20Variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distribution Functions and Discrete Random Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Probability%20and%20Stochastic%20Processes/5.%20Special%20Discrete%20Distributions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Special Discrete Distributions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Probability%20and%20Stochastic%20Processes/6.%20Continuous%20Random%20Variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Continuous Random Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Probability%20and%20Stochastic%20Processes/7.%20Special%20Continuous%20Distributions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Special Continuous Distributions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Probability%20and%20Stochastic%20Processes/8.%20Bivariate%20Distributions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bivariate Distributions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    微分方程
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    微分方程
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Differential%20Equation/Introduction%20to%20Differential%20Equations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction to Differential Equations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数学写作
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    数学写作
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Mathematical%20Writing%20and%20Presentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mathematical Writing and Presentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../Physics/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    物理
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    物理
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Physics/1.%20Units%2C%20Physical%20Quantities%2C%20and%20Vectors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Units, Physical Quantities, and Vectors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Physics/2.%20Motion%20Along%20a%20Straight%20Line/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Motion Along a Straight Line
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Physics/3.%20Motion%20in%20Two%20or%20Three%20Dimensions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Motion in Two or Three Dimensions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Physics/4.%20Newton%27s%20Laws%20of%20Motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Newton's Laws of Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Physics/5.%20Applying%20Newton%27s%20Laws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Applying Newton's Laws
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Physics/6.%20Work%20and%20Kinetic%20Energy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Work and Kinetic Energy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Physics/7.%20Potential%20Energy%20and%20Energy%20Conservation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Potential Energy and Energy Conservation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Physics/8.%20Momentum%2C%20Impulse%2C%20and%20Collisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Momentum, Impulse, and Collisions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Physics/9.%20Rotation%20of%20Rigid%20Bodies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Rotation of Rigid Bodies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Physics/10.%20Dynamics%20of%20Rotational%20Motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Dynamics of Rotational Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Physics/11.%20Equilibrium%20and%20Elasticity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Equilibrium and Elasticity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Physics/12.%20Fluid%20Mechanics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Fluid Mechanics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Physics/13.%20Gravitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Gravitation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Physics/14.%20Periodic%20Motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Periodic Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    算法和工具
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    算法和工具
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../DP/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    动态规划
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    动态规划
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../DP/Two%20approaches%20of%20DP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Two approaches to DP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../DP/Steps%20to%20solve%20a%20DP%20Problem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Steps to solve a DP Problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../DP/yahtzee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快艇骰子研究
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    代码
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    代码
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../notes/codes/Fibonacci%20Number/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fibonacci Number
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../notes/codes/Rod%20Cutting%20Problem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rod Cutting Problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../notes/codes/Knapsack%20Problem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knapsack Problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    工具
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    工具
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../notes/tools/Obsidian%20Writing%20Principle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Obsidian Writing Principle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../notes/tools/Git-GitHub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git & GitHub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../Yessi/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    装备
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    装备
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Yessi/Desktop/PC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    电脑
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Yessi/Desktop/phone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    手机和平板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Yessi/Desktop/earphone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    耳机
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Yessi/Desktop/game%26eqs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    游戏和外设
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Yessi/Desktop/shooting%20eqs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    拍摄设备
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Yessi/Desktop/accessories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    配件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Yessi/Desktop/everyday%20items/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    日常使用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Yessi/Desktop/clothes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    穿搭
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-arc-length" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Arc Length (弧长)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Arc Length (弧长)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-the-arc-length-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 The arc length function (弧长函数)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-reparametrization-by-arc-length" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Reparametrization by arc length (以弧长为参数)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-curvature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Curvature (曲率)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Curvature (曲率)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-computable-formulas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Computable formulas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1 Computable formulas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theorem-the-cross-product-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theorem — the cross-product formula
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#corollary-curvature-of-a-plane-curve-yfx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Corollary — curvature of a plane curve \(y=f(x)\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-two-benchmark-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Two benchmark results
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-the-tnb-frame" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The TNB Frame (活动标架)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. The TNB Frame (活动标架)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#two-associated-planes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two associated planes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#31-torsion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Torsion (挠率)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1 Torsion (挠率)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lemma-dmathbf-bds-is-parallel-to-mathbf-n" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lemma: \(d\mathbf B/ds\) is parallel to \(\mathbf N\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#theorem-15-torsion-from-mathbf-r-alone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theorem 15: torsion from \(\mathbf r\) alone
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-motion-in-space" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Motion in Space (空间运动)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Motion in Space (空间运动)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-recovering-motion-by-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Recovering motion by integration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-projectile-motion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Projectile motion (抛体运动)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-tangential-and-normal-components-of-acceleration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Tangential and normal components of acceleration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-keplers-laws-of-planetary-motion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Kepler's Laws of Planetary Motion (开普勒行星运动定律)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.4 Kepler&#39;s Laws of Planetary Motion (开普勒行星运动定律)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-the-orbit-lies-in-a-plane" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: the orbit lies in a plane
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-keplers-first-law" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Kepler's First Law
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keplers-second-law" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kepler's Second Law
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keplers-third-law" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kepler's Third Law
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#faq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见易错点 / FAQ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recommended-exercises" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        推荐练习 (Recommended Exercises)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        拓展 Extensions
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="导航栏" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    首页
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    数学
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../Differentiation/The%20Mean%20Value%20Theorem/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    微积分
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../Vectors%2C%20the%20Dot%20Product%2C%20and%20the%20Cross%20Product/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Vectors and Vector Functions
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <span class="md-tag">calculus</span>
+      
+    
+      
+      
+      
+      
+        <span class="md-tag">math</span>
+      
+    
+  </nav>
+
+
+
+  <h1>Arc Length, Curvature, and Motion in Space</h1>
+
+<div class="admonition abstract">
+<p class="admonition-title">🌀 Arc Length, Curvature, and Motion in Space · Stewart §13.3–13.4</p>
+<p>§13.3 studies the <strong>intrinsic geometry</strong> of a space curve — quantities that depend only on the curve itself, <strong>not</strong> on how it is parametrized: <strong>arc length</strong>, <strong>curvature</strong> <span class="arithmatex">\(\kappa\)</span>, and the moving <strong>TNB frame</strong>. §13.4 then reads the same derivatives as <strong>physics</strong>: <span class="arithmatex">\(\mathbf r'\)</span> is velocity, <span class="arithmatex">\(\mathbf r''\)</span> is acceleration, and the acceleration splits into a tangential part (change of speed) and a normal part (turning).</p>
+<ul>
+<li>中文：§13.3 研究曲线的<strong>内蕴几何</strong>——弧长、曲率、活动标架，这些量<strong><em>只取决于曲线本身，与参数化方式无关</em></strong>；§13.4 把同样的导数解释为物理量：速度、加速度，并把加速度分解为"变快慢"与"转弯"两部分。</li>
+<li><strong>一句话贯穿</strong>：把曲线看成一条<strong>路</strong>，参数化看成<strong>你怎么走这条路</strong>——路的长度和弯曲程度不因走法而变，但你的速度和加速度会。</li>
+<li>补充（2026-09-23）：§3.1 挠率（定义 13、公式 14、定理 15、螺旋线例 10）、§4.3 教材例 7、§4.4 开普勒定律（第一定律完整推导、第二定律证明、第三定律陈述）。</li>
+</ul>
+</div>
+<h2 id="1-arc-length">1. Arc Length (弧长)<a class="headerlink" href="#1-arc-length" title="本节链接">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">📌 Definition</p>
+<p>If a curve <span class="arithmatex">\(\mathbf r(t)=\langle f(t),g(t),h(t)\rangle\)</span>, <span class="arithmatex">\(a\le t\le b\)</span>, has continuous <span class="arithmatex">\(f',g',h'\)</span> and is <strong>traversed exactly once</strong>, its length is</p>
+<div class="arithmatex">\[L=\int_a^b\sqrt{[f'(t)]^2+[g'(t)]^2+[h'(t)]^2}\;dt=\int_a^b\sqrt{\Bigl(\frac{dx}{dt}\Bigr)^{2}+\Bigl(\frac{dy}{dt}\Bigr)^{2}+\Bigl(\frac{dz}{dt}\Bigr)^{2}}\;dt\]</div>
+<p>which compresses to the memorable form</p>
+<div class="arithmatex">\[\boxed{\,L=\int_a^b|\mathbf r'(t)|\,dt\,}\]</div>
+<ul>
+<li>中文：与平面参数曲线（<a href="../../Parametric%20and%20Polar/Calculus%20with%20Parametric%20Curves/">§10.2</a>）完全同构，只是多了一个 <span class="arithmatex">\(z\)</span> 分量。由于 <span class="arithmatex">\(|\mathbf r'(t)|\)</span> 就是<strong>速率</strong>，该式说的是 <strong><em>distance <span class="arithmatex">\(=\)</span> 对速率积分</em></strong>。</li>
+</ul>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">🔑 Arc length is independent of parametrization</p>
+<p>The same curve can be written with different parameters — e.g. the twisted cubic <span class="arithmatex">\(\mathbf r_1(t)=\langle t,t^2,t^3\rangle,\ 1\le t\le2\)</span> and <span class="arithmatex">\(\mathbf r_2(u)=\langle e^u,e^{2u},e^{3u}\rangle,\ 0\le u\le\ln2\)</span> (via <span class="arithmatex">\(t=e^u\)</span>) — yet Formula <span class="arithmatex">\(L=\int|\mathbf r'|\)</span> gives the <strong>same answer</strong>.</p>
+<ul>
+<li>中文：<strong><em>弧长是曲线的几何属性，与所用参数化无关。</em></strong> 这是本章"内蕴"思想的第一个体现。</li>
+</ul>
+</div>
+<h3 id="11-the-arc-length-function">1.1 The arc length function (弧长函数)<a class="headerlink" href="#11-the-arc-length-function" title="本节链接">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">📌 Definition</p>
+<div class="arithmatex">\[s(t)=\int_a^t|\mathbf r'(u)|\,du\]</div>
+<p>is the length of the part of <span class="arithmatex">\(C\)</span> between <span class="arithmatex">\(\mathbf r(a)\)</span> and <span class="arithmatex">\(\mathbf r(t)\)</span>. Differentiating by the <strong>FTC Part 1</strong>:</p>
+<div class="arithmatex">\[\frac{ds}{dt}=|\mathbf r'(t)|\]</div>
+</div>
+<h3 id="12-reparametrization-by-arc-length">1.2 Reparametrization by arc length (以弧长为参数)<a class="headerlink" href="#12-reparametrization-by-arc-length" title="本节链接">&para;</a></h3>
+<p>Solve <span class="arithmatex">\(s=s(t)\)</span> for <span class="arithmatex">\(t=t(s)\)</span> and substitute: <span class="arithmatex">\(\mathbf r=\mathbf r(t(s))\)</span>. Then <span class="arithmatex">\(\mathbf r(t(3))\)</span> is the point <strong>3 units of length along the curve</strong> from the start.</p>
+<ul>
+<li><strong>Why bother</strong>：弧长是曲线<strong>自身</strong>的属性，不依赖坐标系或参数选取，所以用它当参数最"自然"——曲率的定义正需要这种不依赖性。</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">🧪 Reparametrize the helix</p>
+<p><span class="arithmatex">\(\mathbf r(t)=\cos t\,\mathbf i+\sin t\,\mathbf j+t\,\mathbf k\)</span>，起点 <span class="arithmatex">\((1,0,0)\)</span> 对应 <span class="arithmatex">\(t=0\)</span>。<br>
+由 <span class="arithmatex">\(|\mathbf r'(t)|=\sqrt{\sin^2t+\cos^2t+1}=\sqrt2\)</span> 得 <span class="arithmatex">\(s=\int_0^t\sqrt2\,du=\sqrt2\,t\)</span>，故 <span class="arithmatex">\(t=s/\sqrt2\)</span>：</p>
+<div class="arithmatex">\[\mathbf r(t(s))=\cos\Bigl(\frac{s}{\sqrt2}\Bigr)\mathbf i+\sin\Bigl(\frac{s}{\sqrt2}\Bigr)\mathbf j+\frac{s}{\sqrt2}\,\mathbf k\]</div>
+</div>
+<h2 id="2-curvature">2. Curvature (曲率)<a class="headerlink" href="#2-curvature" title="本节链接">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">📌 Definition — smooth curve</p>
+<p>A parametrization <span class="arithmatex">\(\mathbf r(t)\)</span> is <strong>smooth (光滑)</strong> on <span class="arithmatex">\(I\)</span> if <span class="arithmatex">\(\mathbf r'\)</span> is continuous and <span class="arithmatex">\(\mathbf r'(t)\neq\mathbf 0\)</span> on <span class="arithmatex">\(I\)</span>.</p>
+<ul>
+<li>中文：光滑曲线<strong>没有尖点或角</strong>；切向量转动时是连续地转。</li>
+</ul>
+</div>
+<p>The unit tangent <span class="arithmatex">\(\mathbf T(t)=\mathbf r'(t)/|\mathbf r'(t)|\)</span> indicates the <strong>direction</strong> of the curve. It changes direction slowly where the curve is nearly straight and rapidly where the curve bends sharply — this observation <em>is</em> the definition of curvature.</p>
+<div class="admonition note">
+<p class="admonition-title">📌 Definition — curvature</p>
+<div class="arithmatex">\[\kappa=\Bigl|\frac{d\mathbf T}{ds}\Bigr|\]</div>
+<p>the magnitude of the rate of change of the unit tangent <strong>with respect to arc length</strong>.</p>
+<ul>
+<li>中文：<strong>曲率</strong>衡量曲线"转向的快慢"。<strong><em>必须对弧长求导</em></strong>，这样定义才与参数化无关。因为 <span class="arithmatex">\(|\mathbf T|\equiv1\)</span>，只有<strong>方向</strong>的变化才贡献到 <span class="arithmatex">\(d\mathbf T/ds\)</span>，长度变化不贡献。</li>
+</ul>
+</div>
+<h3 id="21-computable-formulas">2.1 Computable formulas<a class="headerlink" href="#21-computable-formulas" title="本节链接">&para;</a></h3>
+<p>Since computing with <span class="arithmatex">\(s\)</span> is awkward, use the Chain Rule <span class="arithmatex">\(\dfrac{d\mathbf T}{dt}=\dfrac{d\mathbf T}{ds}\dfrac{ds}{dt}\)</span> together with <span class="arithmatex">\(\dfrac{ds}{dt}=|\mathbf r'(t)|\)</span>:</p>
+<div class="arithmatex">\[\kappa(t)=\frac{|\mathbf T'(t)|}{|\mathbf r'(t)|}\]</div>
+<h4 id="theorem-the-cross-product-formula">Theorem — the cross-product formula<a class="headerlink" href="#theorem-the-cross-product-formula" title="本节链接">&para;</a></h4>
+<div class="arithmatex">\[\boxed{\;\kappa(t)=\frac{|\mathbf r'(t)\times\mathbf r''(t)|}{|\mathbf r'(t)|^{3}}\;}\]</div>
+<p><strong>Proof.</strong> From <span class="arithmatex">\(\mathbf T=\mathbf r'/|\mathbf r'|\)</span> and <span class="arithmatex">\(|\mathbf r'|=ds/dt\)</span> we get <span class="arithmatex">\(\mathbf r'=|\mathbf r'|\,\mathbf T=\dfrac{ds}{dt}\mathbf T\)</span>. Differentiating with the product rule,</p>
+<div class="arithmatex">\[\mathbf r''=\frac{d^2s}{dt^2}\,\mathbf T+\frac{ds}{dt}\,\mathbf T'.\]</div>
+<p>Taking the cross product with <span class="arithmatex">\(\mathbf r'=\dfrac{ds}{dt}\mathbf T\)</span> and using <span class="arithmatex">\(\mathbf T\times\mathbf T=\mathbf 0\)</span>:</p>
+<div class="arithmatex">\[\mathbf r'\times\mathbf r''=\frac{ds}{dt}\frac{d^2s}{dt^2}(\mathbf T\times\mathbf T)+\Bigl(\frac{ds}{dt}\Bigr)^{2}(\mathbf T\times\mathbf T')=\Bigl(\frac{ds}{dt}\Bigr)^{2}(\mathbf T\times\mathbf T').\]</div>
+<p>Now <span class="arithmatex">\(|\mathbf T(t)|=1\)</span> for all <span class="arithmatex">\(t\)</span>, so by the constant-length theorem (<a href="../Vector%20Functions%20and%20Their%20Calculus/">§13.2</a>) <span class="arithmatex">\(\mathbf T\perp\mathbf T'\)</span>, whence <span class="arithmatex">\(|\mathbf T\times\mathbf T'|=|\mathbf T||\mathbf T'|=|\mathbf T'|\)</span>. Therefore</p>
+<div class="arithmatex">\[|\mathbf r'\times\mathbf r''|=\Bigl(\frac{ds}{dt}\Bigr)^{2}|\mathbf T'|=|\mathbf r'|^{2}\,|\mathbf T'| \quad\Longrightarrow\quad |\mathbf T'|=\frac{|\mathbf r'\times\mathbf r''|}{|\mathbf r'|^{2}}.\]</div>
+<p>Substituting into <span class="arithmatex">\(\kappa=|\mathbf T'|/|\mathbf r'|\)</span> gives <span class="arithmatex">\(\kappa=\dfrac{|\mathbf r'\times\mathbf r''|}{|\mathbf r'|^{3}}\)</span>. <span class="arithmatex">\(\blacksquare\)</span></p>
+<h4 id="corollary-curvature-of-a-plane-curve-yfx">Corollary — curvature of a plane curve <span class="arithmatex">\(y=f(x)\)</span><a class="headerlink" href="#corollary-curvature-of-a-plane-curve-yfx" title="本节链接">&para;</a></h4>
+<div class="arithmatex">\[\kappa(x)=\frac{|f''(x)|}{\bigl[1+(f'(x))^{2}\bigr]^{3/2}}\]</div>
+<p>（取 <span class="arithmatex">\(\mathbf r(x)=\langle x,f(x),0\rangle\)</span> 代入上式即得。）</p>
+<h3 id="22-two-benchmark-results">2.2 Two benchmark results<a class="headerlink" href="#22-two-benchmark-results" title="本节链接">&para;</a></h3>
+<div class="admonition success">
+<p class="admonition-title">✅ 必记结论</p>
+<ul>
+<li><strong>Straight line</strong>：<span class="arithmatex">\(\mathbf T\)</span> 恒定 <span class="arithmatex">\(\Rightarrow\ \kappa=0\)</span>。</li>
+<li><strong>Circle of radius <span class="arithmatex">\(a\)</span></strong>：<span class="arithmatex">\(\kappa=\dfrac1a\)</span>（<strong>半径越大越平直</strong>，与直觉一致）。</li>
+</ul>
+</div>
+<p><strong>Proof for the circle.</strong> Take <span class="arithmatex">\(\mathbf r(t)=a\cos t\,\mathbf i+a\sin t\,\mathbf j\)</span>. Then <span class="arithmatex">\(\mathbf r'(t)=-a\sin t\,\mathbf i+a\cos t\,\mathbf j\)</span> and <span class="arithmatex">\(|\mathbf r'(t)|=a\)</span>, so</p>
+<div class="arithmatex">\[\mathbf T(t)=-\sin t\,\mathbf i+\cos t\,\mathbf j,\qquad \mathbf T'(t)=-\cos t\,\mathbf i-\sin t\,\mathbf j,\qquad|\mathbf T'(t)|=1.\]</div>
+<p>Hence <span class="arithmatex">\(\kappa=\dfrac{|\mathbf T'(t)|}{|\mathbf r'(t)|}=\dfrac1a\)</span>. <span class="arithmatex">\(\blacksquare\)</span></p>
+<h2 id="3-the-tnb-frame">3. The TNB Frame (活动标架)<a class="headerlink" href="#3-the-tnb-frame" title="本节链接">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">📌 Definition — unit normal and binormal</p>
+<p>At a point where <span class="arithmatex">\(\kappa\neq0\)</span>:</p>
+<div class="arithmatex">\[\mathbf N(t)=\frac{\mathbf T'(t)}{|\mathbf T'(t)|}\qquad\text{(principal unit normal 主单位法向量)}\]</div>
+<div class="arithmatex">\[\mathbf B(t)=\mathbf T(t)\times\mathbf N(t)\qquad\text{(binormal 副法向量)}\]</div>
+<ul>
+<li><span class="arithmatex">\(\mathbf N\)</span> is a <strong>unit vector orthogonal to <span class="arithmatex">\(\mathbf T\)</span></strong> (since <span class="arithmatex">\(|\mathbf T|\equiv1\Rightarrow\mathbf T'\perp\mathbf T\)</span>), pointing in the direction <strong><em>the curve is turning</em></strong>.</li>
+<li><span class="arithmatex">\(\mathbf B\)</span> is a unit vector <strong>perpendicular to both</strong> <span class="arithmatex">\(\mathbf T\)</span> and <span class="arithmatex">\(\mathbf N\)</span>.</li>
+<li>中文：<span class="arithmatex">\(\{\mathbf T,\mathbf N,\mathbf B\}\)</span> 构成一个<strong>随曲线移动的right-handed正交标架</strong>——每一点都自带一套"局部坐标系"。<span class="arithmatex">\(\mathbf T\)</span> 指前进方向，<span class="arithmatex">\(\mathbf N\)</span> 指转弯方向，<span class="arithmatex">\(\mathbf B\)</span> 垂直于两者。</li>
+</ul>
+</div>
+<h3 id="two-associated-planes">Two associated planes<a class="headerlink" href="#two-associated-planes" title="本节链接">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Plane</th>
+<th>Spanned by</th>
+<th>Normal vector</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Normal plane</strong></td>
+<td><span class="arithmatex">\(\mathbf N,\mathbf B\)</span></td>
+<td><span class="arithmatex">\(\mathbf T\)</span></td>
+<td><strong>法平面</strong>：与切线垂直</td>
+</tr>
+<tr>
+<td><strong>Osculating plane</strong></td>
+<td><span class="arithmatex">\(\mathbf T,\mathbf N\)</span></td>
+<td><span class="arithmatex">\(\mathbf B\)</span></td>
+<td><strong>密切平面</strong>：最"贴合"曲线的平面</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>写方程时用 <a href="../Lines%2C%20Planes%2C%20and%20Quadric%20Surfaces/">§12.5</a> 的点法式：以曲线上该点为 <span class="arithmatex">\(P_0\)</span>，以上表的法向量为 <span class="arithmatex">\(\mathbf n\)</span>。</li>
+<li><strong>Osculating circle (密切圆 / curvature circle)</strong>：位于密切平面内、与曲线相切、半径 <span class="arithmatex">\(\rho=1/\kappa\)</span>（称<strong>曲率半径</strong>）、圆心在 <span class="arithmatex">\(\mathbf N\)</span> 方向上——它是曲线在该点的<strong>最佳圆近似</strong>。</li>
+</ul>
+<h3 id="31-torsion">3.1 Torsion (挠率)<a class="headerlink" href="#31-torsion" title="本节链接">&para;</a></h3>
+<p>Curvature <span class="arithmatex">\(\kappa=|d\mathbf T/ds|\)</span> measures how fast the <strong>normal plane</strong> turns as <span class="arithmatex">\(P\)</span> moves along <span class="arithmatex">\(C\)</span> (because <span class="arithmatex">\(\mathbf T\)</span> is the normal of that plane). A space curve can also lift or twist out of its <strong>osculating plane</strong>; since <span class="arithmatex">\(\mathbf B\)</span> is normal to that plane, <span class="arithmatex">\(d\mathbf B/ds\)</span> records how the osculating plane changes.</p>
+<ul>
+<li>中文：曲率描述曲线在密切平面内"弯"得多快，挠率描述曲线"扭"出密切平面有多快。</li>
+</ul>
+<h4 id="lemma-dmathbf-bds-is-parallel-to-mathbf-n">Lemma: <span class="arithmatex">\(d\mathbf B/ds\)</span> is parallel to <span class="arithmatex">\(\mathbf N\)</span><a class="headerlink" href="#lemma-dmathbf-bds-is-parallel-to-mathbf-n" title="本节链接">&para;</a></h4>
+<p><strong>Proof.</strong> <span class="arithmatex">\(|\mathbf B|\equiv1\)</span>, so by the constant-length theorem (<a href="../Vector%20Functions%20and%20Their%20Calculus/">§13.2</a>) <span class="arithmatex">\(\dfrac{d\mathbf B}{ds}\perp\mathbf B\)</span>. Also <span class="arithmatex">\(\mathbf B=\mathbf T\times\mathbf N\)</span> and <span class="arithmatex">\(\dfrac{d\mathbf T}{ds}=\kappa\mathbf N\)</span> (by the definitions of <span class="arithmatex">\(\kappa\)</span> and <span class="arithmatex">\(\mathbf N\)</span>), so</p>
+<div class="arithmatex">\[\frac{d\mathbf B}{ds}=\frac{d\mathbf T}{ds}\times\mathbf N+\mathbf T\times\frac{d\mathbf N}{ds}=\kappa\,\mathbf N\times\mathbf N+\mathbf T\times\frac{d\mathbf N}{ds}=\mathbf T\times\frac{d\mathbf N}{ds},\]</div>
+<p>which is orthogonal to <span class="arithmatex">\(\mathbf T\)</span>. A vector orthogonal to both <span class="arithmatex">\(\mathbf T\)</span> and <span class="arithmatex">\(\mathbf B\)</span> in the orthonormal frame <span class="arithmatex">\(\{\mathbf T,\mathbf N,\mathbf B\}\)</span> must be a multiple of <span class="arithmatex">\(\mathbf N\)</span>. <span class="arithmatex">\(\blacksquare\)</span></p>
+<p>Hence there is a scalar <span class="arithmatex">\(\tau\)</span> with</p>
+<div class="arithmatex">\[\frac{d\mathbf B}{ds}=-\tau\,\mathbf N,\]</div>
+<p>where the minus sign is the customary convention.</p>
+<div class="admonition note">
+<p class="admonition-title">📌 Definition · torsion (Stewart Definition 13)</p>
+<p>The <strong>torsion (挠率)</strong> of a curve is</p>
+<div class="arithmatex">\[\tau=-\frac{d\mathbf B}{ds}\cdot\mathbf N.\]</div>
+<ul>
+<li>中文：把 <span class="arithmatex">\(d\mathbf B/ds=-\tau\mathbf N\)</span> 两边与 <span class="arithmatex">\(\mathbf N\)</span> 作点积并用 <span class="arithmatex">\(\mathbf N\cdot\mathbf N=1\)</span> 即得。<span class="arithmatex">\(\tau&gt;0\)</span> 时曲线向 <span class="arithmatex">\(\mathbf B\)</span> 的方向扭出密切平面，<span class="arithmatex">\(\tau&lt;0\)</span> 时向反方向扭。</li>
+</ul>
+</div>
+<p><strong>Computing with the parameter <span class="arithmatex">\(t\)</span> (Stewart Formula 14).</strong> By the Chain Rule <span class="arithmatex">\(\dfrac{d\mathbf B}{ds}=\dfrac{d\mathbf B/dt}{ds/dt}=\dfrac{\mathbf B'(t)}{|\mathbf r'(t)|}\)</span>, so</p>
+<div class="arithmatex">\[\tau(t)=-\frac{\mathbf B'(t)\cdot\mathbf N(t)}{|\mathbf r'(t)|}.\]</div>
+<h4 id="theorem-15-torsion-from-mathbf-r-alone">Theorem 15: torsion from <span class="arithmatex">\(\mathbf r\)</span> alone<a class="headerlink" href="#theorem-15-torsion-from-mathbf-r-alone" title="本节链接">&para;</a></h4>
+<div class="arithmatex">\[\tau(t)=\frac{[\mathbf r'(t)\times\mathbf r''(t)]\cdot\mathbf r'''(t)}{|\mathbf r'(t)\times\mathbf r''(t)|^{2}}\]</div>
+<p>证明略，详见 Stewart §13.3 Exercise 72（思路：把 <span class="arithmatex">\(\mathbf r',\mathbf r'',\mathbf r'''\)</span> 用 <span class="arithmatex">\(\mathbf T,\mathbf N,\mathbf B\)</span> 展开，再用文末拓展里的 Frenet-Serret 公式）。</p>
+<div class="admonition example">
+<p class="admonition-title">🧪 Torsion of the helix (Stewart 例 10)</p>
+<p><span class="arithmatex">\(\mathbf r(t)=\langle\cos t,\sin t,t\rangle\)</span>. From the TNB computation of this helix: <span class="arithmatex">\(|\mathbf r'(t)|=\sqrt2\)</span>, <span class="arithmatex">\(\mathbf N(t)=\langle-\cos t,-\sin t,0\rangle\)</span>, <span class="arithmatex">\(\mathbf B(t)=\tfrac{1}{\sqrt2}\langle\sin t,-\cos t,1\rangle\)</span>, hence <span class="arithmatex">\(\mathbf B'(t)=\tfrac{1}{\sqrt2}\langle\cos t,\sin t,0\rangle\)</span> and Formula 14 gives</p>
+<div class="arithmatex">\[\tau(t)=-\frac{\mathbf B'(t)\cdot\mathbf N(t)}{|\mathbf r'(t)|}=-\frac{1}{\sqrt2}\cdot\frac{\langle\cos t,\sin t,0\rangle\cdot\langle-\cos t,-\sin t,0\rangle}{\sqrt2}=\frac12.\]</div>
+<ul>
+<li>Check with Theorem 15: <span class="arithmatex">\(\mathbf r'=\langle-\sin t,\cos t,1\rangle\)</span>, <span class="arithmatex">\(\mathbf r''=\langle-\cos t,-\sin t,0\rangle\)</span>, <span class="arithmatex">\(\mathbf r'''=\langle\sin t,-\cos t,0\rangle\)</span>; <span class="arithmatex">\(\mathbf r'\times\mathbf r''=\langle\sin t,-\cos t,1\rangle\)</span>, <span class="arithmatex">\(|\mathbf r'\times\mathbf r''|^{2}=2\)</span>, <span class="arithmatex">\((\mathbf r'\times\mathbf r'')\cdot\mathbf r'''=\sin^{2}t+\cos^{2}t=1\)</span>, so <span class="arithmatex">\(\tau=\tfrac12\)</span> again.</li>
+<li>中文：单位圆 <span class="arithmatex">\(\langle\cos t,\sin t,0\rangle\)</span> 与这条螺旋线都是<strong>常曲率</strong>曲线，但圆的挠率恒为 <span class="arithmatex">\(0\)</span>（只弯不扭），螺旋线的挠率恒为 <span class="arithmatex">\(\tfrac12\)</span>（一边弯一边向上扭）。教材指出：在适当条件下，曲率与挠率在每一点的值<strong>完全决定</strong>空间曲线的形状。</li>
+</ul>
+</div>
+<h2 id="4-motion-in-space">4. Motion in Space (空间运动)<a class="headerlink" href="#4-motion-in-space" title="本节链接">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">📌 Definition — velocity, speed, acceleration</p>
+<p>For a particle with position vector <span class="arithmatex">\(\mathbf r(t)\)</span>:</p>
+<div class="arithmatex">\[\mathbf v(t)=\mathbf r'(t),\qquad |\mathbf v(t)|=|\mathbf r'(t)|=\frac{ds}{dt},\qquad \mathbf a(t)=\mathbf v'(t)=\mathbf r''(t)\]</div>
+<ul>
+<li>中文：<strong>速度向量 <span class="arithmatex">\(=\)</span> 切向量</strong>，指向切线方向；<strong>速率 (speed) <span class="arithmatex">\(=\)</span> 速度的模 <span class="arithmatex">\(=\)</span> 弧长对时间的变化率</strong>；<strong>加速度 <span class="arithmatex">\(=\)</span> 速度的导数</strong>。</li>
+</ul>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">🔑 几何量 vs 运动量</p>
+<p><strong><em>Arc length, curvature, torsion are independent of the parametrization; velocity, speed, acceleration are NOT.</em></strong></p>
+<ul>
+<li>中文：把曲线想成一条<strong>路</strong>，参数化想成<strong>你怎么走</strong>。路的长度与弯曲程度与走法无关，但你的速度和加速度完全取决于你怎么走。</li>
+</ul>
+</div>
+<h3 id="41-recovering-motion-by-integration">4.1 Recovering motion by integration<a class="headerlink" href="#41-recovering-motion-by-integration" title="本节链接">&para;</a></h3>
+<div class="arithmatex">\[\mathbf v(t)=\mathbf v(t_0)+\int_{t_0}^{t}\mathbf a(u)\,du,\qquad \mathbf r(t)=\mathbf r(t_0)+\int_{t_0}^{t}\mathbf v(u)\,du\]</div>
+<ul>
+<li>已知加速度反求速度、位置：每积分一次出现一个<strong>常向量</strong>，由初始条件（<span class="arithmatex">\(\mathbf v(0),\mathbf r(0)\)</span>）定出。</li>
+<li><strong>Newton's Second Law (vector form)</strong>：<span class="arithmatex">\(\mathbf F(t)=m\,\mathbf a(t)\)</span>。</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">🧪 Centripetal force（向心力）</p>
+<p>匀角速度圆周运动 <span class="arithmatex">\(\mathbf r(t)=a\cos\omega t\,\mathbf i+a\sin\omega t\,\mathbf j\)</span>：</p>
+<div class="arithmatex">\[\mathbf a(t)=-a\omega^{2}\cos\omega t\,\mathbf i-a\omega^{2}\sin\omega t\,\mathbf j\ \Longrightarrow\ \mathbf F(t)=m\mathbf a(t)=-m\omega^{2}\,\mathbf r(t).\]</div>
+<p>力与位置向量<strong>方向相反</strong>，即恒指向原点——这就是<strong>向心力 (centripetal force)</strong>。</p>
+</div>
+<h3 id="42-projectile-motion">4.2 Projectile motion (抛体运动)<a class="headerlink" href="#42-projectile-motion" title="本节链接">&para;</a></h3>
+<p>With gravity the only force, <span class="arithmatex">\(\mathbf a=-g\,\mathbf j\)</span>. Integrating twice with <span class="arithmatex">\(\mathbf r(0)=\mathbf 0\)</span>:</p>
+<div class="arithmatex">\[\mathbf r(t)=-\tfrac12gt^{2}\,\mathbf j+t\,\mathbf v_0.\]</div>
+<p>Writing <span class="arithmatex">\(v_0=|\mathbf v_0|\)</span> and launch angle <span class="arithmatex">\(\alpha\)</span>, so <span class="arithmatex">\(\mathbf v_0=v_0\cos\alpha\,\mathbf i+v_0\sin\alpha\,\mathbf j\)</span>:</p>
+<div class="arithmatex">\[x=(v_0\cos\alpha)t,\qquad y=(v_0\sin\alpha)t-\tfrac12gt^{2}\]</div>
+<ul>
+<li>Eliminating <span class="arithmatex">\(t\)</span> shows <span class="arithmatex">\(y\)</span> is a <strong>quadratic in <span class="arithmatex">\(x\)</span></strong> — the path is a <strong>parabola</strong>.</li>
+<li>
+<p><strong>Range</strong>：令 <span class="arithmatex">\(y=0\)</span> 得 <span class="arithmatex">\(t=\dfrac{2v_0\sin\alpha}{g}\)</span>，代入得</p>
+<div class="arithmatex">\[d=\frac{v_0^{2}\sin2\alpha}{g},\]</div>
+<p>故 <strong><em><span class="arithmatex">\(\alpha=45^\circ\)</span> 时射程最大</em></strong>（此时 <span class="arithmatex">\(\sin2\alpha=1\)</span>）。</p>
+</li>
+</ul>
+<h3 id="43-tangential-and-normal-components-of-acceleration">4.3 Tangential and normal components of acceleration<a class="headerlink" href="#43-tangential-and-normal-components-of-acceleration" title="本节链接">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">📌 Theorem — decomposition of acceleration</p>
+<div class="arithmatex">\[\mathbf a=a_{\mathbf T}\,\mathbf T+a_{\mathbf N}\,\mathbf N,\qquad a_{\mathbf T}=v',\quad a_{\mathbf N}=\kappa v^{2}\]</div>
+<p>where <span class="arithmatex">\(v=|\mathbf v|\)</span> is the speed.</p>
+</div>
+<p><strong>Proof.</strong> Write <span class="arithmatex">\(\mathbf v=v\,\mathbf T\)</span>. Differentiating with the product rule,</p>
+<div class="arithmatex">\[\mathbf a=\mathbf v'=v'\,\mathbf T+v\,\mathbf T'.\]</div>
+<p>Since <span class="arithmatex">\(\mathbf T'=|\mathbf T'|\,\mathbf N\)</span> and <span class="arithmatex">\(\kappa=\dfrac{|\mathbf T'|}{|\mathbf r'|}=\dfrac{|\mathbf T'|}{v}\)</span>, we have <span class="arithmatex">\(|\mathbf T'|=\kappa v\)</span>, so <span class="arithmatex">\(\mathbf T'=\kappa v\,\mathbf N\)</span>. Therefore</p>
+<div class="arithmatex">\[\mathbf a=v'\,\mathbf T+\kappa v^{2}\,\mathbf N.\qquad\blacksquare\]</div>
+<div class="admonition tip">
+<p class="admonition-title">🔑 这个分解在说什么</p>
+<ul>
+<li><strong><span class="arithmatex">\(\mathbf B\)</span> 不出现</strong>！无论物体怎么运动，<strong><em>加速度永远落在 <span class="arithmatex">\(\mathbf T\)</span> 与 <span class="arithmatex">\(\mathbf N\)</span> 张成的密切平面内</em></strong>。</li>
+<li><strong>切向分量 <span class="arithmatex">\(a_{\mathbf T}=v'\)</span></strong>：速率的变化率——"踩油门/刹车"。</li>
+<li><strong>法向分量 <span class="arithmatex">\(a_{\mathbf N}=\kappa v^{2}\)</span></strong>：曲率 <span class="arithmatex">\(\times\)</span> 速率平方——"转弯"。</li>
+<li>中文直觉：开车急转弯时 <span class="arithmatex">\(\kappa\)</span> 大，法向加速度大，人被甩向车门；<strong><em>速度加倍则 <span class="arithmatex">\(a_{\mathbf N}\)</span> 变为 4 倍</em></strong>（平方关系），这解释了为什么弯道限速如此重要。</li>
+</ul>
+</div>
+<p><strong>Formulas in terms of <span class="arithmatex">\(\mathbf r\)</span> only</strong>：</p>
+<div class="arithmatex">\[a_{\mathbf T}=\frac{\mathbf r'(t)\cdot\mathbf r''(t)}{|\mathbf r'(t)|},\qquad a_{\mathbf N}=\frac{|\mathbf r'(t)\times\mathbf r''(t)|}{|\mathbf r'(t)|}\]</div>
+<p><strong>Derivation of <span class="arithmatex">\(a_{\mathbf T}\)</span>.</strong> Dot <span class="arithmatex">\(\mathbf v=v\mathbf T\)</span> with <span class="arithmatex">\(\mathbf a=v'\mathbf T+\kappa v^2\mathbf N\)</span>, using <span class="arithmatex">\(\mathbf T\cdot\mathbf T=1\)</span> and <span class="arithmatex">\(\mathbf T\cdot\mathbf N=0\)</span>:</p>
+<div class="arithmatex">\[\mathbf v\cdot\mathbf a=vv'(\mathbf T\cdot\mathbf T)+\kappa v^{3}(\mathbf T\cdot\mathbf N)=vv'\ \Longrightarrow\ a_{\mathbf T}=v'=\frac{\mathbf v\cdot\mathbf a}{v}=\frac{\mathbf r'\cdot\mathbf r''}{|\mathbf r'|}.\]</div>
+<p><strong>And <span class="arithmatex">\(a_{\mathbf N}\)</span></strong> follows from <span class="arithmatex">\(\kappa=\dfrac{|\mathbf r'\times\mathbf r''|}{|\mathbf r'|^{3}}\)</span>: <span class="arithmatex">\(\ a_{\mathbf N}=\kappa v^{2}=\dfrac{|\mathbf r'\times\mathbf r''|}{|\mathbf r'|^{3}}\cdot|\mathbf r'|^{2}=\dfrac{|\mathbf r'\times\mathbf r''|}{|\mathbf r'|}\)</span>. <span class="arithmatex">\(\blacksquare\)</span></p>
+<div class="admonition example">
+<p class="admonition-title">🧪 Tangential and normal components (Stewart 例 7)</p>
+<p><span class="arithmatex">\(\mathbf r(t)=\langle t^{2},t^{2},t^{3}\rangle\)</span>, <span class="arithmatex">\(t&gt;0\)</span>. Then <span class="arithmatex">\(\mathbf r'=\langle2t,2t,3t^{2}\rangle\)</span>, <span class="arithmatex">\(\mathbf r''=\langle2,2,6t\rangle\)</span>, <span class="arithmatex">\(|\mathbf r'|=\sqrt{8t^{2}+9t^{4}}=t\sqrt{8+9t^{2}}\)</span>, and</p>
+<div class="arithmatex">\[a_{\mathbf T}=\frac{\mathbf r'\cdot\mathbf r''}{|\mathbf r'|}=\frac{8t+18t^{3}}{t\sqrt{8+9t^{2}}}=\frac{8+18t^{2}}{\sqrt{8+9t^{2}}},\qquad \mathbf r'\times\mathbf r''=\langle6t^{2},-6t^{2},0\rangle,\qquad a_{\mathbf N}=\frac{|\mathbf r'\times\mathbf r''|}{|\mathbf r'|}=\frac{6\sqrt2\,t^{2}}{t\sqrt{8+9t^{2}}}=\frac{6\sqrt2\,t}{\sqrt{8+9t^{2}}}.\]</div>
+<ul>
+<li>中文：不必先求 <span class="arithmatex">\(\mathbf T,\mathbf N\)</span>，两个分量直接由 <span class="arithmatex">\(\mathbf r',\mathbf r''\)</span> 得到；这是作业 §13.4 的 37 到 42 的标准做法。</li>
+</ul>
+</div>
+<h3 id="44-keplers-laws-of-planetary-motion">4.4 Kepler's Laws of Planetary Motion (开普勒行星运动定律)<a class="headerlink" href="#44-keplers-laws-of-planetary-motion" title="本节链接">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">📌 Kepler's Laws</p>
+<ol>
+<li>A planet revolves around the sun in an <strong>elliptical orbit</strong> with the sun at one focus.</li>
+<li>The line joining the sun to a planet sweeps out <strong>equal areas in equal times</strong>.</li>
+<li>The <strong>square of the period</strong> of revolution of a planet is proportional to the <strong>cube of the length of the major axis</strong> of its orbit.</li>
+<li>中文：椭圆定律、面积定律、周期定律。Kepler 在整理 Tycho Brahe 二十年的观测数据后归纳出这三条；Newton 在 1687 年的《原理》中证明它们是<strong>第二运动定律</strong>与<strong>万有引力定律</strong>的推论。下面按 Stewart 的思路完整推导第一定律，并证明第二定律。</li>
+</ol>
+</div>
+<p><strong>Setup.</strong> Put the sun at the origin, let <span class="arithmatex">\(\mathbf r=\mathbf r(t)\)</span> be the position vector of the planet, <span class="arithmatex">\(r=|\mathbf r|\)</span>, <span class="arithmatex">\(\mathbf u=\mathbf r/r\)</span> the unit radial vector, <span class="arithmatex">\(\mathbf v=\mathbf r'\)</span> and <span class="arithmatex">\(\mathbf a=\mathbf r''\)</span>. Ignoring all other bodies, Newton's two laws read</p>
+<div class="arithmatex">\[\mathbf F=m\mathbf a,\qquad \mathbf F=-\frac{GMm}{r^{3}}\,\mathbf r=-\frac{GMm}{r^{2}}\,\mathbf u,\]</div>
+<p>so <span class="arithmatex">\(\mathbf a=-\dfrac{GM}{r^{3}}\mathbf r\)</span>: <strong><em>the acceleration is always parallel to <span class="arithmatex">\(\mathbf r\)</span></em></strong> (a central force field).</p>
+<h4 id="step-1-the-orbit-lies-in-a-plane">Step 1: the orbit lies in a plane<a class="headerlink" href="#step-1-the-orbit-lies-in-a-plane" title="本节链接">&para;</a></h4>
+<p><strong>Proof.</strong> Since <span class="arithmatex">\(\mathbf a\parallel\mathbf r\)</span>, <span class="arithmatex">\(\mathbf r\times\mathbf a=\mathbf 0\)</span>. By the cross-product rule (Rule 5 in <a href="../Vector%20Functions%20and%20Their%20Calculus/">§13.2</a>),</p>
+<div class="arithmatex">\[\frac{d}{dt}(\mathbf r\times\mathbf v)=\mathbf r'\times\mathbf v+\mathbf r\times\mathbf v'=\mathbf v\times\mathbf v+\mathbf r\times\mathbf a=\mathbf 0+\mathbf 0=\mathbf 0,\]</div>
+<p>so <span class="arithmatex">\(\mathbf r\times\mathbf v=\mathbf h\)</span> is a <strong>constant vector</strong> (we assume <span class="arithmatex">\(\mathbf h\neq\mathbf 0\)</span>, i.e. <span class="arithmatex">\(\mathbf r\)</span> and <span class="arithmatex">\(\mathbf v\)</span> are not parallel). Then <span class="arithmatex">\(\mathbf r\perp\mathbf h\)</span> for every <span class="arithmatex">\(t\)</span>, so the planet always lies in the plane through the origin perpendicular to <span class="arithmatex">\(\mathbf h\)</span>. <span class="arithmatex">\(\blacksquare\)</span></p>
+<ul>
+<li>中文：<span class="arithmatex">\(\mathbf h=\mathbf r\times\mathbf v\)</span> 是单位质量的<strong>角动量</strong>；中心力场下它守恒，轨道因此是一条<strong>平面曲线</strong>。</li>
+</ul>
+<h4 id="step-2-keplers-first-law">Step 2: Kepler's First Law<a class="headerlink" href="#step-2-keplers-first-law" title="本节链接">&para;</a></h4>
+<p><strong>Proof.</strong> Write <span class="arithmatex">\(\mathbf r=r\mathbf u\)</span>. Then</p>
+<div class="arithmatex">\[\mathbf h=\mathbf r\times\mathbf r'=r\mathbf u\times(r\mathbf u)'=r\mathbf u\times(r\mathbf u'+r'\mathbf u)=r^{2}(\mathbf u\times\mathbf u')+rr'(\mathbf u\times\mathbf u)=r^{2}(\mathbf u\times\mathbf u').\]</div>
+<p>Using the identity <span class="arithmatex">\(\mathbf a\times(\mathbf b\times\mathbf c)=(\mathbf a\cdot\mathbf c)\mathbf b-(\mathbf a\cdot\mathbf b)\mathbf c\)</span> (Property 6 of the cross product, <a href="../Vectors%2C%20the%20Dot%20Product%2C%20and%20the%20Cross%20Product/">§12.4</a>),</p>
+<div class="arithmatex">\[\mathbf a\times\mathbf h=-\frac{GM}{r^{2}}\,\mathbf u\times\bigl(r^{2}\,\mathbf u\times\mathbf u'\bigr)=-GM\,\mathbf u\times(\mathbf u\times\mathbf u')=-GM\bigl[(\mathbf u\cdot\mathbf u')\mathbf u-(\mathbf u\cdot\mathbf u)\mathbf u'\bigr].\]</div>
+<p>Now <span class="arithmatex">\(\mathbf u\cdot\mathbf u=|\mathbf u|^{2}=1\)</span>, and since <span class="arithmatex">\(|\mathbf u|\equiv1\)</span> the constant-length theorem gives <span class="arithmatex">\(\mathbf u\cdot\mathbf u'=0\)</span>. Therefore <span class="arithmatex">\(\mathbf a\times\mathbf h=GM\,\mathbf u'\)</span>. Because <span class="arithmatex">\(\mathbf h\)</span> is constant,</p>
+<div class="arithmatex">\[(\mathbf v\times\mathbf h)'=\mathbf v'\times\mathbf h+\mathbf v\times\mathbf h'=\mathbf a\times\mathbf h=GM\,\mathbf u',\]</div>
+<p>and integrating both sides,</p>
+<div class="arithmatex">\[\mathbf v\times\mathbf h=GM\,\mathbf u+\mathbf c\qquad(\mathbf c\ \text{a constant vector}).\]</div>
+<p>Choose the axes so that <span class="arithmatex">\(\mathbf k\)</span> points along <span class="arithmatex">\(\mathbf h\)</span>; the planet then moves in the <span class="arithmatex">\(xy\)</span>-plane. Both <span class="arithmatex">\(\mathbf v\times\mathbf h\)</span> and <span class="arithmatex">\(\mathbf u\)</span> are perpendicular to <span class="arithmatex">\(\mathbf h\)</span>, so <span class="arithmatex">\(\mathbf c\)</span> lies in the <span class="arithmatex">\(xy\)</span>-plane and we may take <span class="arithmatex">\(\mathbf i\)</span> along <span class="arithmatex">\(\mathbf c\)</span>. Let <span class="arithmatex">\(\theta\)</span> be the angle between <span class="arithmatex">\(\mathbf c\)</span> and <span class="arithmatex">\(\mathbf r\)</span>; then <span class="arithmatex">\((r,\theta)\)</span> are polar coordinates of the planet. Put <span class="arithmatex">\(c=|\mathbf c|\)</span> and dot the last equation with <span class="arithmatex">\(\mathbf r\)</span>:</p>
+<div class="arithmatex">\[\mathbf r\cdot(\mathbf v\times\mathbf h)=GM\,\mathbf r\cdot\mathbf u+\mathbf r\cdot\mathbf c=GMr\,(\mathbf u\cdot\mathbf u)+rc\cos\theta=GMr+rc\cos\theta.\]</div>
+<p>On the other hand, by the scalar triple product, <span class="arithmatex">\(\mathbf r\cdot(\mathbf v\times\mathbf h)=(\mathbf r\times\mathbf v)\cdot\mathbf h=\mathbf h\cdot\mathbf h=h^{2}\)</span> with <span class="arithmatex">\(h=|\mathbf h|\)</span>. Hence</p>
+<div class="arithmatex">\[r=\frac{h^{2}}{GM+c\cos\theta}=\frac{h^{2}/(GM)}{1+e\cos\theta}=\frac{ed}{1+e\cos\theta},\qquad e=\frac{c}{GM},\quad d=\frac{h^{2}}{c}.\]</div>
+<p>This is the polar equation of a <strong>conic section with a focus at the origin and eccentricity <span class="arithmatex">\(e\)</span></strong> (Stewart Theorem 10.6.6; the focus-directrix description is in <a href="../Lines%2C%20Planes%2C%20and%20Quadric%20Surfaces/">§4 Conic sections review</a> and <a href="../../Parametric%20and%20Polar/Polar%20Coordinates/">Polar Coordinates</a>). A planetary orbit is a closed curve, so the conic must be an <strong>ellipse</strong>, and the sun sits at a focus. <span class="arithmatex">\(\blacksquare\)</span></p>
+<ul>
+<li>中文：整个推导只用了本章的三样工具：<strong>叉积求导法则、常长度定理、混合积与三重叉积恒等式</strong>。最后把 <span class="arithmatex">\(r=\dfrac{ed}{1+e\cos\theta}\)</span> 认出是极坐标下的圆锥曲线，闭合轨道对应 <span class="arithmatex">\(e&lt;1\)</span> 的椭圆；<span class="arithmatex">\(e\ge1\)</span> 则是只掠过太阳一次的彗星（抛物线或双曲线轨道）。</li>
+</ul>
+<h4 id="keplers-second-law">Kepler's Second Law<a class="headerlink" href="#keplers-second-law" title="本节链接">&para;</a></h4>
+<p><strong>Proof.</strong> In the orbital plane use polar coordinates <span class="arithmatex">\((r,\theta)\)</span>: <span class="arithmatex">\(\mathbf r=r\langle\cos\theta,\sin\theta,0\rangle\)</span> and <span class="arithmatex">\(\mathbf v=r'\langle\cos\theta,\sin\theta,0\rangle+r\theta'\langle-\sin\theta,\cos\theta,0\rangle\)</span>, so a direct computation gives <span class="arithmatex">\(\mathbf r\times\mathbf v=r^{2}\theta'\,\mathbf k\)</span>, i.e. <span class="arithmatex">\(h=r^{2}\theta'\)</span> is constant. The area swept out by the radius vector from angle <span class="arithmatex">\(\theta_0\)</span> to <span class="arithmatex">\(\theta\)</span> is <span class="arithmatex">\(A=\tfrac12\int_{\theta_0}^{\theta}r^{2}\,d\theta\)</span> (area in polar coordinates, <a href="../../Parametric%20and%20Polar/Areas%20and%20Lengths%20in%20Polar%20Coordinates/">§10.4</a>), so by the Fundamental Theorem and the Chain Rule</p>
+<div class="arithmatex">\[\frac{dA}{dt}=\frac12 r^{2}\frac{d\theta}{dt}=\frac{h}{2}=\text{constant}.\]</div>
+<p>Equal areas are swept out in equal times. <span class="arithmatex">\(\blacksquare\)</span></p>
+<ul>
+<li>中文：靠近太阳时 <span class="arithmatex">\(r\)</span> 小，<span class="arithmatex">\(\theta'\)</span> 就必须大，行星走得快；远离时走得慢。这正是角动量守恒的几何表述。</li>
+</ul>
+<h4 id="keplers-third-law">Kepler's Third Law<a class="headerlink" href="#keplers-third-law" title="本节链接">&para;</a></h4>
+<div class="arithmatex">\[T^{2}=\frac{4\pi^{2}}{GM}\,a^{3},\qquad a=\text{semi-major axis 半长轴}.\]</div>
+<p>证明略，Stewart 在 §13.4 之后的 Applied Project 中给出引导（思路：一个周期内扫过整个椭圆面积 <span class="arithmatex">\(\pi ab\)</span>，由第二定律得 <span class="arithmatex">\(T=2\pi ab/h\)</span>，再用 <span class="arithmatex">\(b^{2}=a^{2}(1-e^{2})\)</span> 与 <span class="arithmatex">\(ed=h^{2}/(GM)\)</span> 消去 <span class="arithmatex">\(b,h\)</span>）。它把"看得见"的周期与"看不见"的中心质量 <span class="arithmatex">\(M\)</span> 联系起来，是测量太阳、地球、系外恒星质量的基本工具。</p>
+<h2 id="faq">常见易错点 / FAQ<a class="headerlink" href="#faq" title="本节链接">&para;</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">⚠️ 易错点</p>
+<ul>
+<li><strong>弧长要求曲线只被走一次</strong>：参数区间让曲线重复经过会把长度算重（同 <a href="../../Parametric%20and%20Polar/Calculus%20with%20Parametric%20Curves/">§10.2</a> 的坑）。</li>
+<li><strong>曲率对弧长求导，不是对 <span class="arithmatex">\(t\)</span></strong>：直接写 <span class="arithmatex">\(|d\mathbf T/dt|\)</span> 是错的，会依赖参数化。</li>
+<li><strong><span class="arithmatex">\(\kappa=\dfrac{|\mathbf r'\times\mathbf r''|}{|\mathbf r'|^{3}}\)</span> 的分母是三次方</strong>，不是平方。</li>
+<li><strong><span class="arithmatex">\(\mathbf N\)</span> 由 <span class="arithmatex">\(\mathbf T'\)</span> 单位化得到，不是由 <span class="arithmatex">\(\mathbf r''\)</span></strong>：<span class="arithmatex">\(\mathbf r''\)</span> 一般<strong>不</strong>垂直于 <span class="arithmatex">\(\mathbf T\)</span>。</li>
+<li><strong><span class="arithmatex">\(\mathbf B=\mathbf T\times\mathbf N\)</span> 顺序不能反</strong>（反了差一个负号）。</li>
+<li><strong>法平面 vs 密切平面</strong>：法平面的法向量是 <span class="arithmatex">\(\mathbf T\)</span>，密切平面的法向量是 <span class="arithmatex">\(\mathbf B\)</span>——<strong><em>别记反</em></strong>。</li>
+<li><strong>速度、加速度依赖参数化</strong>，弧长、曲率不依赖。</li>
+<li><strong>挠率定义里的负号是约定</strong>：<span class="arithmatex">\(d\mathbf B/ds=-\tau\mathbf N\)</span>，<span class="arithmatex">\(\tau=-(d\mathbf B/ds)\cdot\mathbf N\)</span>；漏掉负号会把螺旋线的挠率算成 <span class="arithmatex">\(-\tfrac12\)</span>。用定理 15 的公式则不会碰到这个符号。</li>
+</ul>
+</div>
+<div class="admonition question">
+<p class="admonition-title">❓ 常见问题</p>
+<ul>
+<li><em>为什么曲率定义里要用弧长参数？</em> 因为要让曲率成为曲线<strong>自身</strong>的性质。若对 <span class="arithmatex">\(t\)</span> 求导，同一条曲线走快走慢会得到不同的值，那就不是几何量了。</li>
+<li><em>什么时候用哪个曲率公式？</em> 已知 <span class="arithmatex">\(\mathbf r(t)\)</span> 且易求 <span class="arithmatex">\(\mathbf r',\mathbf r''\)</span> → 用<strong>叉积公式</strong>（最常用）；已有 <span class="arithmatex">\(\mathbf T(t)\)</span> → 用 <span class="arithmatex">\(\kappa=|\mathbf T'|/|\mathbf r'|\)</span>；曲线是 <span class="arithmatex">\(y=f(x)\)</span> → 用<strong>推论公式</strong>。</li>
+<li><em><span class="arithmatex">\(\kappa=0\)</span> 时 <span class="arithmatex">\(\mathbf N\)</span> 怎么办？</em> <span class="arithmatex">\(\mathbf T'=\mathbf 0\)</span> 时 <span class="arithmatex">\(\mathbf N\)</span> <strong>无定义</strong>（如直线）。TNB 标架只在 <span class="arithmatex">\(\kappa\neq0\)</span> 处有定义。</li>
+<li><em>为什么加速度里没有 <span class="arithmatex">\(\mathbf B\)</span> 分量？</em> 由推导可见 <span class="arithmatex">\(\mathbf a=v'\mathbf T+\kappa v^2\mathbf N\)</span> 只含两项——加速度<strong>恒在密切平面内</strong>，这是一个很强的几何事实。</li>
+<li><em>曲率半径是什么？</em> <span class="arithmatex">\(\rho=1/\kappa\)</span>，即<strong>密切圆</strong>的半径。<span class="arithmatex">\(\kappa\)</span> 越大圆越小，弯得越急。</li>
+<li><em><span class="arithmatex">\(\tau\equiv0\)</span> 意味着什么？</em> <span class="arithmatex">\(d\mathbf B/ds=\mathbf 0\)</span>，即 <span class="arithmatex">\(\mathbf B\)</span> 是常向量，曲线始终落在同一张密切平面内，因此是<strong>平面曲线</strong>；反过来平面曲线的 <span class="arithmatex">\(\tau\equiv0\)</span>。圆是"只弯不扭"的典型。</li>
+<li><em>开普勒定律为什么放在这一章？</em> 因为它的推导只需要本章的工具：<span class="arithmatex">\(\mathbf h=\mathbf r\times\mathbf v\)</span> 守恒（叉积求导法则）给出平面轨道，<span class="arithmatex">\(\mathbf v\times\mathbf h=GM\mathbf u+\mathbf c\)</span>（常长度定理与三重叉积恒等式，积分一次）给出极坐标下的圆锥曲线方程，见 §4.4。</li>
+</ul>
+</div>
+<h2 id="recommended-exercises">推荐练习 (Recommended Exercises)<a class="headerlink" href="#recommended-exercises" title="本节链接">&para;</a></h2>
+<div class="admonition info">
+<p class="admonition-title">✏️ Stewart <em>Calculus</em> 9e — §13.3 / §13.4</p>
+<p><strong>基础 (Fundamentals)</strong> — 弧长、曲率、速度加速度</p>
+<ul>
+<li>§13.3 <strong>3–8</strong>（求曲线长度，最基本题型）</li>
+<li>§13.3 <strong>25–27</strong>（用叉积公式 Theorem 10 求曲率）、<strong>31–33</strong>（用推论公式求 <span class="arithmatex">\(y=f(x)\)</span> 的曲率）</li>
+<li>§13.4 <strong>3–8</strong>（平面运动的速度、加速度、速率）、<strong>9–14</strong>（空间运动同上）</li>
+</ul>
+<p><strong>综合 (Consolidation)</strong> — 标架、平面、反求运动</p>
+<ul>
+<li>§13.3 <strong>15–16</strong>（求从给定点起算的<strong>弧长函数</strong>）、<strong>17–18</strong>（<strong>以弧长重新参数化</strong>）</li>
+<li>§13.3 <strong>51–52</strong>（求给定点处的 <span class="arithmatex">\(\mathbf T,\mathbf N,\mathbf B\)</span>，<strong><em>本节核心题型</em></strong>）</li>
+<li>§13.3 <strong>53–54</strong>（求<strong>法平面与密切平面</strong>的方程）</li>
+<li>§13.3 <strong>34–35</strong>（曲率最大值出现在何处）</li>
+<li>§13.4 <strong>15–16</strong>（已知加速度与初始条件，反求速度与位置）</li>
+<li>§13.4 <strong>37–40</strong>、<strong>41–42</strong>（求加速度的<strong>切向与法向分量</strong>，高频考点）</li>
+</ul>
+<p><strong>挑战 (Challenge)</strong></p>
+<ul>
+<li>§13.3 <strong>46–49</strong>（平面参数曲线的曲率公式，需自行推导）</li>
+<li>§13.3 <strong>57</strong>、<strong>59</strong>（曲率与密切平面的综合应用）</li>
+<li>§13.3 <strong>66–70</strong>（<strong>挠率 torsion</strong> <span class="arithmatex">\(\tau\)</span>，TNB 标架的第三个不变量）</li>
+<li>§13.3 <strong>71–72</strong>（<strong>Frenet–Serret 公式</strong>——把 <span class="arithmatex">\(\mathbf T',\mathbf N',\mathbf B'\)</span> 用 <span class="arithmatex">\(\kappa,\tau\)</span> 统一表达，微分几何的入口）</li>
+</ul>
+</div>
+<h2 id="extensions">拓展 Extensions<a class="headerlink" href="#extensions" title="本节链接">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">🚀 更深一层：Frenet–Serret 与挠率</p>
+<p>曲率 <span class="arithmatex">\(\kappa\)</span> 刻画曲线在密切平面内<strong>弯</strong>的程度；<strong>挠率 (torsion)</strong> <span class="arithmatex">\(\tau\)</span> 刻画曲线<strong>离开</strong>密切平面（即"扭"出平面）的程度。二者（<span class="arithmatex">\(\tau\)</span> 的定义、公式 14 与定理 15 见 §3.1）由 <strong>Frenet–Serret 公式</strong>统一：</p>
+<div class="arithmatex">\[\frac{d\mathbf T}{ds}=\kappa\mathbf N,\qquad \frac{d\mathbf N}{ds}=-\kappa\mathbf T+\tau\mathbf B,\qquad \frac{d\mathbf B}{ds}=-\tau\mathbf N\]</div>
+<ul>
+<li><strong>曲线论基本定理</strong>：给定 <span class="arithmatex">\(\kappa(s)&gt;0\)</span> 与 <span class="arithmatex">\(\tau(s)\)</span>，空间曲线在<strong>刚体运动意义下唯一确定</strong>——即 <span class="arithmatex">\((\kappa,\tau)\)</span> 是曲线的<strong>完全不变量</strong>。</li>
+<li><span class="arithmatex">\(\tau\equiv0\iff\)</span> 曲线是<strong>平面曲线</strong>。这是判定平面性的干净判据。</li>
+</ul>
+</div>
+<p><strong>关联</strong>：<a href="../Vector%20Functions%20and%20Their%20Calculus/">Vector Functions and Their Calculus</a>（§13.1–13.2，<span class="arithmatex">\(\mathbf T\)</span> 与常长度定理的来源）· <a href="../Lines%2C%20Planes%2C%20and%20Quadric%20Surfaces/">Lines, Planes, and Quadric Surfaces</a>（§12.5，写法平面/密切平面方程）· 平面曲线弧长见 <a href="../../Parametric%20and%20Polar/Calculus%20with%20Parametric%20Curves/">§10.2</a> 与 <a href="../../Integrals/Arc%20Length/">§8.1</a>。</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../Vector%20Functions%20and%20Their%20Calculus/" class="md-footer__link md-footer__link--prev" aria-label="上一页: Vector Functions and Their Calculus">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                Vector Functions and Their Calculus
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../Partial%20Derivatives/Functions%20of%20Several%20Variables%2C%20Limits%20and%20Continuity/" class="md-footer__link md-footer__link--next" aria-label="下一页: Functions of Several Variables, Limits and Continuity">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                Functions of Several Variables, Limits and Continuity
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2025-2026 Yessi
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/Yessi-zzz" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://space.bilibili.com/290156913" target="_blank" rel="noopener" title="space.bilibili.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M488.6 104.1c16.7 18.1 24.4 39.7 23.3 65.7v202.4c-.4 26.4-9.2 48.1-26.5 65.1-17.2 17-39.1 25.9-65.5 26.7H92c-26.4-.8-48.2-9.8-65.3-27.2S.7 396.5 0 368.2V169.8c.8-26 9.7-47.6 26.7-65.7C43.8 87.8 65.5 78.8 92 78h29.4L96 52.2c-5.7-5.7-8.6-13-8.6-21.8S90.3 14.3 96 8.6 109 0 117.9 0s16.1 2.9 21.9 8.6L213.1 78h88l74.5-69.4C381.7 2.9 389.2 0 398 0s16.1 2.9 21.9 8.6c5.7 5.7 8.6 13 8.6 21.8s-2.9 16.1-8.6 21.8L394.6 78h29.3c26.4.8 48 9.8 64.7 26.1m-38.8 69.7c-.4-9.6-3.7-17.4-10.7-23.5-5.2-6.1-14-9.4-22.7-9.8H96c-9.6.4-17.4 3.7-23.6 9.8-6.1 6.1-9.4 13.9-9.8 23.5v194.4c0 9.2 3.3 17 9.8 23.5s14.4 9.8 23.6 9.8h320.4c9.2 0 17-3.3 23.3-9.8s9.7-14.3 10.1-23.5zm-264.3 42.7c6.3 6.3 9.7 14.1 10.1 23.2V273c-.4 9.2-3.7 16.9-9.8 23.2-6.2 6.3-14 9.5-23.6 9.5s-17.5-3.2-23.6-9.5-9.4-14-9.8-23.2v-33.3c.4-9.1 3.8-16.9 10.1-23.2s13.2-9.6 23.3-10c9.2.4 17 3.7 23.3 10m191.5 0c6.3 6.3 9.7 14.1 10.1 23.2V273c-.4 9.2-3.7 16.9-9.8 23.2s-14 9.5-23.6 9.5-17.4-3.2-23.6-9.5c-7-6.3-9.4-14-9.7-23.2v-33.3c.3-9.1 3.7-16.9 10-23.2s14.1-9.6 23.3-10c9.2.4 17 3.7 23.3 10"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.path", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "navigation.indexes", "navigation.footer", "content.code.copy", "content.code.annotate"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

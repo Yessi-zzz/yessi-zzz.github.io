@@ -1,0 +1,556 @@
+/* =====================================================================
+   Yessi 的个人网站：自定义样式
+   思路：纸色背景，墨色文字，橙色只用来强调（取自 logo 的橙）。
+   标题用思源宋体，正文用思源黑体（正文和代码字体在 mkdocs.yml 的 theme.font 里加载）。
+   ===================================================================== */
+
+/* @import 必须放在文件最顶部 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap');
+
+:root {
+  --yx-serif: "Noto Serif SC", "Songti SC", "Source Han Serif SC", Georgia, serif;
+  --yx-radius: 14px;
+  --yx-radius-sm: 10px;
+  --yx-brand: #ffa94d; /* logo 的橙色 */
+}
+
+/* ---------- 浅色模式 ---------- */
+body[data-md-color-scheme="default"][data-md-color-primary] {
+  --yx-paper: #fbfaf7;
+  --yx-surface: #ffffff;
+  --yx-surface-2: #f3f0e8;
+  --yx-border: #e7e2d8;
+  --yx-ink: #1c1917;
+  --yx-accent: #c2410c;
+  --yx-accent-soft: rgba(194, 65, 12, 0.1);
+  --yx-on-accent: #ffffff;
+  --yx-shadow: 0 12px 30px -16px rgba(28, 25, 23, 0.3);
+
+  --md-default-bg-color: var(--yx-paper);
+  --md-default-fg-color: rgba(28, 25, 23, 0.92);
+  --md-default-fg-color--light: rgba(28, 25, 23, 0.64);
+  --md-default-fg-color--lighter: rgba(28, 25, 23, 0.36);
+  --md-default-fg-color--lightest: rgba(28, 25, 23, 0.09);
+
+  --md-primary-fg-color: var(--yx-paper);
+  --md-primary-fg-color--light: var(--yx-paper);
+  --md-primary-fg-color--dark: var(--yx-surface-2);
+  --md-primary-bg-color: rgba(28, 25, 23, 0.92);
+  --md-primary-bg-color--light: rgba(28, 25, 23, 0.56);
+
+  --md-accent-fg-color: var(--yx-accent);
+  --md-accent-fg-color--transparent: var(--yx-accent-soft);
+  --md-accent-bg-color: var(--yx-on-accent);
+  --md-typeset-a-color: var(--yx-accent);
+
+  --md-code-bg-color: var(--yx-surface-2);
+
+  --md-footer-fg-color: rgba(28, 25, 23, 0.92);
+  --md-footer-fg-color--light: rgba(28, 25, 23, 0.64);
+  --md-footer-fg-color--lighter: rgba(28, 25, 23, 0.42);
+  --md-footer-bg-color: var(--yx-surface-2);
+  --md-footer-bg-color--dark: transparent;
+}
+
+/* ---------- 深色模式：柔和的深蓝灰，不用纯黑 ---------- */
+body[data-md-color-scheme="slate"][data-md-color-primary] {
+  --md-hue: 222;
+
+  --yx-paper: hsl(222, 15%, 14%);
+  --yx-surface: hsl(222, 15%, 17%);
+  --yx-surface-2: hsl(222, 15%, 19%);
+  --yx-border: hsl(222, 13%, 26%);
+  --yx-ink: #f2efe9;
+  --yx-accent: #ffa94d;
+  --yx-accent-soft: rgba(255, 169, 77, 0.14);
+  --yx-on-accent: #1c1917;
+  --yx-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.7);
+
+  --md-default-bg-color: var(--yx-paper);
+  --md-default-bg-color--light: hsl(222, 15%, 18%);
+  --md-default-bg-color--lighter: hsl(222, 14%, 22%);
+  --md-default-bg-color--lightest: hsl(222, 14%, 26%);
+
+  --md-primary-fg-color: var(--yx-paper);
+  --md-primary-fg-color--light: var(--yx-paper);
+  --md-primary-fg-color--dark: hsl(222, 15%, 11%);
+  --md-primary-bg-color: rgba(242, 239, 233, 0.92);
+  --md-primary-bg-color--light: rgba(242, 239, 233, 0.6);
+
+  --md-accent-fg-color: var(--yx-accent);
+  --md-accent-fg-color--transparent: var(--yx-accent-soft);
+  --md-accent-bg-color: var(--yx-on-accent);
+  --md-typeset-a-color: var(--yx-accent);
+
+  --md-code-bg-color: hsl(222, 16%, 11%);
+
+  --md-footer-fg-color: rgba(242, 239, 233, 0.92);
+  --md-footer-fg-color--light: rgba(242, 239, 233, 0.64);
+  --md-footer-fg-color--lighter: rgba(242, 239, 233, 0.42);
+  --md-footer-bg-color: hsl(222, 15%, 11%);
+  --md-footer-bg-color--dark: transparent;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--yx-brand) 45%, transparent);
+}
+
+/* ---------- 页头和标签栏 ---------- */
+body[data-md-color-scheme] .md-header {
+  background-color: color-mix(in srgb, var(--yx-paper) 84%, transparent);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  backdrop-filter: saturate(160%) blur(14px);
+  box-shadow: none;
+}
+
+body[data-md-color-scheme] .md-header--shadow {
+  box-shadow: 0 1px 0 var(--yx-border);
+}
+
+.md-header__title {
+  font-family: var(--yx-serif);
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+
+.md-header__button.md-logo img {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+}
+
+/* 搜索框：圆角，细边 */
+@media screen and (min-width: 60em) {
+  body[data-md-color-scheme] .md-search__form {
+    background-color: var(--yx-surface-2);
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--yx-border);
+  }
+
+  body[data-md-color-scheme] .md-search__form:hover {
+    background-color: var(--yx-surface-2);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--yx-accent) 45%, var(--yx-border));
+  }
+}
+
+body[data-md-color-scheme] .md-tabs {
+  background-color: transparent;
+  border-bottom: 1px solid var(--yx-border);
+}
+
+.md-tabs__link {
+  font-size: 0.74rem;
+  opacity: 0.62;
+}
+
+.md-tabs__link:hover {
+  opacity: 1;
+}
+
+.md-tabs__item--active {
+  box-shadow: inset 0 -2px 0 var(--yx-accent);
+}
+
+.md-tabs__item--active .md-tabs__link {
+  font-weight: 700;
+  opacity: 1;
+}
+
+/* ---------- 版心和正文排版 ---------- */
+.md-grid {
+  max-width: 68rem;
+}
+
+.md-typeset {
+  line-height: 1.85;
+}
+
+.md-typeset h1,
+.md-typeset h2 {
+  font-family: var(--yx-serif);
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset h1 {
+  font-size: 2.1em;
+  line-height: 1.3;
+  margin: 0 0 1em;
+}
+
+.md-typeset h2 {
+  font-size: 1.5em;
+  line-height: 1.4;
+  margin: 2.2em 0 0.8em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--yx-border);
+}
+
+.md-typeset h3 {
+  font-size: 1.2em;
+  font-weight: 600;
+  margin-top: 1.8em;
+}
+
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6 {
+  font-weight: 600;
+}
+
+/* 物理笔记的标题整体降了一级，五级标题也会用到：不要主题默认的小号大写灰字 */
+.md-typeset h5 {
+  color: var(--md-default-fg-color);
+  font-size: 0.95em;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* 正文里的链接：细下划线，悬停时加深 */
+.md-content__inner a:not(.md-button):not(.headerlink):not(.md-tag):not(.md-content__button) {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 32%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color 0.15s;
+}
+
+.md-content__inner a:not(.md-button):not(.headerlink):not(.md-tag):not(.md-content__button):hover {
+  text-decoration-color: currentColor;
+}
+
+.md-typeset img:not(.twemoji):not(.emojione) {
+  border-radius: var(--yx-radius-sm);
+}
+
+/* 论文里的图表：原图底色是透明的，垫一块白底，深色模式下坐标轴和文字才看得清。
+   用法：![说明](路径){ .yx-plot } */
+.md-typeset img.yx-plot:not(.twemoji):not(.emojione) {
+  background: #fff;
+  border: 1px solid var(--yx-border);
+  box-sizing: border-box;
+  padding: 0.6rem;
+}
+
+.md-typeset figure {
+  margin: 1.6em auto;
+  max-width: 100%;
+}
+
+.md-typeset figure figcaption {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.72rem;
+  font-style: normal;
+  line-height: 1.7;
+  margin: 0.7em auto 0;
+  max-width: 42rem;
+  text-align: center;
+}
+
+.md-typeset hr {
+  border-bottom: 1px solid var(--yx-border);
+}
+
+.md-typeset blockquote {
+  border-left: 3px solid var(--yx-brand);
+  color: var(--md-default-fg-color--light);
+}
+
+/* 表格 */
+.md-typeset table:not([class]) {
+  border: 1px solid var(--yx-border);
+  border-radius: var(--yx-radius-sm);
+  box-shadow: none;
+  font-size: 0.74rem;
+  overflow: hidden;
+}
+
+.md-typeset table:not([class]) th {
+  background: var(--yx-surface-2);
+  font-weight: 600;
+}
+
+.md-typeset table:not([class]) td {
+  border-top: 1px solid var(--yx-border);
+}
+
+/* 代码 */
+.md-typeset code {
+  border-radius: 6px;
+}
+
+.md-typeset pre > code {
+  border: 1px solid var(--yx-border);
+  border-radius: var(--yx-radius-sm);
+}
+
+/* 提示框 */
+.md-typeset .admonition,
+.md-typeset details {
+  border-radius: var(--yx-radius-sm);
+  box-shadow: none;
+  font-size: 0.76rem;
+  overflow: hidden;
+}
+
+/* 标签 */
+.md-typeset .md-tag {
+  background: var(--yx-surface-2);
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+/* ---------- 侧栏 ---------- */
+.md-nav {
+  line-height: 1.5;
+}
+
+.md-nav__item--section > .md-nav__link {
+  color: var(--md-default-fg-color);
+  font-weight: 700;
+}
+
+.md-nav__link--active,
+.md-nav__item .md-nav__link--active {
+  color: var(--yx-accent);
+  font-weight: 600;
+}
+
+/* ---------- 按钮 ---------- */
+.md-typeset .md-button {
+  border-radius: 999px;
+  border-width: 1.5px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.5em 1.5em;
+}
+
+.md-typeset .md-button--primary {
+  box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--yx-accent) 70%, transparent);
+  color: var(--yx-on-accent);
+}
+
+.md-typeset .md-button--primary:hover,
+.md-typeset .md-button--primary:focus {
+  filter: brightness(0.93);
+}
+
+/* ---------- 卡片 ---------- */
+.md-typeset .grid {
+  grid-gap: 0.9rem;
+}
+
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid > .card {
+  background: var(--yx-surface);
+  border: 1px solid var(--yx-border);
+  border-radius: var(--yx-radius);
+  padding: 1.1rem 1.2rem 1rem;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.md-typeset .grid.cards > ul > li:hover,
+.md-typeset .grid.cards > ul > li:focus-within,
+.md-typeset .grid > .card:hover {
+  border-color: color-mix(in srgb, var(--yx-accent) 45%, var(--yx-border));
+  box-shadow: var(--yx-shadow);
+  transform: translateY(-2px);
+}
+
+.md-typeset .grid.cards > ul > li > hr {
+  border-bottom-color: var(--yx-border);
+  margin: 0.7em 0;
+}
+
+.md-typeset .grid.cards > ul > li > p:first-child strong {
+  font-family: var(--yx-serif);
+  font-size: 1.1em;
+}
+
+.md-typeset .grid.cards .twemoji {
+  color: var(--yx-accent);
+}
+
+.md-typeset .grid.cards > ul > li ul,
+.md-typeset .grid.cards > ul > li ol {
+  margin: 0;
+}
+
+.md-typeset .grid.cards > ul > li ol {
+  list-style-type: decimal;
+}
+
+/* 卡片里的链接不加下划线，靠颜色区分，悬停时再出现 */
+.md-content__inner .grid.cards a:not(.md-button):not(.headerlink):not(.md-tag):not(.md-content__button) {
+  text-decoration-color: transparent;
+}
+
+.md-content__inner .grid.cards a:not(.md-button):not(.headerlink):not(.md-tag):not(.md-content__button):hover {
+  text-decoration-color: currentColor;
+}
+
+.md-typeset .grid.cards > ul > li ul li {
+  margin-bottom: 0.15em;
+}
+
+/* 固定列数的卡片栅格：yx-2、yx-3、yx-4 */
+@media screen and (min-width: 60em) {
+  .md-typeset .grid.yx-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .md-typeset .grid.yx-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .md-typeset .grid.yx-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media screen and (min-width: 40em) and (max-width: 59.99em) {
+  .md-typeset .grid.yx-2,
+  .md-typeset .grid.yx-3,
+  .md-typeset .grid.yx-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- 首页 ---------- */
+/* 首页背景：淡淡的点阵纸，加一点橙色的光 */
+.md-main:has(.yx-hero) {
+  position: relative;
+}
+
+.md-main:has(.yx-hero)::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 30rem;
+  background-image:
+    radial-gradient(38rem 18rem at 82% -6%, color-mix(in srgb, var(--yx-brand) 26%, transparent), transparent 70%),
+    radial-gradient(circle at 1px 1px, var(--md-default-fg-color--lightest) 1.2px, transparent 0);
+  background-size: auto, 22px 22px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent);
+  mask-image: linear-gradient(to bottom, #000 25%, transparent);
+  pointer-events: none;
+}
+
+/* 窄屏上把光缩成右上角的一小团，不然会糊成一条色带 */
+@media screen and (max-width: 59.99em) {
+  .md-main:has(.yx-hero)::before {
+    background-image:
+      radial-gradient(16rem 11rem at 100% 0%, color-mix(in srgb, var(--yx-brand) 22%, transparent), transparent 72%),
+      radial-gradient(circle at 1px 1px, var(--md-default-fg-color--lightest) 1.2px, transparent 0);
+    height: 22rem;
+  }
+}
+
+.md-main:has(.yx-hero) .md-main__inner {
+  position: relative;
+}
+
+.yx-hero {
+  align-items: center;
+  display: flex;
+  gap: 2rem;
+  justify-content: space-between;
+  padding: 3.4rem 0 1.4rem;
+}
+
+.yx-hero__text {
+  max-width: 36rem;
+}
+
+/* 右侧的 logo，像一张贴纸 */
+.yx-hero__art {
+  flex: none;
+  margin-right: 6%;
+}
+
+.yx-hero__art p {
+  margin: 0;
+}
+
+.md-typeset .yx-hero .yx-hero__art img {
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 0.5rem color-mix(in srgb, var(--yx-brand) 16%, transparent),
+    0 24px 40px -18px color-mix(in srgb, var(--yx-brand) 80%, transparent);
+  display: block;
+  height: 10.5rem;
+  transform: rotate(-8deg);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  width: 10.5rem;
+}
+
+.md-typeset .yx-hero .yx-hero__art img:hover {
+  transform: rotate(4deg) scale(1.04);
+}
+
+@media screen and (max-width: 59.99em) {
+  .yx-hero {
+    padding-top: 1.6rem;
+  }
+
+  .yx-hero__art {
+    display: none;
+  }
+}
+
+.md-typeset .yx-eyebrow {
+  align-items: center;
+  color: var(--yx-accent);
+  display: flex;
+  font-size: 0.7rem;
+  font-weight: 600;
+  gap: 0.6em;
+  letter-spacing: 0.12em;
+  margin: 0 0 1.1rem;
+}
+
+.md-typeset .yx-eyebrow::before {
+  background: var(--yx-brand);
+  border-radius: 2px;
+  content: "";
+  height: 2px;
+  width: 1.8em;
+}
+
+.md-typeset .yx-hero h1 {
+  font-size: clamp(2.1rem, 5.4vw, 3.3rem);
+  font-weight: 900;
+  line-height: 1.2;
+  margin: 0 0 1.1rem;
+}
+
+/* 名字下面的一道橙色「荧光笔」 */
+.yx-mark {
+  background: linear-gradient(transparent 64%, color-mix(in srgb, var(--yx-brand) 60%, transparent) 64%, color-mix(in srgb, var(--yx-brand) 60%, transparent) 92%, transparent 92%);
+  padding: 0 0.08em;
+}
+
+.md-typeset .yx-lead {
+  color: var(--md-default-fg-color--light);
+  font-size: 1rem;
+  line-height: 1.9;
+  margin: 0 0 1.7rem;
+}
+
+.yx-hero .headerlink {
+  display: none;
+}
+
+.yx-hero .md-button {
+  margin-right: 0.5rem;
+}
+
+/* ---------- 页脚 ---------- */
+.md-footer {
+  border-top: 1px solid var(--yx-border);
+}
+
+.md-footer-meta {
+  border-top: 1px solid var(--yx-border);
+}
