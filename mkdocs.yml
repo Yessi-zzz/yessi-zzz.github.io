@@ -10,8 +10,8 @@ extra_css:
 theme:
   name: material
   language: zh # 界面文字（搜索、目录、上一页下一页）用中文
-  logo: images/YeIcon.png
-  favicon: images/YeIcon.png
+  logo: images/ye-icon.png
+  favicon: images/ye-icon.png
   font:
     text: Noto Sans SC # 正文：思源黑体
     code: JetBrains Mono

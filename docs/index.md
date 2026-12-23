@@ -22,7 +22,7 @@ hide:
 </div>
 
 <div class="yx-hero__art" markdown>
-![Ye](images/YeIcon.png)
+![Ye](images/ye-icon.png)
 </div>
 
 </div>
