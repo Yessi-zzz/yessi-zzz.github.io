@@ -42,20 +42,25 @@ mkdocs-site/
 ├── requirements.txt    # Python 依赖
 ├── docs/
 │   ├── index.md        # 首页
-│   ├── Yessi/          # "我" 导航栏下的个人介绍页
-│   │   ├── index.md
-│   │   ├── Desktop/    # 数码设备、穿搭等分类页
-│   │   └── recipe.md
-│   ├── notes/          # 笔记板块
-│   │   └── codes/      # 算法代码
-│   ├── DP/             # 动态规划笔记
+│   ├── Math/           # 数学笔记（index.md 是数学目录页）
+│   │   ├── Calculus/   # 微积分，按主题分子文件夹
+│   │   ├── Linear Algebra/
+│   │   └── Probability and Stochastic Processes/
+│   ├── Physics/        # 物理笔记（index.md 是物理目录页），每篇先英文后中文
+│   ├── DP/             # 动态规划笔记，yahtzee/ 是快艇骰子研究
+│   ├── notes/
+│   │   ├── codes/      # 算法代码
+│   │   └── tools/      # 工具用法
+│   ├── Yessi/          # "装备" 导航栏的内容
+│   │   ├── index.md    # 装备目录页（卡片）
+│   │   └── Desktop/    # 数码设备、穿搭等分类页
 │   ├── images/         # 图片资源（按主题分子目录，如 images/DP/）
-│   ├── blog/           # 博客（含 RSS）
+│   ├── blog/           # 博客（含 RSS），目前是空的
 │   ├── stylesheets/
 │   │   └── extra.css   # 自定义样式
 │   ├── javascripts/
 │   │   └── mathjax.js  # MathJax 配置
-│   └── LXGWBright/     # 霞鹜文楷字体文件
+│   └── LXGWBright/     # 霞鹜文楷字体文件（目前没有被引用）
 └── .venv/              # Python 虚拟环境（不提交）
 ```
 
@@ -68,11 +73,24 @@ mkdocs-site/
   - 例（笔记在 `docs/DP/` 下）：`![Fibonacci Tree](../images/DP/fibonacci-tree.png)`
 - 从 Obsidian 迁移图片时**复制**（不移动），保留 Obsidian 原件。
 
-## 主题配置
+## 主题配置（2026-12 改版）
 
-- **主题**：Material，深色模式（slate）
-- **主色**：orange，强调色：pink
-- **字体**：霞鹜文楷（LXGWBright）
+- **读者**：互联网上的陌生人。首页要让第一次来的人一眼看懂这里有什么。
+- **主题**：Material，界面语言中文（`theme.language: zh`），浅色和深色可切换，默认跟随系统。
+- **配色**：纸色背景、墨色文字，橙色只用来强调（取自 logo `docs/images/YeIcon.png` 的橙）。`mkdocs.yml` 里 palette 写的是 `primary: white / black`，真正的颜色全部在 `docs/stylesheets/extra.css` 顶部的 `--yx-*` 变量里，改颜色改那里。
+- **字体**：标题思源宋体（Noto Serif SC），正文思源黑体（Noto Sans SC），代码 JetBrains Mono，都从 Google Fonts 加载。`docs/LXGWBright/` 里的霞鹜文楷文件没有被任何样式引用。
+- **导航**：首页 / 数学 / 物理 / 算法和工具 / 装备。`navigation.expand` 关掉了，侧栏只展开当前所在的那一组。
+- **首页和目录页**：`docs/index.md`、`docs/Math/index.md`、`docs/Physics/index.md`、`docs/Yessi/index.md` 用 Material 的 grid cards 写成卡片。固定列数用 `yx-2`、`yx-3`、`yx-4` 这几个 class。
+- **公式**：`docs/javascripts/mathjax.js` 里让 MathJax 也处理 `md-ellipsis`，这样标题里带公式时，右侧目录也能正常显示。
+- **搜索**：界面是中文，但搜索分词固定用英文（`lang: en`，`pipeline: [stopWordFilter]`）。不要删掉 pipeline 这一项：中文主题默认会打开英文词干提取，整词（比如 probability）反而搜不到。
+
+## 笔记从哪里来（2026-12 起）
+
+- 数学、物理、动态规划、代码、工具这些笔记的原件在 Obsidian 的 yessi vault 里，网站上的是转换后的副本。**要改内容就改 Obsidian 里的原件，然后重新转换**，不要直接改 `docs/` 里的这些文件，否则下次转换会被覆盖。首页、目录页、装备页是直接在这里写的，可以直接改。
+- 转换脚本不在这个仓库里（它带本机路径），放在仓库外面的管家文件夹。它做的事：callout 转成提示框，`[[双链]]` 转成相对链接，`![[图片]]` 转成标准图片语法，行内的 `$$...$$` 拆成独立公式块，列表缩进统一成 4 个空格，Obsidian 的单个换行补成 `<br>`，并生成两个目录页和 nav 片段。
+- 只发布学科笔记。个人计划、训练记录、研究项目材料不发布；社会学笔记没有发布（教材摘要太细，有版权顾虑）。
+- 发布前要去掉只对本人有用或能认出学校的信息：课程代码、周次、考试板块、实验名、待办框。脚本会自动处理物理笔记里的这些内容，并在发现残留时报警。
+- 网站的 Markdown 解析器（Python-Markdown）比 Obsidian 严格，手写页面时注意：`$$...$$` 必须独占一段（前后空行）；列表前面要有空行；嵌套列表缩进 4 个空格。
 
 ## 已启用插件
 

@@ -1,24 +1,23 @@
 ---
 date: 2025-11-04
-categories: 
-  - codes
 tags:
   - DP
-  - codes
+  - cods
   - problems
 ---
+
 > **Recurrence relation:**
-> 
+>
 > - **Base case:** F(n) = n, when n = 0 or n = 1
 > - **Recursive case:** F(n) = F(n-1) + F(n-2) for n>1
 
 ```python
 def nth_fibonacci(n):
-  
+
     # Base case: if n is 0 or 1, return n
     if n <= 1:
         return n
-      
+
     # Recursive case: sum of the two preceding Fibonacci numbers
     return nth_fibonacci(n - 1) + nth_fibonacci(n - 2)
 
@@ -26,12 +25,14 @@ n = 5
 result = nth_fibonacci(n)
 print(result)
 ```
-output:
-`5`
-**Time Complexity:** O(2n)  
+
+output:<br>
+`5`<br>
+**Time Complexity:** O(2n)  <br>
 **Auxiliary Space:** O(n), due to recursion stack
 
 ### Memoization Approach
+
 ```python
 # Function to calculate the nth Fibonacci number using memoization
 def nth_fibonacci_util(n, memo):
@@ -50,7 +51,6 @@ def nth_fibonacci_util(n, memo):
 
     return memo[n]
 
-
 # Wrapper function that handles both initialization
 # and Fibonacci calculation
 def nth_fibonacci(n):
@@ -61,21 +61,22 @@ def nth_fibonacci(n):
     # Call the utility function
     return nth_fibonacci_util(n, memo)
 
-
 if __name__ == "__main__":
     n = 5
     result = nth_fibonacci(n)
     print(result)
 ```
-output:
-`5`
-**Time Complexity:** O(n), each fibonacci number is calculated only one times from 1 to n;  
+
+output:<br>
+`5`<br>
+**Time Complexity:** O(n), each fibonacci number is calculated only one times from 1 to n;  <br>
 **Auxiliary Space:** O(n), due to memo table
 
 ### Bottom-Up Approach
+
 ```python
 def nth_fibonacci(n):
-  
+
     # Handle the edge cases
     if n <= 1:
         return n
@@ -98,12 +99,14 @@ n = 5
 result = nth_fibonacci(n)
 print(result)
 ```
-output:
-`5`
-**Time Complexity:** O(n), the loop runs from 2 to n, performing a constant amount of work per iteration.  
+
+output:<br>
+`5`<br>
+**Time Complexity:** O(n), the loop runs from 2 to n, performing a constant amount of work per iteration.  <br>
 **Auxiliary Space:** O(n), due to the use of an extra array to store Fibonacci numbers up to n.
 
 ### Space Optimized Approach
+
 ```python
 def nth_fibonacci(n):
     if n <= 1:
@@ -118,7 +121,7 @@ def nth_fibonacci(n):
 
     # Loop to calculate Fibonacci numbers from 2 to n
     for i in range(2, n + 1):
-      
+
         # Calculate the curr Fibonacci number
         curr = prev1 + prev2
 
@@ -134,16 +137,18 @@ n = 5
 result = nth_fibonacci(n)
 print(result)
 ```
-output:
-`5`
-**Time Complexity:** O(n), The loop runs from 2 to n, performing constant time operations in each iteration.)  
+
+output:<br>
+`5`<br>
+**Time Complexity:** O(n), The loop runs from 2 to n, performing constant time operations in each iteration.)  <br>
 **Auxiliary Space:** O(1), Only a constant amount of extra space is used to store the current and two previous Fibonacci numbers.
 
 ### Using Matrix Exponentiation - O(log(n)) time and O(log(n)) space
+
 ```python
 # Function to multiply two 2x2 matrices
 def multiply(mat1, mat2):
-  
+
     # Perform matrix multiplication
     x = mat1[0][0] * mat2[0][0] + mat1[0][1] * mat2[1][0]
     y = mat1[0][0] * mat2[0][1] + mat1[0][1] * mat2[1][1]
@@ -156,7 +161,7 @@ def multiply(mat1, mat2):
 
 # Function to perform matrix exponentiation
 def matrix_power(mat1, n):
-  
+
     # Base case for recursion
     if n == 0 or n == 1:
         return
@@ -193,4 +198,3 @@ if __name__ == "__main__":
     result = nth_fibonacci(n)
     print(result)
 ```
-

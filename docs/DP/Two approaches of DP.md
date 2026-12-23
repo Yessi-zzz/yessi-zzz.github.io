@@ -4,7 +4,9 @@ tags:
   - DP
   - tools
 ---
+
 ### Memoization
+
 - Top-down approach
 - Stores the results of function calls in a table.
 - **Recursive** implementation
@@ -15,14 +17,13 @@ tags:
 - **Iterative** implementation
 - Entries are filled in a bottom-up manner from the smallest size to the final size.
 
-![Fibonacci Tree](../images/DP/fibonacci-tree.png)
+![fibonacci tree](../images/DP/fibonacci-tree.png)
 
-???+ abstract "Differences"
-    Memoization(**Recursive**): *$F_{5}$* to *$F_{0}$* and *$F_{1}$*
+!!! abstract "Differences"
+    Memoization(**Recursive**): *$F_{5}$* to *$F_{0}$* and *$F_{1}$*<br>
     Tabulation(**Iterative**): *$F_{0}$* and *$F_{1}$* to *$F_{5}$*
 
-#### Example: Rod Cutting Problem.
+#### Example: [Rod Cutting Problem](../notes/codes/Rod%20Cutting%20Problem.md).
 
 [Memoization vs Tabulation](https://www.geeksforgeeks.org/dsa/tabulation-vs-memoization/)
-
-![Contrast two approaches of DP](../images/DP/contrast-two-approaches.png)
+![contrast two approaches](../images/DP/contrast-two-approaches.png)
